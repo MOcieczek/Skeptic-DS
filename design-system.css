@@ -1,0 +1,298 @@
+/* =============================================================================
+   Design System — Base UI foundation
+   Greyscale · Inter · soft shadows · compact · lightly rounded
+
+   CONVENTION (for assembly):
+   - Each component part carries a `data-slot` attribute, e.g.
+       <button data-slot="button" data-variant="secondary" data-size="sm">
+   - Variants/sizes are DATA ATTRIBUTES, not class names:
+       data-variant="default | secondary | outline | ghost | destructive"
+       data-size="sm | md | lg"
+   - Base UI primitives already emit state attributes (data-disabled,
+     data-open, etc.) — this sheet styles against those directly.
+   - All visual values come from the tokens below. To restyle the system,
+     edit tokens — not component rules.
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. TOKENS — the single source of truth
+   -------------------------------------------------------------------------- */
+:root {
+  /* Greyscale palette (the entire system is neutral) */
+  --color-white:      #ffffff;
+  --color-gray-50:    #fafafa;
+  --color-gray-100:   #f4f4f5;
+  --color-gray-200:   #e9e9ec;
+  --color-gray-300:   #d6d6da;
+  --color-gray-400:   #a1a1aa;
+  --color-gray-500:   #71717a;
+  --color-gray-600:   #52525b;
+  --color-gray-700:   #3f3f46;
+  --color-gray-800:   #27272a;
+  --color-gray-900:   #18181b;
+  --color-black:      #09090b;
+
+  /* Semantic colors — components reference THESE, not raw greys */
+  --color-bg:            var(--color-white);
+  --color-surface:       var(--color-white);
+  --color-fg:            var(--color-gray-900);
+  --color-fg-muted:      var(--color-gray-500);
+  --color-fg-subtle:     var(--color-gray-400);
+  --color-border:        var(--color-gray-200);
+  --color-border-strong: var(--color-gray-300);
+  --color-primary:       var(--color-gray-900);
+  --color-primary-fg:    var(--color-white);
+  --color-primary-hover: var(--color-black);
+  --color-accent:        var(--color-gray-100);
+  --color-accent-hover:  var(--color-gray-200);
+  --color-danger:        #b91c1c;
+  --color-danger-fg:     var(--color-white);
+  --color-ring:          var(--color-gray-900);
+
+  /* Typography — Inter */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  --text-xs:   0.75rem;   /* 12 */
+  --text-sm:   0.8125rem; /* 13 — compact base */
+  --text-md:   0.875rem;  /* 14 */
+  --text-lg:   1rem;      /* 16 */
+  --text-xl:   1.25rem;   /* 20 */
+
+  --font-normal:   400;
+  --font-medium:   500;
+  --font-semibold: 600;
+
+  --leading-tight:  1.25;
+  --leading-normal: 1.5;
+
+  /* Spacing — compact scale (tight by design) */
+  --space-0:  0;
+  --space-1:  2px;
+  --space-2:  4px;
+  --space-3:  6px;
+  --space-4:  8px;
+  --space-5:  12px;
+  --space-6:  16px;
+  --space-7:  20px;
+  --space-8:  24px;
+
+  /* Radii — lightly rounded */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Shadows — soft */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+  --shadow-md: 0 2px 8px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 8px 24px -6px rgb(0 0 0 / 0.10), 0 4px 8px -4px rgb(0 0 0 / 0.06);
+
+  /* Focus ring */
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  /* Motion */
+  --transition: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* -----------------------------------------------------------------------------
+   2. BASE
+   -------------------------------------------------------------------------- */
+[data-slot] {
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+
+/* -----------------------------------------------------------------------------
+   3. BUTTON  (your own element — not a Base UI primitive)
+   <button data-slot="button" data-variant="…" data-size="…">
+   -------------------------------------------------------------------------- */
+[data-slot="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+  font-weight: var(--font-medium);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition), border-color var(--transition),
+              color var(--transition), box-shadow var(--transition);
+  /* default size = md */
+  height: 32px;
+  padding-inline: var(--space-5);
+}
+
+/* Sizes */
+[data-slot="button"][data-size="sm"] { height: 28px; padding-inline: var(--space-4); font-size: var(--text-xs); border-radius: var(--radius-sm); }
+[data-slot="button"][data-size="lg"] { height: 38px; padding-inline: var(--space-6); font-size: var(--text-md); }
+
+/* Variants */
+[data-slot="button"][data-variant="default"],
+[data-slot="button"]:not([data-variant]) {
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+  box-shadow: var(--shadow-xs);
+}
+[data-slot="button"][data-variant="default"]:hover,
+[data-slot="button"]:not([data-variant]):hover { background-color: var(--color-primary-hover); }
+
+[data-slot="button"][data-variant="secondary"] {
+  background-color: var(--color-accent);
+  color: var(--color-fg);
+}
+[data-slot="button"][data-variant="secondary"]:hover { background-color: var(--color-accent-hover); }
+
+[data-slot="button"][data-variant="outline"] {
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-xs);
+}
+[data-slot="button"][data-variant="outline"]:hover { background-color: var(--color-gray-50); }
+
+[data-slot="button"][data-variant="ghost"] {
+  background-color: transparent;
+  color: var(--color-fg);
+}
+[data-slot="button"][data-variant="ghost"]:hover { background-color: var(--color-accent); }
+
+[data-slot="button"][data-variant="destructive"] {
+  background-color: var(--color-danger);
+  color: var(--color-danger-fg);
+  box-shadow: var(--shadow-xs);
+}
+[data-slot="button"][data-variant="destructive"]:hover { filter: brightness(0.92); }
+
+/* Shared states */
+[data-slot="button"]:focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+}
+[data-slot="button"][data-disabled],
+[data-slot="button"]:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* -----------------------------------------------------------------------------
+   4. INPUT  (Base UI Field.Control, or a bare input)
+   <input data-slot="input"> / Base UI: <Field.Control /> with data-slot="input"
+   -------------------------------------------------------------------------- */
+[data-slot="input"] {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding-inline: var(--space-5);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-fg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+[data-slot="input"]::placeholder { color: var(--color-fg-subtle); }
+[data-slot="input"]:hover { border-color: var(--color-gray-400); }
+[data-slot="input"]:focus-visible {
+  outline: none;
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 var(--ring-width) rgb(9 9 11 / 0.12);
+}
+[data-slot="input"][data-disabled],
+[data-slot="input"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-gray-50);
+}
+/* invalid state from Base UI Field validation */
+[data-slot="input"][data-invalid] {
+  border-color: var(--color-danger);
+}
+
+/* -----------------------------------------------------------------------------
+   5. FIELD  (Base UI Field primitive parts)
+   <Field.Root data-slot="field">
+     <Field.Label data-slot="field-label">
+     <Field.Control data-slot="input">
+     <Field.Description data-slot="field-description">
+     <Field.Error data-slot="field-error">
+   -------------------------------------------------------------------------- */
+[data-slot="field"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+[data-slot="field-label"] {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-fg);
+  line-height: var(--leading-tight);
+}
+[data-slot="field-description"] {
+  font-size: var(--text-xs);
+  color: var(--color-fg-muted);
+  line-height: var(--leading-normal);
+}
+[data-slot="field-error"] {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  line-height: var(--leading-normal);
+}
+
+/* -----------------------------------------------------------------------------
+   6. BADGE  (your own element — not a Base UI primitive)
+   <span data-slot="badge" data-variant="…">
+   -------------------------------------------------------------------------- */
+[data-slot="badge"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-tight);
+  height: 20px;
+  padding-inline: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+[data-slot="badge"][data-variant="default"],
+[data-slot="badge"]:not([data-variant]) {
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+}
+[data-slot="badge"][data-variant="secondary"] {
+  background-color: var(--color-accent);
+  color: var(--color-fg);
+}
+[data-slot="badge"][data-variant="outline"] {
+  background-color: transparent;
+  color: var(--color-fg);
+  border-color: var(--color-border-strong);
+}
+[data-slot="badge"][data-variant="destructive"] {
+  background-color: var(--color-danger);
+  color: var(--color-danger-fg);
+}
+
+/* -----------------------------------------------------------------------------
+   7. SEPARATOR  (Base UI Separator primitive)
+   <Separator data-slot="separator" orientation="horizontal|vertical">
+   -------------------------------------------------------------------------- */
+[data-slot="separator"] {
+  background-color: var(--color-border);
+  border: none;
+  flex-shrink: 0;
+}
+[data-slot="separator"][data-orientation="horizontal"] { height: 1px; width: 100%; }
+[data-slot="separator"][data-orientation="vertical"]   { width: 1px; align-self: stretch; }
