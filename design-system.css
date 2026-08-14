@@ -296,3 +296,34 @@
 }
 [data-slot="separator"][data-orientation="horizontal"] { height: 1px; width: 100%; }
 [data-slot="separator"][data-orientation="vertical"]   { width: 1px; align-self: stretch; }
+
+/* -----------------------------------------------------------------------------
+   8. TEXT  (your own element — not a Base UI primitive)
+   <span data-slot="text" data-variant="…" data-size="…" data-weight="…">
+   -------------------------------------------------------------------------- */
+[data-slot="text"] {
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+  margin: 0;
+}
+
+/* Sizes */
+[data-slot="text"][data-size="xs"] { font-size: var(--text-xs); }
+[data-slot="text"][data-size="sm"] { font-size: var(--text-sm); }
+[data-slot="text"][data-size="md"],
+[data-slot="text"]:not([data-size]) { font-size: var(--text-md); }
+[data-slot="text"][data-size="lg"] { font-size: var(--text-lg); }
+[data-slot="text"][data-size="xl"] { font-size: var(--text-xl); line-height: var(--leading-tight); }
+
+/* Weights */
+[data-slot="text"][data-weight="normal"],
+[data-slot="text"]:not([data-weight]) { font-weight: var(--font-normal); }
+[data-slot="text"][data-weight="medium"] { font-weight: var(--font-medium); }
+[data-slot="text"][data-weight="semibold"] { font-weight: var(--font-semibold); }
+
+/* Variants (color) */
+[data-slot="text"][data-variant="body"],
+[data-slot="text"]:not([data-variant]) { color: var(--color-fg); }
+[data-slot="text"][data-variant="muted"] { color: var(--color-fg-muted); }
+[data-slot="text"][data-variant="subtle"] { color: var(--color-fg-subtle); }
+[data-slot="text"][data-variant="danger"] { color: var(--color-danger); }

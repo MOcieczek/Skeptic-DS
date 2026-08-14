@@ -18,3 +18,6 @@ export type {
 
 export { Separator } from "./Separator.js";
 export type { SeparatorProps } from "./Separator.js";
+
+export { Text } from "./Text.js";
+export type { TextProps, TextVariant, TextSize, TextWeight } from "./Text.js";
