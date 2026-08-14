@@ -40,7 +40,7 @@ stylesheet already falls back to the platform system sans-serif.
 ## Import components
 
 ```tsx
-import { Button, Badge, Input, Field, Separator } from "scape-ds";
+import { Button, Badge, Input, Field, Separator, Text } from "scape-ds";
 
 function Example() {
   return (
@@ -57,6 +57,9 @@ function Example() {
       </Field.Root>
 
       <Separator orientation="horizontal" />
+
+      <Text as="p" size="lg" weight="semibold">Section title</Text>
+      <Text variant="muted" size="sm">Supporting copy.</Text>
     </>
   );
 }
@@ -71,6 +74,7 @@ function Example() {
 | `Input`                             | plain `<input>`                    | Standalone styled input; use inside `Field` when you need label/description/error/validation. |
 | `Field.Root/Label/Control/Description/Error` | Base UI `Field` (`@base-ui/react/field`) | `Field.Control` renders the `<input>` and carries `data-slot="input"`, so it's styled identically to a standalone `Input`. |
 | `Separator`                         | Base UI `Separator` (`@base-ui/react/separator`) | `orientation` prop passes straight through and sets `data-orientation`. |
+| `Text`                              | plain element (`as` prop, default `<span>`)       | `variant`: `body` \| `muted` \| `subtle` \| `danger` (default `"body"`, controls color). `size`: `xs` \| `sm` \| `md` \| `lg` \| `xl` (default `"md"`). `weight`: `normal` \| `medium` \| `semibold` (default `"normal"`). Use `as="p"`, `as="h1"`, `as="label"`, etc. to change the rendered tag. |
 
 Every component forwards its ref and spreads any remaining props/`className`, so
 you can extend them normally (`onClick`, `disabled`, `name`, custom `className`
