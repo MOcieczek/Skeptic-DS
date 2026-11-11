@@ -1,0 +1,162 @@
+// Builds Skeptic DS tokens: DTCG JSON (src/core, src/brand, semantic/) -> CSS
+// custom properties (build/css/tokens.css) + a token manifest (build/tokens.json).
+//
+// Three Style Dictionary passes share the same primitive/brand source so
+// references resolve consistently, but emit different slices:
+//   - primitives: core + brand + typography, mode-agnostic -> :root
+//   - light:      core + brand + semantic/color.light.json -> :root, [data-theme="light"]
+//   - dark:       core + brand + semantic/color.dark.json  -> [data-theme="dark"]
+//                 and the prefers-color-scheme default (no explicit data-theme)
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import StyleDictionary from "style-dictionary";
+import { formattedVariables } from "style-dictionary/utils";
+
+const PREFIX = "sk";
+const CSS_TRANSFORMS = [
+  "name/kebab",
+  "color/css",
+  "fontFamily/css",
+  "cubicBezier/css",
+  "shadow/css/shorthand",
+  "typography/css/shorthand",
+];
+
+const CORE_BRAND = ["src/core/**/*.json", "src/brand/**/*.json"];
+
+async function getDictionary(source) {
+  const sd = new StyleDictionary({
+    source,
+    usesDtcg: true,
+    log: { verbosity: "silent" },
+    platforms: {
+      css: { transforms: CSS_TRANSFORMS, prefix: PREFIX },
+    },
+  });
+  await sd.hasInitialized;
+  const { dictionary } = await sd.getPlatform("css");
+  return dictionary;
+}
+
+function renderVariables(allTokens, tokens) {
+  return formattedVariables({
+    format: "css",
+    dictionary: { allTokens, tokens },
+    outputReferences: false,
+    usesDtcg: true,
+  });
+}
+
+function wrapSelector(selector, body) {
+  return `${selector} {\n${body}\n}`;
+}
+
+function wrapMedia(selector, body) {
+  return `@media (prefers-color-scheme: dark) {\n  ${selector} {\n${body}\n  }\n}`;
+}
+
+function isFrom(token, fileBasename) {
+  return (token.filePath ?? "").replace(/\\/g, "/").endsWith(fileBasename);
+}
+
+function tierAndOwnerFor(filePath) {
+  const p = (filePath ?? "").replace(/\\/g, "/");
+  if (p.includes("src/core/")) return { tier: "primitive", owner: "upstream-owned" };
+  if (p.includes("src/brand/")) return { tier: "primitive", owner: "fork-owned" };
+  if (p.includes("semantic/")) return { tier: "semantic", owner: "fork-owned" };
+  return { tier: "unknown", owner: "unknown" };
+}
+
+function originalValue(token) {
+  const v = token.original?.$value ?? token.original?.value;
+  return v === undefined ? null : v;
+}
+
+function manifestEntry(token) {
+  const { tier, owner } = tierAndOwnerFor(token.filePath);
+  return {
+    name: token.name,
+    cssVariable: `--${token.name}`,
+    tier,
+    owner,
+    type: token.$type ?? token.type ?? null,
+    alias: originalValue(token),
+    value: token.$value ?? token.value,
+  };
+}
+
+function mergeModeEntry(manifest, token, mode) {
+  const entry = manifestEntry(token);
+  const existing = manifest[entry.name];
+  if (existing && existing.alias && typeof existing.alias === "object" && !Array.isArray(existing.alias)) {
+    existing.alias[mode] = entry.alias;
+    existing.value[mode] = entry.value;
+  } else {
+    manifest[entry.name] = {
+      ...entry,
+      alias: { [mode]: entry.alias },
+      value: { [mode]: entry.value },
+    };
+  }
+}
+
+async function main() {
+  const root = path.dirname(new URL(import.meta.url).pathname);
+  const manifest = {};
+
+  // --- primitives + typography (mode-agnostic) ---
+  const primitivesDict = await getDictionary([...CORE_BRAND, "semantic/typography.json"]);
+  const primitivesCss = wrapSelector(
+    ":root",
+    renderVariables(primitivesDict.allTokens, primitivesDict.tokens),
+  );
+  for (const token of primitivesDict.allTokens) {
+    manifest[token.name] = manifestEntry(token);
+  }
+
+  // --- light semantic colors ---
+  const lightFullDict = await getDictionary([...CORE_BRAND, "semantic/color.light.json"]);
+  const lightTokens = lightFullDict.allTokens.filter((t) => isFrom(t, "color.light.json"));
+  const lightCss = wrapSelector(
+    ':root, [data-theme="light"]',
+    renderVariables(lightTokens, lightFullDict.tokens),
+  );
+  for (const token of lightTokens) mergeModeEntry(manifest, token, "light");
+
+  // --- dark semantic colors (explicit attribute + system-preference default) ---
+  const darkFullDict = await getDictionary([...CORE_BRAND, "semantic/color.dark.json"]);
+  const darkTokens = darkFullDict.allTokens.filter((t) => isFrom(t, "color.dark.json"));
+  const darkVars = renderVariables(darkTokens, darkFullDict.tokens);
+  const darkCss = wrapSelector('[data-theme="dark"]', darkVars);
+  const darkMediaCss = wrapMedia(':root:not([data-theme="light"])', darkVars);
+  for (const token of darkTokens) mergeModeEntry(manifest, token, "dark");
+
+  const colorScheme = [
+    ':root, [data-theme="light"] { color-scheme: light; }',
+    '[data-theme="dark"] { color-scheme: dark; }',
+    '@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) { color-scheme: dark; }\n}',
+  ].join("\n");
+
+  const header = `/* Generated by @skeptic-ds/tokens — do not edit by hand.\n   Source: packages/tokens/src/**, packages/tokens/semantic/**\n   Run \`pnpm tokens:build\` (or \`tokens:watch\`) to regenerate. */\n`;
+
+  const css = [header, primitivesCss, lightCss, darkCss, darkMediaCss, colorScheme, ""].join(
+    "\n\n",
+  );
+
+  await mkdir(path.join(root, "build/css"), { recursive: true });
+  await writeFile(path.join(root, "build/css/tokens.css"), css, "utf8");
+  await writeFile(
+    path.join(root, "build/tokens.json"),
+    JSON.stringify({ tokens: manifest }, null, 2),
+    "utf8",
+  );
+
+  console.log(
+    `Built ${Object.keys(manifest).length} tokens -> build/css/tokens.css, build/tokens.json`,
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

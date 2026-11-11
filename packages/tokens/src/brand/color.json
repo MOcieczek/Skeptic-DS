@@ -1,0 +1,27 @@
+{
+  "palette": {
+    "danger": { "$type": "color", "$value": "#b91c1c" },
+    "label": {
+      "gray": {
+        "bg": { "$type": "color", "$value": "{color.gray.100}" },
+        "fg": { "$type": "color", "$value": "{color.gray.900}" }
+      },
+      "red": {
+        "bg": { "$type": "color", "$value": "#fef2f2" },
+        "fg": { "$type": "color", "$value": "#b91c1c" }
+      },
+      "green": {
+        "bg": { "$type": "color", "$value": "#f0fdf4" },
+        "fg": { "$type": "color", "$value": "#15803d" }
+      },
+      "blue": {
+        "bg": { "$type": "color", "$value": "#eff6ff" },
+        "fg": { "$type": "color", "$value": "#1d4ed8" }
+      },
+      "purple": {
+        "bg": { "$type": "color", "$value": "#faf5ff" },
+        "fg": { "$type": "color", "$value": "#7e22ce" }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "zIndex": {
+    "popover": { "$type": "number", "$value": 50 }
+  }
+}

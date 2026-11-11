@@ -1,46 +1,42 @@
 # Skeptic DS
 
-A styled component layer built on [Base UI](https://base-ui.com), assembled around
-`design-system.css` — a token-driven, greyscale/Inter stylesheet with soft shadows,
-compact spacing, and light rounding.
+A forkable design system on [Base UI](https://base-ui.com): style and use
+internally first, then fork per client, re-theme by editing token files, and
+pull upstream fixes with a normal `git merge`.
 
-All visuals live in `design-system.css`. The components in this package emit
-structure and `data-slot`/`data-variant`/`data-size` attributes only — they don't
-carry any CSS or class names of their own.
+pnpm workspace monorepo:
 
-## Install
+```
+packages/tokens/   @skeptic-ds/tokens — DTCG JSON tokens -> CSS + manifest
+packages/ui/       @skeptic-ds/ui — components, styled via data-slot attrs
+apps/sandbox/      the internal project (in client forks: the client product)
+```
 
-Copy this folder into your project (or publish it to a registry), then:
+See [`CLAUDE.md`](./CLAUDE.md) for the full operating rules and
+[`CONTRACT.md`](./CONTRACT.md) for the public contract other tools (Brand
+Canvas) can rely on.
+
+## Setup
 
 ```bash
-npm install
+pnpm install   # also builds tokens once, via postinstall
+pnpm dev       # runs apps/sandbox
 ```
 
-Peer dependencies: `react` and `react-dom` (`^17 || ^18 || ^19`). `@base-ui/react`
-is a direct dependency and installs automatically.
-
-## Import the CSS
-
-Import the stylesheet once at your app root, before any components render:
+## Import tokens + components
 
 ```ts
-import "skeptic-ds/design-system.css";
-```
-
-Optionally, load Inter (the stylesheet's `--sk-font-sans` expects it) the same way:
-
-```ts
-import "skeptic-ds/fonts.css";
+import "@skeptic-ds/tokens/css";    // custom properties, light/dark
+import "@skeptic-ds/ui/fonts.css";  // optional — Inter via Google Fonts
+import "@skeptic-ds/ui/styles.css"; // component rules
 ```
 
 `fonts.css` pulls Inter from Google Fonts via `@import`. If your environment
 blocks external network requests (e.g. a sandboxed canvas), skip it — the
 stylesheet already falls back to the platform system sans-serif.
 
-## Import components
-
 ```tsx
-import { Button, Badge, Input, Field, Separator, Text } from "skeptic-ds";
+import { Button, Badge, Input, Field, Separator, Text } from "@skeptic-ds/ui";
 
 function Example() {
   return (
@@ -65,45 +61,53 @@ function Example() {
 }
 ```
 
-## Components
+## Dark mode
+
+Set `data-theme="light"` or `data-theme="dark"` on any element (usually
+`<html>` or a page root). With neither set, it follows the visitor's
+`prefers-color-scheme`.
+
+## Components (v1 scope)
 
 | Component                          | Base                              | Notes |
 | ----------------------------------- | ---------------------------------- | ----- |
 | `Button`                            | plain `<button>`                   | `variant`: `default` \| `secondary` \| `outline` \| `ghost` \| `destructive` (default `"default"`). `size`: `sm` \| `md` \| `lg` (default `"md"`). |
-| `Badge`                             | plain `<span>`                     | `variant`: `default` \| `secondary` \| `outline` \| `destructive` (default `"default"`). |
+| `Badge`                             | plain `<span>`                     | `variant`: `default` \| `secondary` \| `outline` \| `destructive` \| `tag` (default `"default"`). `tag` variant takes `data-color`: `gray` \| `red` \| `green` \| `blue` \| `purple`. |
 | `Input`                             | plain `<input>`                    | Standalone styled input; use inside `Field` when you need label/description/error/validation. |
 | `Field.Root/Label/Control/Description/Error` | Base UI `Field` (`@base-ui/react/field`) | `Field.Control` renders the `<input>` and carries `data-slot="input"`, so it's styled identically to a standalone `Input`. |
 | `Separator`                         | Base UI `Separator` (`@base-ui/react/separator`) | `orientation` prop passes straight through and sets `data-orientation`. |
-| `Text`                              | plain element (`as` prop, default `<span>`)       | `variant`: `body` \| `muted` \| `subtle` \| `danger` (default `"body"`, controls color). `size`: `xs` \| `sm` \| `md` \| `lg` \| `xl` (default `"md"`). `weight`: `normal` \| `medium` \| `semibold` (default `"normal"`). Use `as="p"`, `as="h1"`, `as="label"`, etc. to change the rendered tag. |
+| `Text`                              | plain element (`as` prop, default `<span>`)       | `variant`: `body` \| `muted` \| `subtle` \| `danger` (default `"body"`). `size`: `xs` \| `sm` \| `md` \| `lg` \| `xl` (default `"md"`). `weight`: `normal` \| `medium` \| `semibold` (default `"normal"`). |
+| `Toggle` / `ToggleGroup`            | Base UI `Toggle`/`ToggleGroup`      | Single or grouped pressed-state buttons. |
+| `ScrollArea`                        | Base UI `ScrollArea`                | `.Root/.Viewport/.Scrollbar/.Thumb`. |
+| `Tooltip`                           | Base UI `Tooltip`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup`. |
 
-Every component forwards its ref and spreads any remaining props/`className`, so
-you can extend them normally (`onClick`, `disabled`, `name`, custom `className`
-for layout, etc.) — just don't fight the `data-slot`/`data-variant`/`data-size`
-attributes the stylesheet targets.
+Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
+IconButton, Checkbox, Select, Dialog, Popover, Menu, Tabs, Toast, Avatar,
+etc.) land in Phase 2/3. **Next candidates** beyond v1: Combobox, DataTable,
+DatePicker — only once a real product needs one.
+
+Removed from scape-ds in the audit: `NavItem` (product-specific, not
+Base UI-backed — see CHANGELOG).
 
 ## The `data-slot` convention
 
-`design-system.css` styles components by attribute selector, not by class name.
-Every future component you add to this package should follow the same contract:
+Component CSS (currently one file,
+`packages/ui/src/styles/components.css` — splits into one CSS Module per
+component in Phase 2) styles by attribute selector, not by class name:
 
-1. The root DOM node of each visual "part" carries `data-slot="<name>"`
-   (e.g. `data-slot="button"`, `data-slot="field-label"`).
-2. Variant/size props are mirrored onto `data-variant` / `data-size` — never
-   encoded as class names or inline styles.
+1. The root DOM node of each visual "part" carries `data-slot="<name>"`.
+2. Variant/size props mirror onto `data-variant`/`data-size` — never class
+   names.
 3. Components add **no CSS, no class names, no inline styles** of their own.
-   All visual values (color, spacing, radius, shadow, typography) live in
-   `design-system.css`'s token layer (`:root`). To restyle the system, edit
-   tokens there — not the components.
-4. Where a Base UI primitive exists, build on it (for state attributes like
-   `data-disabled`, `data-open`, `data-invalid`, which the stylesheet already
-   targets). Where none exists (`Button`, `Badge`), use a plain forwarded-ref
-   element.
+   All visual values come from Skeptic DS tokens (see `CLAUDE.md`).
+4. Where a Base UI primitive exists, build on it. Where none exists
+   (`Button`, `Badge`, `Text`), use a plain forwarded-ref element.
 
-## Build / typecheck
+## Commands
 
 ```bash
-npm run build       # emits dist/ (JS + .d.ts)
-npm run typecheck   # type-check only, no emit
+pnpm build          # builds all packages
+pnpm typecheck       # typechecks all packages
+pnpm tokens:build    # one-shot token build
+pnpm tokens:watch    # rebuild tokens on change
 ```
-
-Both run clean out of the box.

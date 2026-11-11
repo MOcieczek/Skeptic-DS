@@ -1,0 +1,26 @@
+{
+  "color": {
+    "bg": { "$type": "color", "$value": "{color.gray.900}" },
+    "surface": { "$type": "color", "$value": "{color.gray.800}" },
+    "fg": { "$type": "color", "$value": "{color.gray.50}" },
+    "fg-muted": { "$type": "color", "$value": "{color.gray.400}" },
+    "fg-subtle": { "$type": "color", "$value": "{color.gray.500}" },
+    "border": { "$type": "color", "$value": "{color.gray.700}" },
+    "border-strong": { "$type": "color", "$value": "{color.gray.600}" },
+    "primary": { "$type": "color", "$value": "{color.white}" },
+    "primary-fg": { "$type": "color", "$value": "{color.gray.900}" },
+    "primary-hover": { "$type": "color", "$value": "{color.gray.100}" },
+    "accent": { "$type": "color", "$value": "{color.gray.800}" },
+    "accent-hover": { "$type": "color", "$value": "{color.gray.700}" },
+    "danger": { "$type": "color", "$value": "#f87171" },
+    "danger-fg": { "$type": "color", "$value": "{color.gray.900}" },
+    "ring": { "$type": "color", "$value": "{color.white}" },
+    "label": {
+      "gray": { "bg": { "$type": "color", "$value": "{color.gray.700}" }, "fg": { "$type": "color", "$value": "{color.gray.50}" } },
+      "red": { "bg": { "$type": "color", "$value": "#7f1d1d" }, "fg": { "$type": "color", "$value": "#fca5a5" } },
+      "green": { "bg": { "$type": "color", "$value": "#14532d" }, "fg": { "$type": "color", "$value": "#86efac" } },
+      "blue": { "bg": { "$type": "color", "$value": "#1e3a8a" }, "fg": { "$type": "color", "$value": "#93c5fd" } },
+      "purple": { "bg": { "$type": "color", "$value": "#581c87" }, "fg": { "$type": "color", "$value": "#d8b4fe" } }
+    }
+  }
+}
