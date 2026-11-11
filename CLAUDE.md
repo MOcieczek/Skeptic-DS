@@ -1,4 +1,4 @@
-# scape-ds — working rules
+# Skeptic DS — working rules
 
 ## Adding a component = 3 steps, same commit
 

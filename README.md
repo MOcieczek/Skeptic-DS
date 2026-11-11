@@ -1,4 +1,4 @@
-# scape-ds
+# Skeptic DS
 
 A styled component layer built on [Base UI](https://base-ui.com), assembled around
 `design-system.css` — a token-driven, greyscale/Inter stylesheet with soft shadows,
@@ -24,13 +24,13 @@ is a direct dependency and installs automatically.
 Import the stylesheet once at your app root, before any components render:
 
 ```ts
-import "scape-ds/design-system.css";
+import "skeptic-ds/design-system.css";
 ```
 
-Optionally, load Inter (the stylesheet's `--font-sans` expects it) the same way:
+Optionally, load Inter (the stylesheet's `--sk-font-sans` expects it) the same way:
 
 ```ts
-import "scape-ds/fonts.css";
+import "skeptic-ds/fonts.css";
 ```
 
 `fonts.css` pulls Inter from Google Fonts via `@import`. If your environment
@@ -40,7 +40,7 @@ stylesheet already falls back to the platform system sans-serif.
 ## Import components
 
 ```tsx
-import { Button, Badge, Input, Field, Separator, Text } from "scape-ds";
+import { Button, Badge, Input, Field, Separator, Text } from "skeptic-ds";
 
 function Example() {
   return (

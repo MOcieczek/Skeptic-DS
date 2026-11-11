@@ -1,5 +1,5 @@
 {
-  "name": "scape-ds",
+  "name": "skeptic-ds",
   "version": "0.1.0",
   "description": "Styled Base UI design system (greyscale/Inter/soft shadows/compact/lightly rounded), driven by design-system.css via data-slot attributes.",
   "type": "module",
