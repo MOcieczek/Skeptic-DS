@@ -8,6 +8,9 @@
     "5": { "$type": "dimension", "$value": "12px" },
     "6": { "$type": "dimension", "$value": "16px" },
     "7": { "$type": "dimension", "$value": "20px" },
-    "8": { "$type": "dimension", "$value": "24px" }
+    "8": { "$type": "dimension", "$value": "24px" },
+    "9": { "$type": "dimension", "$value": "32px" },
+    "10": { "$type": "dimension", "$value": "40px" },
+    "11": { "$type": "dimension", "$value": "80px" }
   }
 }

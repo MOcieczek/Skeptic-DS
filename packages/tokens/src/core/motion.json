@@ -1,7 +1,8 @@
 {
   "motion": {
     "duration": {
-      "fast": { "$type": "duration", "$value": "120ms" }
+      "fast": { "$type": "duration", "$value": "120ms" },
+      "moderate": { "$type": "duration", "$value": "240ms" }
     },
     "easing": {
       "standard": { "$type": "cubicBezier", "$value": [0.4, 0, 0.2, 1] }

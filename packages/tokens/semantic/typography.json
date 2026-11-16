@@ -1,12 +1,32 @@
 {
   "typography": {
     "body": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.md}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.normal}" } },
+    "body-lg": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.lg}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.normal}" } },
+    "body-lg-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.lg}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.normal}" } },
     "body-sm": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.sm}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.normal}" } },
     "label": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.sm}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.tight}" } },
     "heading-1": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xxxl}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.tight}" } },
     "heading-2": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xxl}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.tight}" } },
     "heading-3": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xl}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.tight}" } },
     "heading-4": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.lg}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.tight}" } },
+    "heading-5": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.md}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.normal}" } },
+    "heading-6": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xs}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.normal}" } },
+    "body-15": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.15}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.relaxed}" } },
+    "body-15-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.15}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.relaxed}" } },
+    "subhead": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.md}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.relaxed}" } },
+    "subhead-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.md}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.relaxed}" } },
+    "caption": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.sm}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.tight}" } },
+    "caption-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xs}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.normal}" } },
     "code": { "$type": "typography", "$value": { "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "fontSize": "{fontSize.sm}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.normal}" } }
+  },
+  "letterSpacing": {
+    "heading-5": { "$type": "dimension", "$value": "-0.09px" },
+    "heading-6": { "$type": "dimension", "$value": "0.01px" },
+    "body-15": { "$type": "dimension", "$value": "-0.13px" },
+    "body-15-medium": { "$type": "dimension", "$value": "-0.13px" },
+    "subhead": { "$type": "dimension", "$value": "0px" },
+    "subhead-medium": { "$type": "dimension", "$value": "0px" },
+    "caption": { "$type": "dimension", "$value": "-0.04px" },
+    "caption-medium": { "$type": "dimension", "$value": "0px" }
   }
 }

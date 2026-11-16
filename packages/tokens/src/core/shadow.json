@@ -12,6 +12,20 @@
     "lg": { "$type": "shadow", "$value": [
       { "color": "#0000001a", "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "-6px" },
       { "color": "#0000000f", "offsetX": "0px", "offsetY": "4px", "blur": "8px", "spread": "-4px" }
-    ] }
+    ] },
+    "level-1": { "$type": "shadow", "$value": [
+      { "color": "rgba(36,30,72,0.08)", "offsetX": "0px", "offsetY": "2px", "blur": "4px", "spread": "-1px" },
+      { "color": "rgba(36,30,72,0.06)", "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "1px" }
+    ] },
+    "level-2": { "$type": "shadow", "$value": [
+      { "color": "rgba(36,30,72,0.3)", "offsetX": "0px", "offsetY": "0px", "blur": "1px", "spread": "0px" },
+      { "color": "rgba(36,30,72,0.1)", "offsetX": "0px", "offsetY": "0px", "blur": "24px", "spread": "0px" }
+    ] },
+    "level-3": { "$type": "shadow", "$value": [
+      { "color": "rgba(36,30,72,0.16)", "offsetX": "0px", "offsetY": "12px", "blur": "40px", "spread": "-12px" },
+      { "color": "rgba(36,30,72,0.06)", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" },
+      { "color": "rgba(36,30,72,0.06)", "offsetX": "0px", "offsetY": "0px", "blur": "0px", "spread": "1px" }
+    ] },
+    "overlay": { "$type": "shadow", "$value": { "color": "rgba(0,0,0,0.32)", "offsetX": "0px", "offsetY": "4px", "blur": "16px", "spread": "0px" } }
   }
 }

@@ -8,7 +8,7 @@ export const meta: ComponentMeta = {
   parts: ["Heading"],
   props: {
     level: ["1", "2", "3", "4", "5", "6"],
-    size: ["1", "2", "3", "4"],
+    size: ["1", "2", "3", "4", "5", "6"],
   },
   dataAttributes: ["data-slot=heading", "data-size"],
   componentTokens: [],

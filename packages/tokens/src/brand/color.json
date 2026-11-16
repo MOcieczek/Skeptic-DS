@@ -1,6 +1,21 @@
 {
   "palette": {
     "danger": { "$type": "color", "$value": "#b91c1c" },
+    "success": { "$type": "color", "$value": "#16a34a" },
+    "attention": { "$type": "color", "$value": "#b45309" },
+    "status": {
+      "red": {
+        "200": { "$type": "color", "$value": "#fecaca" },
+        "600": { "$type": "color", "$value": "#dc2626" }
+      },
+      "green": {
+        "200": { "$type": "color", "$value": "#bbf7d0" }
+      },
+      "amber": {
+        "50": { "$type": "color", "$value": "#fffbeb" },
+        "200": { "$type": "color", "$value": "#fde68a" }
+      }
+    },
     "label": {
       "gray": {
         "bg": { "$type": "color", "$value": "{color.gray.100}" },

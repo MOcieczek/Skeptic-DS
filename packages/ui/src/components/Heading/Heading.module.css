@@ -7,3 +7,5 @@
 .Heading[data-size="2"] { font: var(--sk-typography-heading-2); }
 .Heading[data-size="3"] { font: var(--sk-typography-heading-3); }
 .Heading[data-size="4"] { font: var(--sk-typography-heading-4); }
+.Heading[data-size="5"] { font: var(--sk-typography-heading-5); letter-spacing: var(--sk-letter-spacing-heading-5); }
+.Heading[data-size="6"] { font: var(--sk-typography-heading-6); letter-spacing: var(--sk-letter-spacing-heading-6); }

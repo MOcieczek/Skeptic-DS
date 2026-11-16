@@ -4,10 +4,14 @@ import {
   Button,
   Checkbox,
   CheckboxGroup,
+  DatePicker,
+  Dropzone,
+  DropzoneFileItem,
   Field,
   Form,
   Heading,
   IconButton,
+  Icon,
   Radio,
   RadioGroup,
   Select,
@@ -16,6 +20,8 @@ import {
   Switch,
   Text,
   Textarea,
+  Toast,
+  useToastManager,
 } from "@skeptic-ds/ui";
 
 function CloseGlyph() {
@@ -39,6 +45,44 @@ function CheckIcon() {
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
       <path d="m2.5 8.5 4 4 7-9" />
     </svg>
+  );
+}
+
+function InfoGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm.9 10.5h-1.8V7h1.8ZM8 5.75a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z" />
+    </svg>
+  );
+}
+
+function ToastDemoTrigger() {
+  const { add } = useToastManager();
+  return (
+    <Button onClick={() => add({ description: "Changes saved", timeout: 0 })}>Show toast</Button>
+  );
+}
+
+function ToastDemoList() {
+  const { toasts } = useToastManager();
+  return (
+    <>
+      {toasts.map((toast) => (
+        <Toast.Root key={toast.id} toast={toast}>
+          <Toast.Content>
+            <Icon size="lg">
+              <InfoGlyph />
+            </Icon>
+            <Toast.Description />
+          </Toast.Content>
+          <Toast.Close>
+            <Icon size="lg">
+              <CloseGlyph />
+            </Icon>
+          </Toast.Close>
+        </Toast.Root>
+      ))}
+    </>
   );
 }
 
@@ -181,6 +225,45 @@ export function App() {
 
           <Button type="submit">Submit</Button>
         </Form>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Toast
+        </Heading>
+
+        <Toast.Provider>
+          <ToastDemoTrigger />
+          <Toast.Portal>
+            <Toast.Viewport>
+              <ToastDemoList />
+            </Toast.Viewport>
+          </Toast.Portal>
+        </Toast.Provider>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Dropzone
+        </Heading>
+
+        <Stack direction="column" gap="4" style={{ maxWidth: 420 }}>
+          <Dropzone
+            label="Upload your files"
+            description="Max. File Size: 25 MB"
+            onFilesSelected={() => {}}
+          />
+          <DropzoneFileItem name="photo_2022-04-20 19-30-49.jpg" status="uploaded" onRemove={() => {}} />
+          <DropzoneFileItem name="quarterly-report.pdf" status="uploading" progress={48} />
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Date Picker
+        </Heading>
+
+        <DatePicker defaultMonth={new Date(2022, 4, 1)} defaultValue={new Date(2022, 4, 7)} />
       </Stack>
     </div>
   );

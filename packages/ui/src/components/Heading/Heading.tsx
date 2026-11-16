@@ -4,12 +4,12 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import styles from "./Heading.module.css";
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-export type HeadingSize = 1 | 2 | 3 | 4;
+export type HeadingSize = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface HeadingProps extends useRender.ComponentProps<"h1"> {
   /** Semantic heading level — which tag renders (h1…h6). @default 2 */
   level?: HeadingLevel;
-  /** Visual size — decoupled from `level` so hierarchy and type scale can differ. Defaults to `level` clamped to 4. */
+  /** Visual size — decoupled from `level` so hierarchy and type scale can differ. Defaults to `level`. */
   size?: HeadingSize;
 }
 
@@ -27,7 +27,7 @@ export const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(functi
   forwardedRef,
 ) {
   const internalRef = React.useRef<HTMLHeadingElement | null>(null);
-  const visualSize = size ?? (Math.min(level, 4) as HeadingSize);
+  const visualSize = size ?? level;
 
   const defaultProps = {
     className: styles.Heading,
