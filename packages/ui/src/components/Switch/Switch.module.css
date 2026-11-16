@@ -1,0 +1,43 @@
+.Switch {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 36px;
+  height: var(--sk-space-6);
+  padding: 2px;
+  background-color: var(--sk-color-surface);
+  border: 1px solid var(--sk-color-border-strong);
+  border-radius: var(--sk-radius-full);
+  transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
+              border-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
+}
+.Switch:hover { border-color: var(--sk-color-fg-subtle); }
+.Switch[data-checked] {
+  background-color: var(--sk-color-fg);
+  border-color: var(--sk-color-fg);
+}
+.Switch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--sk-ring-width) var(--sk-color-ring), 0 0 0 var(--sk-ring-offset) var(--sk-color-surface);
+}
+.Switch[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.Switch[data-invalid] {
+  border-color: var(--sk-color-danger);
+}
+
+.Thumb {
+  width: var(--sk-space-5);
+  height: var(--sk-space-5);
+  background-color: var(--sk-color-fg);
+  border-radius: var(--sk-radius-full);
+  transition: translate var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
+              background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
+}
+.Thumb[data-checked] {
+  translate: 16px 0;
+  background-color: var(--sk-color-surface);
+}

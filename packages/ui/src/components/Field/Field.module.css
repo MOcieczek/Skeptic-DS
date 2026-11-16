@@ -1,0 +1,61 @@
+.Field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-3);
+}
+
+.Label {
+  font-size: var(--sk-font-size-sm);
+  font-weight: var(--sk-font-weight-medium);
+  color: var(--sk-color-fg);
+  line-height: var(--sk-line-height-tight);
+}
+
+.Description {
+  font-size: var(--sk-font-size-xs);
+  color: var(--sk-color-fg-muted);
+  line-height: var(--sk-line-height-normal);
+}
+
+.Error {
+  font-size: var(--sk-font-size-xs);
+  color: var(--sk-color-danger);
+  line-height: var(--sk-line-height-normal);
+}
+
+.Item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sk-space-3);
+}
+
+.Input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding-inline: var(--sk-space-5);
+  font-size: var(--sk-font-size-sm);
+  line-height: var(--sk-line-height-normal);
+  color: var(--sk-color-fg);
+  background-color: var(--sk-color-surface);
+  border: 1px solid var(--sk-color-border-strong);
+  border-radius: var(--sk-radius-md);
+  box-shadow: var(--sk-shadow-xs);
+  transition: border-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
+              box-shadow var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
+}
+.Input::placeholder { color: var(--sk-color-fg-subtle); }
+.Input:hover { border-color: var(--sk-color-fg-subtle); }
+.Input:focus-visible {
+  outline: none;
+  border-color: var(--sk-color-ring);
+  box-shadow: 0 0 0 var(--sk-ring-width) rgb(9 9 11 / 0.12);
+}
+.Input[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--sk-color-accent);
+}
+.Input[data-invalid] {
+  border-color: var(--sk-color-danger);
+}

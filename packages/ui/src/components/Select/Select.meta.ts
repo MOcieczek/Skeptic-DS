@@ -1,0 +1,48 @@
+import type { ComponentMeta } from "../../meta-types.js";
+
+export const meta: ComponentMeta = {
+  name: "Select",
+  description:
+    "Compound component wrapping Base UI's Select primitive for choosing one value from a list. v1 covers Root/Trigger/Value/Icon/Portal/Positioner/Popup/List/Item/ItemText/ItemIndicator/Group/GroupLabel; ScrollUpArrow/ScrollDownArrow/Backdrop/Arrow/Separator are deferred (no current product need).",
+  wraps: "@base-ui/react/select",
+  parts: [
+    "Select.Root",
+    "Select.Trigger",
+    "Select.Value",
+    "Select.Icon",
+    "Select.Portal",
+    "Select.Positioner",
+    "Select.Popup",
+    "Select.List",
+    "Select.Item",
+    "Select.ItemText",
+    "Select.ItemIndicator",
+    "Select.Group",
+    "Select.GroupLabel",
+  ],
+  props: {},
+  dataAttributes: [
+    "data-slot=select",
+    "data-slot=select-trigger",
+    "data-slot=select-value",
+    "data-slot=select-icon",
+    "data-slot=select-positioner",
+    "data-slot=select-popup",
+    "data-slot=select-list",
+    "data-slot=select-item",
+    "data-slot=select-item-text",
+    "data-slot=select-item-indicator",
+    "data-slot=select-group",
+    "data-slot=select-group-label",
+    "data-placeholder",
+    "data-highlighted",
+    "data-disabled",
+    "data-invalid",
+  ],
+  componentTokens: [],
+  examplesFile: "Select.examples.tsx",
+  usage: {
+    do: ["Provide a Select.Value placeholder and label the trigger via an aria-label or a visible label."],
+    dont: ["Don't use Select for large filterable lists — prefer a Combobox once one exists in the system."],
+  },
+};

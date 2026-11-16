@@ -1,0 +1,9 @@
+.Heading {
+  margin: 0;
+  color: var(--sk-color-fg);
+}
+
+.Heading[data-size="1"] { font: var(--sk-typography-heading-1); }
+.Heading[data-size="2"] { font: var(--sk-typography-heading-2); }
+.Heading[data-size="3"] { font: var(--sk-typography-heading-3); }
+.Heading[data-size="4"] { font: var(--sk-typography-heading-4); }
