@@ -1,36 +1,11 @@
 import * as React from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
+import { Page, PlusCircleSolid, Trash } from "iconoir-react";
 import { Icon } from "../Icon/Icon.js";
 import { IconButton } from "../IconButton/IconButton.js";
 import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden.js";
 import styles from "./Dropzone.module.css";
-
-function AddGlyph(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
-      <circle cx="12" cy="12" r="12" fill="currentColor" />
-      <path d="M12 7v10M7 12h10" stroke="white" strokeWidth={1.5} strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function FileGlyph(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.3} aria-hidden="true" {...props}>
-      <path d="M4 1.5h5.5L12 4v10a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5v-12A.5.5 0 0 1 4 1.5Z" />
-      <path d="M9.5 1.5V4H12" />
-    </svg>
-  );
-}
-
-function TrashGlyph(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.3} strokeLinecap="round" aria-hidden="true" {...props}>
-      <path d="M3 4h10M6.5 4V2.5h3V4M4.5 4l.5 9.5a1 1 0 0 0 1 .95h4a1 1 0 0 0 1-.95L11.5 4" />
-    </svg>
-  );
-}
 
 export interface DropzoneProps extends Omit<useRender.ComponentProps<"div">, "onDrop" | "children"> {
   /** Caption shown above the drop target. */
@@ -87,7 +62,7 @@ export const Dropzone = React.forwardRef<HTMLDivElement, DropzoneProps>(function
   ) : (
     <>
       <Icon size="lg" className={styles.Icon}>
-        <AddGlyph />
+        <PlusCircleSolid />
       </Icon>
       <div className={styles.Copy}>
         <p className={styles.Hint}>{hint}</p>
@@ -186,7 +161,7 @@ export const DropzoneFileItem = React.forwardRef<HTMLDivElement, DropzoneFileIte
       children: (
         <>
           <Icon size="lg" className={styles.Thumb}>
-            <FileGlyph />
+            <Page />
           </Icon>
           <p className={styles.Name}>{name}</p>
           {status === "uploading" ? (
@@ -197,7 +172,7 @@ export const DropzoneFileItem = React.forwardRef<HTMLDivElement, DropzoneFileIte
           {status !== "uploading" ? (
             <IconButton label="Remove" variant="ghost" size="sm" onClick={onRemove}>
               <Icon size="sm">
-                <TrashGlyph />
+                <Trash />
               </Icon>
             </IconButton>
           ) : null}

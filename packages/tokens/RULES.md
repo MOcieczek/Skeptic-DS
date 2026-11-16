@@ -182,3 +182,35 @@ and out-of-month/disabled days reuse `fg-disabled`.
 - `duration-fast` (120ms) — existing, hover/focus state transitions.
 - `duration-moderate` (240ms, new) — enter/exit transitions for a surface
   that animates into view (currently `Toast`'s slide/fade).
+
+## Icons — `iconoir-react`
+
+[Iconoir](https://iconoir.com) is the system's icon set, via its
+`iconoir-react` package (already a dependency of `@skeptic-ds/ui`; add it to
+a product app's own `package.json` too if that app imports icons directly —
+pnpm won't resolve it as a phantom dependency through the workspace).
+
+```tsx
+import { Trash } from "iconoir-react";
+import { Icon, IconButton } from "@skeptic-ds/ui";
+
+<IconButton label="Remove">
+  <Icon size="sm"><Trash /></Icon>
+</IconButton>
+```
+
+- Always size through `Icon`'s `size` prop, never through the icon's own
+  `width`/`height`/`fontSize` — `Icon`'s CSS forces any child `<svg>` to
+  `100%`, so Iconoir's default `1.5em` sizing is overridden automatically.
+- Don't pass `color`/`stroke` to the icon — it inherits `currentColor` from
+  `Icon`, which inherits from whatever text color surrounds it.
+- Reach for a `*Solid` variant (e.g. `PlusCircleSolid`, used by `Dropzone`'s
+  upload glyph) only when the design calls for a filled icon; default to
+  the regular (outlined) variant otherwise. A solid variant's "hole" shapes
+  (like the plus in `PlusCircleSolid`) are cut with `fill-rule: evenodd`,
+  not a second hardcoded color, so they stay theme-correct — don't recreate
+  that two-tone effect by hardcoding a literal white/black path.
+- Never hand-draw a one-off inline SVG for something Iconoir already has —
+  this replaced every ad-hoc glyph component that existed before it
+  (`DatePicker`'s chevrons, `Dropzone`'s add/file/trash icons, the
+  sandbox's close/caret/check/info icons).

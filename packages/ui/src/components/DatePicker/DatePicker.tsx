@@ -1,41 +1,8 @@
 import * as React from "react";
+import { NavArrowLeft, NavArrowRight } from "iconoir-react";
 import { IconButton } from "../IconButton/IconButton.js";
 import { Icon } from "../Icon/Icon.js";
 import styles from "./DatePicker.module.css";
-
-function ChevronLeftGlyph(props: React.ComponentProps<"svg">) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M10 3 6 8l4 5" />
-    </svg>
-  );
-}
-
-function ChevronRightGlyph(props: React.ComponentProps<"svg">) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M6 3l4 5-4 5" />
-    </svg>
-  );
-}
 
 const WEEKDAY_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
@@ -138,7 +105,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(func
           onClick={() => goToMonth(addMonths(visibleMonth, -1))}
         >
           <Icon size="sm" className={styles.NavIcon}>
-            <ChevronLeftGlyph />
+            <NavArrowLeft />
           </Icon>
         </IconButton>
         <p className={styles.MonthLabel}>{monthLabel}</p>
@@ -149,7 +116,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(func
           onClick={() => goToMonth(addMonths(visibleMonth, 1))}
         >
           <Icon size="sm" className={styles.NavIcon}>
-            <ChevronRightGlyph />
+            <NavArrowRight />
           </Icon>
         </IconButton>
       </div>
