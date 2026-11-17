@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, InfoCircle, NavArrowDown, Xmark } from "iconoir-react";
+import { Calendar, Check, InfoCircle, NavArrowDown, Xmark } from "iconoir-react";
 import {
   Badge,
   Button,
@@ -15,11 +15,13 @@ import {
   Icon,
   Radio,
   RadioGroup,
+  RichTextarea,
   Select,
   Separator,
   Stack,
   Switch,
   Text,
+  TextField,
   Textarea,
   Toast,
   useToastManager,
@@ -233,6 +235,33 @@ export function App() {
         </Heading>
 
         <DatePicker defaultMonth={new Date(2022, 4, 1)} defaultValue={new Date(2022, 4, 7)} />
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Text Field
+        </Heading>
+
+        <Stack direction="column" gap="4" style={{ maxWidth: 320 }}>
+          <TextField
+            label="Label"
+            optional
+            infoText="Shown in your local timezone."
+            icon={<Calendar />}
+            defaultValue="Tue, May 16"
+            helperText="Helper text"
+            onClear={() => {}}
+          />
+          <TextField
+            label="Label"
+            icon={<Calendar />}
+            defaultValue="Tue, May 16"
+            error
+            errorMessage="Error message"
+            onClear={() => {}}
+          />
+          <RichTextarea label="Label" optional placeholder="Enter a description" helperText="Helper text" />
+        </Stack>
       </Stack>
     </div>
   );

@@ -9,6 +9,8 @@ export type FieldControlProps = React.ComponentProps<typeof BaseField.Control>;
 export type FieldDescriptionProps = React.ComponentProps<typeof BaseField.Description>;
 export type FieldErrorProps = React.ComponentProps<typeof BaseField.Error>;
 export type FieldItemProps = React.ComponentProps<typeof BaseField.Item>;
+export type FieldOptionalProps = React.ComponentProps<"span">;
+export type FieldLabelTextProps = React.ComponentProps<"span">;
 
 const FieldRoot = React.forwardRef<React.ElementRef<typeof BaseField.Root>, FieldRootProps>(
   function FieldRoot(otherProps, ref) {
@@ -54,11 +56,33 @@ const FieldItem = React.forwardRef<React.ElementRef<typeof BaseField.Item>, Fiel
   },
 );
 
+/** The trailing "Optional" marker in a `Field.Label` row — place it as the label's last child. */
+const FieldOptional = React.forwardRef<HTMLSpanElement, FieldOptionalProps>(
+  function FieldOptional(otherProps, ref) {
+    const defaultProps = { className: styles.Optional, "data-slot": "field-optional" };
+    return <span ref={ref} {...mergeProps(defaultProps, otherProps)} />;
+  },
+);
+
+/**
+ * Groups the label text with an inline info icon so `Field.Optional` can sit on the
+ * same row, space-between — wrap `Field.Label`'s text (+ optional icon) in this when
+ * you also render `Field.Optional`; skip it for a plain text-only label.
+ */
+const FieldLabelText = React.forwardRef<HTMLSpanElement, FieldLabelTextProps>(
+  function FieldLabelText(otherProps, ref) {
+    const defaultProps = { className: styles.LabelText, "data-slot": "field-label-text" };
+    return <span ref={ref} {...mergeProps(defaultProps, otherProps)} />;
+  },
+);
+
 export const Field = {
   Root: FieldRoot,
   Label: FieldLabel,
+  LabelText: FieldLabelText,
   Control: FieldControl,
   Description: FieldDescription,
   Error: FieldError,
   Item: FieldItem,
+  Optional: FieldOptional,
 };

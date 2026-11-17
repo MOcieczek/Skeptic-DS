@@ -5,11 +5,22 @@ export const meta: ComponentMeta = {
   description:
     "Compound component wrapping Base UI's Field primitive: groups a control with its label, description, and validation error.",
   wraps: "@base-ui/react/field",
-  parts: ["Field.Root", "Field.Label", "Field.Control", "Field.Description", "Field.Error", "Field.Item"],
+  parts: [
+    "Field.Root",
+    "Field.Label",
+    "Field.LabelText",
+    "Field.Optional",
+    "Field.Control",
+    "Field.Description",
+    "Field.Error",
+    "Field.Item",
+  ],
   props: {},
   dataAttributes: [
     "data-slot=field",
     "data-slot=field-label",
+    "data-slot=field-label-text",
+    "data-slot=field-optional",
     "data-slot=input",
     "data-slot=field-description",
     "data-slot=field-error",
@@ -28,6 +39,7 @@ export const meta: ComponentMeta = {
     do: [
       "Use Field.Item to group a single checkbox/radio with its own label inside a CheckboxGroup/RadioGroup.",
       "Use Field.Control's render prop to swap in Input, Textarea, Checkbox, etc.",
+      "For a label with an info icon plus a trailing \"Optional\" marker, wrap the text+icon in `Field.LabelText` and add `Field.Optional` as Label's second child — skip both for a plain text-only label.",
     ],
     dont: ["Don't use Field.Root as a generic layout container — use Stack for that."],
   },

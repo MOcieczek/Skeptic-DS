@@ -163,6 +163,49 @@ fragment the palette. Its "uploaded/uploading" file-row reuses
 `surface-subtle` for the thumbnail chip and `caption`/`subhead-medium`
 for text — no new tokens needed there.
 
+**Button shape/size correction (matched against Figma's own Button spec page):**
+Figma's Button is a true pill (`border-radius` ≥ half the button's height — 48px on a
+48px-tall button, 64px on a 48×48 icon button) in exactly two sizes: 48px tall
+(16px/Medium) and 40px tall (14px/Medium). The implementation previously used
+`radius-md` (6px, a mildly-rounded rect) and a 28/32/38px size scale that matched
+neither Figma size. Fixed: `Button`/`IconButton` now use `radius-full` at every size,
+and `md`/`lg` are now 40px/48px (matching Figma exactly); `sm` (28px) is kept as-is —
+Figma's spec page doesn't show a small size, and it's a reasonable compact option to
+keep. The `+Icon`/`+Disclosure`/icon-only compositions Figma calls out were already
+possible via children composition (`Icon` as a child, or `IconButton`); no prop
+changes were needed there, just example coverage.
+
+**Filled-style text fields (matched against Figma's TextField/TextArea spec pages):**
+Figma's fields are filled, not outlined: `surface-subtle` background at rest with no
+visible border, `accent` on hover, flipping to `surface` (white) + `border-emphasis`
+only on focus or in an error state (`danger` border, still on `surface`). `Input`,
+`Field`'s inline `.Input`, and `Textarea` were previously always-white with an
+always-visible `border-strong` outline — restyled to the filled pattern above, reusing
+existing tokens throughout (no new ones needed; `surface-subtle` is `#f5f5f5` against
+Figma's `#f8f8f8` — close enough to reuse rather than add a near-duplicate). Radius
+moved from `radius-md` (6px) to `radius-lg` (8px) to match Figma's measured value.
+
+`Field.Label` gained two new sibling parts for the "label + info icon + Optional"
+row Figma's fields show: `Field.LabelText` (wraps the label text + an inline icon so
+they stay together on the label's left) and `Field.Optional` (the muted, right-aligned
+"Optional" marker) — `Field.Label`'s own CSS is now `justify-content: space-between`
+so the two sit on one row. Both are opt-in; a plain `<Field.Label>Email</Field.Label>`
+is unaffected.
+
+**New components — `TextField` and `RichTextarea`:**
+Figma's TextField/TextArea spec pages show a molecule that plain `Input`/`Textarea` +
+`Field.*` can't express: a leading icon, a trailing clear button, an info-icon tooltip,
+and (for TextArea) a formatting toolbar. Rather than restructure `Input`/`Textarea`
+themselves (which would turn their root DOM node from the bare control into a wrapper
+div — a breaking change for every existing consumer), these shipped as new,
+self-contained molecules alongside them, following the same plain-element pattern as
+`Dropzone`/`DatePicker`: `TextField` (label/optional/info-tooltip/leading
+icon/trailing clear button/helper/error) and `RichTextarea` (the same label row, plus
+a presentational formatting toolbar — it reports which button was pressed via
+`onToolbarAction` but does not implement rich-text editing itself; that's an app
+concern, same as `Toast` not implementing notification scheduling). Use plain
+`Input`/`Textarea` + `Field.*` when none of that is needed.
+
 `DatePicker`'s selected-day fill reuses the existing `primary`/`primary-fg`
 pair (Figma's literal was pure black, but that's exactly the role `primary`
 already plays — a high-contrast filled control — and reusing it means the

@@ -1,5 +1,29 @@
 import * as React from "react";
+import { Check, NavArrowDown } from "iconoir-react";
+import { Icon } from "../Icon/Icon.js";
 import { Button } from "./Button.js";
+
+export function WithIcon() {
+  return (
+    <Button>
+      <Icon size="sm">
+        <Check />
+      </Icon>
+      Button
+    </Button>
+  );
+}
+
+export function WithDisclosure() {
+  return (
+    <Button>
+      Button
+      <Icon size="sm">
+        <NavArrowDown />
+      </Icon>
+    </Button>
+  );
+}
 
 export function Variants() {
   return (

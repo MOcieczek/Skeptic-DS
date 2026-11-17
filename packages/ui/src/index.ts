@@ -14,6 +14,8 @@ export { Field } from "./components/Field/Field.js";
 export type {
   FieldRootProps,
   FieldLabelProps,
+  FieldLabelTextProps,
+  FieldOptionalProps,
   FieldControlProps,
   FieldDescriptionProps,
   FieldErrorProps,
@@ -57,6 +59,12 @@ export type { SwitchProps } from "./components/Switch/Switch.js";
 
 export { Textarea } from "./components/Textarea/Textarea.js";
 export type { TextareaProps } from "./components/Textarea/Textarea.js";
+
+export { RichTextarea } from "./components/RichTextarea/RichTextarea.js";
+export type { RichTextareaProps } from "./components/RichTextarea/RichTextarea.js";
+
+export { TextField } from "./components/TextField/TextField.js";
+export type { TextFieldProps } from "./components/TextField/TextField.js";
 
 export { Separator } from "./components/Separator.js";
 export type { SeparatorProps } from "./components/Separator.js";
