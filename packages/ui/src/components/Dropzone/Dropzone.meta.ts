@@ -3,9 +3,9 @@ import type { ComponentMeta } from "../../meta-types.js";
 export const meta: ComponentMeta = {
   name: "Dropzone",
   description:
-    "A click-or-drag file upload target, plus `DropzoneFileItem` for listing the files chosen through it. Base UI has no file-upload primitive, so this follows the plain-element `useRender` pattern used by Heading/Text/Icon. The file list is a simple row (icon, name, status) rather than Figma's full thumbnail-grid pattern — no current product need for grid-style previews.",
+    "A click-or-drag file upload target, plus `Dropzone.FileItem` for listing the files chosen through it. Base UI has no file-upload primitive, so this follows the plain-element `useRender` pattern used by Heading/Text/Icon. The file list is a simple row (icon, name, status) rather than Figma's full thumbnail-grid pattern — no current product need for grid-style previews.",
   wraps: null,
-  parts: ["Dropzone", "DropzoneFileItem"],
+  parts: ["Dropzone", "Dropzone.FileItem"],
   props: {
     disabled: ["false", "true"],
     error: ["false", "true"],
@@ -28,11 +28,11 @@ export const meta: ComponentMeta = {
   usage: {
     do: [
       "Pass `onFilesSelected` to handle both a drop and the native file picker (clicking/pressing Enter on the target opens it).",
-      "Render the chosen files as a list of `DropzoneFileItem`s below the `Dropzone`, keyed by a stable file id.",
+      "Render the chosen files as a list of `Dropzone.FileItem`s below the `Dropzone`, keyed by a stable file id.",
     ],
     dont: [
       "Don't rely on the drop target alone for validation feedback — set `error`/`errorMessage` once you've checked the file(s).",
-      "Don't reach for `DropzoneFileItem` for a general file/attachment row outside an upload flow — it's shaped for this component's states (uploading/uploaded/error) specifically.",
+      "Don't reach for `Dropzone.FileItem` for a general file/attachment row outside an upload flow — it's shaped for this component's states (uploading/uploaded/error) specifically.",
     ],
   },
 };

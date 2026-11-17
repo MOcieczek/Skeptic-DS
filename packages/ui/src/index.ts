@@ -127,12 +127,48 @@ export type {
 export { DatePicker } from "./components/DatePicker/DatePicker.js";
 export type { DatePickerProps } from "./components/DatePicker/DatePicker.js";
 
-export { Dropzone, DropzoneFileItem } from "./components/Dropzone/Dropzone.js";
+export { Dropzone } from "./components/Dropzone/Dropzone.js";
 export type {
   DropzoneProps,
   DropzoneFileItemProps,
   DropzoneFileStatus,
 } from "./components/Dropzone/Dropzone.js";
+
+export { Modal } from "./components/Modal/Modal.js";
+export type {
+  ModalRootProps,
+  ModalTriggerProps,
+  ModalPortalProps,
+  ModalBackdropProps,
+  ModalPopupProps,
+  ModalTitleProps,
+  ModalDescriptionProps,
+  ModalCloseProps,
+} from "./components/Modal/Modal.js";
+
+export { Popover } from "./components/Popover/Popover.js";
+export type {
+  PopoverRootProps,
+  PopoverTriggerProps,
+  PopoverPortalProps,
+  PopoverPositionerProps,
+  PopoverPopupProps,
+  PopoverTitleProps,
+  PopoverDescriptionProps,
+  PopoverCloseProps,
+} from "./components/Popover/Popover.js";
+
+export { Drawer } from "./components/Drawer/Drawer.js";
+export type {
+  DrawerRootProps,
+  DrawerTriggerProps,
+  DrawerPortalProps,
+  DrawerBackdropProps,
+  DrawerPopupProps,
+  DrawerTitleProps,
+  DrawerDescriptionProps,
+  DrawerCloseProps,
+} from "./components/Drawer/Drawer.js";
 
 export { Toast, useToastManager, createToastManager } from "./components/Toast/Toast.js";
 export type {

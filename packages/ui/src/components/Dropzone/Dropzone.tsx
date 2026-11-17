@@ -27,7 +27,7 @@ export interface DropzoneProps extends Omit<useRender.ComponentProps<"div">, "on
   onFilesSelected?: (files: FileList) => void;
 }
 
-export const Dropzone = React.forwardRef<HTMLDivElement, DropzoneProps>(function Dropzone(
+const DropzoneRoot = React.forwardRef<HTMLDivElement, DropzoneProps>(function Dropzone(
   {
     render,
     label,
@@ -147,7 +147,7 @@ export interface DropzoneFileItemProps extends useRender.ComponentProps<"div"> {
   onRemove?: () => void;
 }
 
-export const DropzoneFileItem = React.forwardRef<HTMLDivElement, DropzoneFileItemProps>(
+const DropzoneFileItem = React.forwardRef<HTMLDivElement, DropzoneFileItemProps>(
   function DropzoneFileItem(
     { render, name, status = "uploaded", progress, errorMessage, onRemove, ...otherProps },
     forwardedRef,
@@ -188,3 +188,6 @@ export const DropzoneFileItem = React.forwardRef<HTMLDivElement, DropzoneFileIte
     });
   },
 );
+
+/** The drop target itself; `Dropzone.FileItem` lists the files chosen through it. */
+export const Dropzone = Object.assign(DropzoneRoot, { FileItem: DropzoneFileItem });

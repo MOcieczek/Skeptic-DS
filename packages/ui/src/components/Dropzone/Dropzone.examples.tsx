@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Dropzone, DropzoneFileItem } from "./Dropzone.js";
+import { Dropzone } from "./Dropzone.js";
 
 export function Default() {
   return (
@@ -36,9 +36,9 @@ export function Disabled() {
 export function FileList() {
   return (
     <>
-      <DropzoneFileItem name="photo_2022-04-20 19-30-49.jpg" status="uploaded" onRemove={() => {}} />
-      <DropzoneFileItem name="quarterly-report.pdf" status="uploading" progress={48} />
-      <DropzoneFileItem name="bad-file.exe" status="error" errorMessage="File type is not valid" />
+      <Dropzone.FileItem name="photo_2022-04-20 19-30-49.jpg" status="uploaded" onRemove={() => {}} />
+      <Dropzone.FileItem name="quarterly-report.pdf" status="uploading" progress={48} />
+      <Dropzone.FileItem name="bad-file.exe" status="error" errorMessage="File type is not valid" />
     </>
   );
 }

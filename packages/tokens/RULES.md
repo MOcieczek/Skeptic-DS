@@ -510,3 +510,67 @@ exact), `rgba(0,0,0,0.1)` "Borders, dividers" (→ `border-subtle`, exact),
 a 5%-black overlay and `#f4f4f5` differ by only ~2 of 255 luminance
 units). No further token changes made from this legend; it validates
 decisions already made above rather than raising new ones.
+
+## `DropzoneFileItem` merged into `Dropzone.FileItem`
+
+Same API-shape reasoning as the `Button`/`IconButton` merge above:
+`DropzoneFileItem` was already defined in `Dropzone.tsx` right alongside
+`Dropzone` and only makes sense paired with it (it lists the files a
+`Dropzone` collected), so it's now a static property —
+`Object.assign(DropzoneRoot, { FileItem: DropzoneFileItem })` — rather
+than a second top-level export, matching the `Thing.Part` compound
+pattern already used by `Select`/`Tabs`/`Toast`/`Field`. `Dropzone` itself
+is still called directly (`<Dropzone label="…" />`), since unlike those
+compound components it has one obvious "root" usage. No visual or
+behavioral change — `DropzoneFileItemProps` keeps its name as a flat type
+export, same as `ToastCloseProps` etc. do for Toast's parts.
+
+## New overlay components: `Modal`, `Popover`, `Drawer`
+
+Added from researching Figma's `Organisms / Header`, `Organisms / Modal,
+Popover` and `Organisms / Drawer` frames (see `COMPOSITION.md` for the full
+write-up). Two token gaps surfaced and were closed rather than worked
+around:
+
+1. **`--sk-shadow-level-3` was documented but never used.** This file
+   already named it as the token for "floating overlays — menus, popovers,
+   dropdown panels" when the `level-*` family was added, but `Select.Popup`
+   shipped on `--sk-shadow-md` instead and no component ever adopted
+   `level-3`. Fixed `Select.Popup` to use `--sk-shadow-level-3` (and its
+   `.Positioner`'s hardcoded `z-index: 10` to `var(--sk-z-index-popover)` —
+   also a token that existed and wasn't used) and built `Modal`/`Popover`/
+   `Drawer` on it from the start, so every floating surface in the system
+   now shares one elevation token.
+2. **Figma's radius table undersold Popover.** The radius table above lists
+   `radius-lg` (8px) for "popovers" — written before any popover-style
+   organism had been inspected directly. Pulling exact values from the
+   `Modal, Popover` frame's own symbols (`get_design_context`, not a guess)
+   showed both the `Modal` **and** the anchored `Popover` symbols measure
+   `rounded-[16px]` — i.e. `radius-xxl`, the same step the table already
+   reserved for "sheet/drawer corners." `Select`'s own dropdown popup is
+   left on `radius-xl` (12px) — it's a smaller, denser control popup, not a
+   panel, and nothing in the Organism frames said otherwise for it.
+
+New tokens (both additive, no existing value changed):
+
+- `--sk-z-index-modal: 55` (`core/zIndex.json`) — sits between
+  `--sk-z-index-popover` (50) and `--sk-z-index-toast` (60): a `Modal`/
+  `Drawer` should sit above any `Popover` left open on the page behind it,
+  but a `Toast` must still outrank both so a save confirmation is never
+  hidden behind an open dialog.
+- `--sk-color-backdrop` (semantic, both modes) — `rgba(0,0,0,0.4)` light /
+  `rgba(0,0,0,0.6)` dark, reusing the existing `neutralAlpha.400`/`.600`
+  core primitives exactly (no new primitive). Figma's isolated component
+  crops never showed a backdrop in context, so there was no exact value to
+  match; the alpha step and the light/dark asymmetry follow Base UI's own
+  reference implementation (scrim opacity roughly doubles in dark mode
+  since the page behind it is already dark and needs more contrast to read
+  as dimmed), applied through this system's own alpha scale rather than a
+  one-off literal.
+
+`Drawer` wraps Base UI's `Dialog`, not Base UI's own `Drawer` primitive —
+that primitive adds swipe-to-dismiss gestures and snap points for
+mobile-style sheets, which this desktop settings panel doesn't need.
+Base UI's own `dialog.md` docs make the same call explicitly: "A panel that
+slides in from the edge of the screen and doesn't need gesture support is a
+positioned Dialog."

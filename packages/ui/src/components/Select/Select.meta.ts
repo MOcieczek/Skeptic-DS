@@ -39,7 +39,7 @@ export const meta: ComponentMeta = {
     "data-disabled",
     "data-invalid",
   ],
-  componentTokens: [],
+  componentTokens: ["--sk-shadow-level-3", "--sk-z-index-popover"],
   examplesFile: "Select.examples.tsx",
   usage: {
     do: [

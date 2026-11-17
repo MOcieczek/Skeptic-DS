@@ -35,6 +35,7 @@
     "fg-on-contrast": { "$type": "color", "$value": "{color.white}" },
     "border-placeholder": { "$type": "color", "$value": "{color.neutralAlpha.200}" },
     "border-placeholder-hover": { "$type": "color", "$value": "{color.neutralAlpha.400}" },
+    "backdrop": { "$type": "color", "$value": "{color.neutralAlpha.400}" },
     "label": {
       "gray": { "bg": { "$type": "color", "$value": "{palette.label.gray.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.gray.fg}" } },
       "red": { "bg": { "$type": "color", "$value": "{palette.label.red.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.red.fg}" } },

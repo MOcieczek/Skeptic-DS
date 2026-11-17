@@ -43,7 +43,7 @@
 
 .Positioner {
   outline: none;
-  z-index: 10;
+  z-index: var(--sk-z-index-popover);
 }
 
 .Popup {
@@ -54,7 +54,7 @@
   background-color: var(--sk-color-surface);
   border: none;
   border-radius: var(--sk-radius-xl);
-  box-shadow: var(--sk-shadow-md);
+  box-shadow: var(--sk-shadow-level-3);
   transform-origin: var(--transform-origin);
   transition: transform var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
               opacity var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);

@@ -7,12 +7,14 @@ import {
   CheckboxGroup,
   Chip,
   DatePicker,
+  Drawer,
   Dropzone,
-  DropzoneFileItem,
   Field,
   Form,
   Heading,
   Icon,
+  Modal,
+  Popover,
   Radio,
   RadioGroup,
   RichTextarea,
@@ -261,8 +263,8 @@ export function App() {
             description="Max. File Size: 25 MB"
             onFilesSelected={() => {}}
           />
-          <DropzoneFileItem name="photo_2022-04-20 19-30-49.jpg" status="uploaded" onRemove={() => {}} />
-          <DropzoneFileItem name="quarterly-report.pdf" status="uploading" progress={48} />
+          <Dropzone.FileItem name="photo_2022-04-20 19-30-49.jpg" status="uploaded" onRemove={() => {}} />
+          <Dropzone.FileItem name="quarterly-report.pdf" status="uploading" progress={48} />
         </Stack>
 
         <Separator orientation="horizontal" />
@@ -344,6 +346,111 @@ export function App() {
 
         <Stack direction="column" gap="4" style={{ maxWidth: 420 }}>
           <Search label="Search" placeholder="Search plan, customers, templates" />
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Modal, Popover, Drawer
+        </Heading>
+
+        <Stack direction="row" gap="4" wrap align="center">
+          <Modal.Root>
+            <Modal.Trigger render={<Button>Share</Button>} />
+            <Modal.Portal>
+              <Modal.Backdrop />
+              <Modal.Popup aria-labelledby="share-modal-title">
+                <Stack direction="row" justify="between" align="center">
+                  <Modal.Title id="share-modal-title">Share the plan</Modal.Title>
+                  <Modal.Close
+                    render={
+                      <Button icon label="Close" variant="ghost" size="sm">
+                        <Xmark />
+                      </Button>
+                    }
+                  />
+                </Stack>
+                <TextField label="Email" placeholder="Add people by email" />
+                <Stack direction="row" justify="end" gap="3">
+                  <Modal.Close render={<Button variant="secondary">Cancel</Button>} />
+                  <Button>Send invite</Button>
+                </Stack>
+              </Modal.Popup>
+            </Modal.Portal>
+          </Modal.Root>
+
+          <Popover.Root>
+            <Popover.Trigger render={<Button variant="outline">Assign</Button>} />
+            <Popover.Portal>
+              <Popover.Positioner sideOffset={4}>
+                <Popover.Popup aria-label="Assign to">
+                  <Stack direction="column" gap="0">
+                    {[
+                      { name: "Eugene Olefir", email: "eugene@openpurpose.com" },
+                      { name: "Farzad Ban", email: "farzad@openpurpose.com" },
+                    ].map((person) => (
+                      <Stack
+                        key={person.email}
+                        direction="row"
+                        gap="3"
+                        align="center"
+                        style={{ padding: "var(--sk-space-4) var(--sk-space-5)" }}
+                      >
+                        <Text size="sm" weight="medium">
+                          {person.name}
+                        </Text>
+                        <Text size="sm" variant="muted">
+                          {person.email}
+                        </Text>
+                      </Stack>
+                    ))}
+                  </Stack>
+                </Popover.Popup>
+              </Popover.Positioner>
+            </Popover.Portal>
+          </Popover.Root>
+
+          <Drawer.Root>
+            <Drawer.Trigger render={<Button variant="outline">Plan settings</Button>} />
+            <Drawer.Portal>
+              <Drawer.Backdrop />
+              <Drawer.Popup aria-labelledby="plan-settings-title">
+                <Stack
+                  direction="row"
+                  justify="between"
+                  align="center"
+                  style={{ padding: "var(--sk-space-6) var(--sk-space-8) 0" }}
+                >
+                  <Drawer.Title id="plan-settings-title" style={{ padding: 0 }}>
+                    Plan settings
+                  </Drawer.Title>
+                  <Drawer.Close
+                    render={
+                      <Button icon label="Close" variant="ghost" size="sm">
+                        <Xmark />
+                      </Button>
+                    }
+                  />
+                </Stack>
+                <Tabs.Root
+                  defaultValue="general"
+                  style={{ padding: "var(--sk-space-6) var(--sk-space-8) 0" }}
+                >
+                  <Tabs.List>
+                    <Tabs.Tab value="general">General</Tabs.Tab>
+                    <Tabs.Tab value="access">Access</Tabs.Tab>
+                  </Tabs.List>
+                  <Tabs.Panel value="general">
+                    <Stack direction="column" gap="6" style={{ paddingTop: "var(--sk-space-6)" }}>
+                      <TextField label="Plan name" defaultValue="Onboarding for OpenPurpose" />
+                      <TextField label="Customer" defaultValue="OpenPurpose" />
+                    </Stack>
+                  </Tabs.Panel>
+                  <Tabs.Panel value="access">Who can see and edit this plan.</Tabs.Panel>
+                </Tabs.Root>
+              </Drawer.Popup>
+            </Drawer.Portal>
+          </Drawer.Root>
         </Stack>
       </Stack>
     </div>

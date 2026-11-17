@@ -83,12 +83,17 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Toggle` / `ToggleGroup`            | Base UI `Toggle`/`ToggleGroup`      | Single or grouped pressed-state buttons. |
 | `ScrollArea`                        | Base UI `ScrollArea`                | `.Root/.Viewport/.Scrollbar/.Thumb`. |
 | `Tooltip`                           | Base UI `Tooltip`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup`. |
+| `Modal`                              | Base UI `Dialog`                    | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Centered, page-blocking. See `COMPOSITION.md` for layout and for choosing Modal vs Popover vs Drawer. |
+| `Popover`                            | Base UI `Popover`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup/.Title/.Description/.Close`. Anchored, non-blocking. |
+| `Drawer`                             | Base UI `Dialog` (not Base UI's own `Drawer` — no gesture support needed) | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Full-height, slides in from the right; page-blocking. |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
-Checkbox, Select, Dialog, Popover, Menu, Toast, Avatar, etc.)
-land in Phase 2/3; `Tabs`, `Chip`, `Search`, `TextField`, `RichTextarea`,
-`DatePicker`, `Dropzone` and `Toast` have already landed, built to match the
-Figma source file atom-for-atom. **Next candidates**: Combobox, DataTable —
+Checkbox, Select, Menu, Toast, Avatar, etc.) land in Phase 2/3; `Tabs`,
+`Chip`, `Search`, `TextField`, `RichTextarea`, `DatePicker`, `Dropzone`,
+`Toast`, `Modal`, `Popover` and `Drawer` have already landed, built to match
+the Figma source file atom-for-atom. See `COMPOSITION.md` for how the
+overlay components assemble into the Figma `Organisms` patterns (Header,
+Modal/Popover, Drawer). **Next candidates**: Combobox, DataTable, Menu —
 only once a real product needs one.
 
 Removed from scape-ds in the audit: `NavItem` (product-specific, not
