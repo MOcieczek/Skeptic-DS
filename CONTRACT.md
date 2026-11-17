@@ -131,10 +131,12 @@ TS/CSS).
 
 ## 6. Composition rules — **live**
 
-`COMPOSITION.md` documents how components assemble into organisms (Header,
-Modal, Popover, Drawer, Content) — which overlay primitive to reach for, the
-shared elevation/z-index scale, and the internal layout pattern for each.
-It's prose, not a structured manifest (there's no composition schema yet,
+`COMPOSITION.md` documents general screen composition (app shell, content
+width, vertical rhythm) and how components assemble into organisms (Header,
+Dashboard, List, Modal, Popover, Drawer — both its `edge` and `floating`
+variants — Content) — which overlay primitive to reach for, the shared
+elevation/z-index scale, and the internal layout pattern for each. It's
+prose, not a structured manifest (there's no composition schema yet,
 same as the component manifest above) — read it as design-system usage
 guidance an LLM or a product builder follows when assembling a surface, on
 top of the structural `parts`/`props`/`componentTokens` each component's own

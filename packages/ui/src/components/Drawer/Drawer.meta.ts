@@ -3,7 +3,7 @@ import type { ComponentMeta } from "../../meta-types.js";
 export const meta: ComponentMeta = {
   name: "Drawer",
   description:
-    "Compound component wrapping Base UI's Dialog primitive (not Base UI's own Drawer primitive, which adds swipe-gesture support this desktop panel doesn't need) — a full-height panel sliding in from the right edge for a multi-section surface like plan/template settings. Matches Figma's `Organisms / Drawer`: a Header row, a Tabs strip, then stacked labelled sections. See COMPOSITION.md for that layout and for choosing Drawer vs Modal vs Popover.",
+    "Compound component wrapping Base UI's Dialog primitive (not Base UI's own Drawer primitive, which adds swipe-gesture support neither variant here needs). Two variants via Drawer.Popup's `variant` prop: `edge` (default) — full-height, flush right, backdrop, page-blocking, for a multi-section surface like plan/template settings (Figma's `Organisms / Drawer`: Header row, Tabs strip, stacked labelled sections); `floating` — inset from the viewport edges, rounded on all 4 corners, no backdrop, non-blocking, for a supplementary panel like a plan's insights/detail view the user can leave open alongside the page. See COMPOSITION.md for both layouts and for choosing Drawer vs Modal vs Popover.",
   wraps: "@base-ui/react/dialog",
   parts: [
     "Drawer.Root",
@@ -15,7 +15,7 @@ export const meta: ComponentMeta = {
     "Drawer.Description",
     "Drawer.Close",
   ],
-  props: {},
+  props: { variant: ["edge", "floating"] },
   dataAttributes: [
     "data-slot=drawer-trigger",
     "data-slot=drawer-backdrop",
@@ -23,6 +23,7 @@ export const meta: ComponentMeta = {
     "data-slot=drawer-title",
     "data-slot=drawer-description",
     "data-slot=drawer-close",
+    "data-variant=edge|floating",
     "data-starting-style",
     "data-ending-style",
   ],
@@ -30,18 +31,24 @@ export const meta: ComponentMeta = {
     "--sk-color-backdrop",
     "--sk-color-border-subtle",
     "--sk-radius-xxl",
+    "--sk-radius-xl",
     "--sk-shadow-level-3",
+    "--sk-shadow-level-2",
     "--sk-z-index-modal",
+    "--sk-z-index-popover",
+    "--sk-typography-headline-medium",
   ],
   examplesFile: "Drawer.examples.tsx",
   usage: {
     do: [
       "Reach for Drawer when content needs tabs or more than one labelled section — that's what distinguishes it from Modal in Figma's own usage.",
-      "Follow COMPOSITION.md's Header → Tabs → stacked sections layout inside Drawer.Popup; each section gets its own label row + divider, matching Figma's Drawer organism.",
+      "Follow COMPOSITION.md's Header → Tabs → stacked sections layout inside the `edge` variant's Drawer.Popup; each section gets its own label row + divider, matching Figma's Drawer organism.",
+      "For the `floating` variant, pass `modal={false}` to Drawer.Root and don't render Drawer.Backdrop — it's a non-blocking panel, the page behind it stays interactive.",
     ],
     dont: [
-      "Don't reach for Base UI's own Drawer primitive here — it adds swipe-to-dismiss and snap points this desktop side panel doesn't use; this wraps Dialog instead.",
+      "Don't reach for Base UI's own Drawer primitive here — it adds swipe-to-dismiss and snap points neither variant uses; this wraps Dialog instead.",
       "Don't use Drawer for a single short task — that's Modal.",
+      "Don't render Drawer.Backdrop with the `floating` variant — it has no backdrop by design (see COMPOSITION.md's overlay decision table).",
     ],
   },
 };

@@ -170,6 +170,15 @@ export type {
   DrawerCloseProps,
 } from "./components/Drawer/Drawer.js";
 
+export { Thumbnail } from "./components/Thumbnail/Thumbnail.js";
+export type {
+  ThumbnailRootProps,
+  ThumbnailImageProps,
+  ThumbnailFallbackProps,
+  ThumbnailSize,
+  ThumbnailShape,
+} from "./components/Thumbnail/Thumbnail.js";
+
 export { Toast, useToastManager, createToastManager } from "./components/Toast/Toast.js";
 export type {
   ToastProviderProps,

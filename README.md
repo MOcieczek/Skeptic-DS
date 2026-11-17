@@ -85,16 +85,21 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Tooltip`                           | Base UI `Tooltip`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup`. |
 | `Modal`                              | Base UI `Dialog`                    | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Centered, page-blocking. See `COMPOSITION.md` for layout and for choosing Modal vs Popover vs Drawer. |
 | `Popover`                            | Base UI `Popover`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup/.Title/.Description/.Close`. Anchored, non-blocking. |
-| `Drawer`                             | Base UI `Dialog` (not Base UI's own `Drawer` — no gesture support needed) | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Full-height, slides in from the right; page-blocking. |
+| `Drawer`                             | Base UI `Dialog` (not Base UI's own `Drawer` — no gesture support needed) | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Two variants via `.Popup`'s `variant` prop: `edge` (default) — full-height, right edge, backdrop, page-blocking; `floating` — inset from the viewport edges, no backdrop, non-blocking. See `COMPOSITION.md` for choosing between them. |
+| `Thumbnail`                          | Base UI `Avatar`                   | `.Root/.Image/.Fallback`. A fixed-size image tile for a client/brand logo or person avatar. `shape`: `square` (default, the rounded "app icon" look) \| `circle` (for a person avatar). `size`: `sm` \| `md` \| `lg` (default, `40px` — the existing List/Header/Dashboard convention) \| `xl` (`56px`, for a more prominent standalone logo). |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
-Checkbox, Select, Menu, Toast, Avatar, etc.) land in Phase 2/3; `Tabs`,
+Checkbox, Select, Menu, Toast, etc.) land in Phase 2/3; `Tabs`,
 `Chip`, `Search`, `TextField`, `RichTextarea`, `DatePicker`, `Dropzone`,
-`Toast`, `Modal`, `Popover` and `Drawer` have already landed, built to match
-the Figma source file atom-for-atom. See `COMPOSITION.md` for how the
+`Toast`, `Modal`, `Popover`, `Drawer` and `Thumbnail` have already landed,
+built to match the Figma source file atom-for-atom. See `COMPOSITION.md` for how the
 overlay components assemble into the Figma `Organisms` patterns (Header,
-Modal/Popover, Drawer). **Next candidates**: Combobox, DataTable, Menu —
-only once a real product needs one.
+Dashboard, List, Modal/Popover, Drawer) as well as general screen-composition
+rules (page shell, content width, vertical rhythm). **Next candidates**:
+Card (a flat bordered container — shows up repeatedly in Dashboard and the
+floating Drawer, composed today via a plain `Stack` + inline styles, see
+`COMPOSITION.md` §§5/9), Menu (small dropdown/account-switcher menus),
+Combobox, DataTable — only once a real product needs one.
 
 Removed from scape-ds in the audit: `NavItem` (product-specific, not
 Base UI-backed — see CHANGELOG).

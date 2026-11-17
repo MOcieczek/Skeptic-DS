@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Check, InfoCircle, NavArrowDown, User, Xmark } from "iconoir-react";
+import { Building, Calendar, Check, InfoCircle, NavArrowDown, User, Xmark } from "iconoir-react";
 import {
   Badge,
   Button,
@@ -27,6 +27,7 @@ import {
   Text,
   TextField,
   Textarea,
+  Thumbnail,
   Toast,
   Tooltip,
   useToastManager,
@@ -131,6 +132,32 @@ export function App() {
           <Button icon label="Close" variant="outline">
             <Xmark />
           </Button>
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Stack direction="row" gap="6" align="center" wrap>
+          <Thumbnail.Root size="xl" aria-label="OpenPurpose">
+            <Thumbnail.Fallback style={{ background: "#FFCC00", color: "#3D2E00" }}>
+              <Icon size="lg">
+                <Building />
+              </Icon>
+            </Thumbnail.Fallback>
+          </Thumbnail.Root>
+          <Thumbnail.Root size="lg" aria-label="OpenPurpose">
+            <Thumbnail.Fallback style={{ background: "#FFCC00", color: "#3D2E00" }}>
+              <Icon>
+                <Building />
+              </Icon>
+            </Thumbnail.Fallback>
+          </Thumbnail.Root>
+          <Thumbnail.Root shape="circle" size="lg" aria-label="Jordan Lee">
+            <Thumbnail.Fallback>
+              <Icon>
+                <User />
+              </Icon>
+            </Thumbnail.Fallback>
+          </Thumbnail.Root>
         </Stack>
 
         <Separator orientation="horizontal" />
@@ -419,7 +446,14 @@ export function App() {
                   direction="row"
                   justify="between"
                   align="center"
-                  style={{ padding: "var(--sk-space-6) var(--sk-space-8) 0" }}
+                  style={{
+                    position: "sticky",
+                    top: 0,
+                    zIndex: 1,
+                    padding: "var(--sk-space-6) var(--sk-space-8)",
+                    background: "var(--sk-color-surface)",
+                    borderBottom: "1px solid var(--sk-color-border-subtle)",
+                  }}
                 >
                   <Drawer.Title id="plan-settings-title" style={{ padding: 0 }}>
                     Plan settings
@@ -448,6 +482,67 @@ export function App() {
                   </Tabs.Panel>
                   <Tabs.Panel value="access">Who can see and edit this plan.</Tabs.Panel>
                 </Tabs.Root>
+              </Drawer.Popup>
+            </Drawer.Portal>
+          </Drawer.Root>
+
+          <Drawer.Root modal={false}>
+            <Drawer.Trigger render={<Button variant="outline">Template insights</Button>} />
+            <Drawer.Portal>
+              {/* No Drawer.Backdrop — the floating variant is non-blocking. */}
+              <Drawer.Popup variant="floating" aria-labelledby="insights-title">
+                <Stack
+                  direction="row"
+                  justify="between"
+                  align="center"
+                  style={{
+                    position: "sticky",
+                    top: 0,
+                    zIndex: 1,
+                    padding: "var(--sk-space-8) var(--sk-space-8) var(--sk-space-6)",
+                    background: "var(--sk-color-surface)",
+                    borderBottom: "1px solid var(--sk-color-border-subtle)",
+                  }}
+                >
+                  <Drawer.Title id="insights-title" style={{ padding: 0 }}>
+                    Template insights
+                  </Drawer.Title>
+                  <Drawer.Close
+                    render={
+                      <Button icon label="Close" variant="ghost" size="sm">
+                        <Xmark />
+                      </Button>
+                    }
+                  />
+                </Stack>
+                <Stack direction="column" gap="6" style={{ padding: "var(--sk-space-6) var(--sk-space-8)" }}>
+                  <Stack
+                    direction="row"
+                    gap="8"
+                    style={{
+                      border: "1px solid var(--sk-color-border-subtle)",
+                      borderRadius: "var(--sk-radius-xl)",
+                      padding: "var(--sk-space-6)",
+                    }}
+                  >
+                    <Stack direction="column" gap="2">
+                      <Text variant="muted" size="sm">
+                        Plans created
+                      </Text>
+                      <Text size="xl" weight="semibold">
+                        21
+                      </Text>
+                    </Stack>
+                    <Stack direction="column" gap="2">
+                      <Text variant="muted" size="sm">
+                        Avg. completion
+                      </Text>
+                      <Text size="xl" weight="semibold">
+                        ~20 days
+                      </Text>
+                    </Stack>
+                  </Stack>
+                </Stack>
               </Drawer.Popup>
             </Drawer.Portal>
           </Drawer.Root>

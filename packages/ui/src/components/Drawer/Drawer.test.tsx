@@ -22,6 +22,14 @@ describe("Drawer", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("renders the floating variant non-modally, with no backdrop", () => {
+    const { container } = render(<examples.Floating />);
+    const dialog = screen.getByRole("dialog");
+
+    expect(dialog).toHaveAttribute("data-variant", "floating");
+    expect(container.querySelector('[data-slot="drawer-backdrop"]')).not.toBeInTheDocument();
+  });
+
   for (const [name, Example] of Object.entries(examples)) {
     it(`example "${name}" has no axe violations`, async () => {
       const { container } = render(<Example />);

@@ -8,6 +8,8 @@
     "heading-1": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.32}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.tight}" } },
     "heading-2": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xxl}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.snug}" } },
     "heading-3": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.18}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.snug}" } },
+    "heading-3-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.18}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.snug}" } },
+    "headline-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xxl}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.snug}" } },
     "heading-4": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.lg}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.tight}" } },
     "heading-5": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.md}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.normal}" } },
     "heading-6": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xs}", "fontWeight": "{fontWeight.semibold}", "lineHeight": "{lineHeight.normal}" } },
@@ -20,6 +22,9 @@
     "code": { "$type": "typography", "$value": { "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "fontSize": "{fontSize.sm}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.normal}" } }
   },
   "letterSpacing": {
+    "heading-3": { "$type": "dimension", "$value": "-0.26px" },
+    "heading-3-medium": { "$type": "dimension", "$value": "0px" },
+    "headline-medium": { "$type": "dimension", "$value": "-0.48px" },
     "heading-5": { "$type": "dimension", "$value": "-0.09px" },
     "heading-6": { "$type": "dimension", "$value": "0.01px" },
     "body-15": { "$type": "dimension", "$value": "-0.13px" },

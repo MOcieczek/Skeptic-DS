@@ -85,9 +85,9 @@ still used by Button/Input/Select for their 1px resting shadow). The new
 
 | Token | Use for |
 | --- | --- |
-| `shadow-level-1` | resting-but-raised: a card above the page background |
-| `shadow-level-2` | a hovering/active surface that doesn't float above other content (e.g. a pressed card) |
-| `shadow-level-3` | floating overlays — menus, popovers, dropdown panels, the DatePicker popup |
+| `shadow-level-1` | resting-but-raised: a card above the page background. Still no shipped consumer. |
+| `shadow-level-2` | a floating, **non-blocking** surface — confirmed by `Drawer`'s `floating` variant (see below); revises this row's earlier placeholder description ("a pressed card"), written before any real surface had adopted it |
+| `shadow-level-3` | floating overlays that either block the page or anchor-and-dismiss — menus, popovers, dropdown panels, the DatePicker popup, Modal, the `edge` Drawer variant |
 
 Don't mix `shadow-level-*` with `shadow-xs/sm/md/lg` on the same element —
 pick one family per surface type (form controls keep the existing
@@ -574,3 +574,70 @@ mobile-style sheets, which this desktop settings panel doesn't need.
 Base UI's own `dialog.md` docs make the same call explicitly: "A panel that
 slides in from the edge of the screen and doesn't need gesture support is a
 positioned Dialog."
+
+## `Drawer` gained a `floating` variant; general screen composition documented
+
+Prompted by reviewing a second Figma file ("Product-Inspo-2," same project,
+different frames: a floating `Drawer`, a `Dashboard`, a standalone `List`,
+and `Settings`) for general screen-composition rules, not just organism
+internals — see `COMPOSITION.md` §§1, 5, 6 for the Dashboard/List/screen-shell
+write-up. One real component gap surfaced along the way: the "Template
+Insights" Drawer in that file is rounded on all 4 corners, inset from the
+viewport edges, and has **no backdrop** — a different, non-blocking weight
+of Drawer than the full-height `edge` variant already built. Added as
+`Drawer.Popup`'s new `variant` prop (`"edge"` default, `"floating"`), not a
+new component — same compound API, consumer renders `Drawer.Backdrop` (or
+not) and passes `Drawer.Root`'s `modal` accordingly. See `COMPOSITION.md` §9
+for the full side-by-side spec.
+
+This also gave `--sk-shadow-level-2` its first real consumer: the floating
+Drawer's measured shadow (`0 0 1px rgba(0,0,0,.3)` hairline + `0 4px 20px
+rgba(0,0,0,.1)` ambient) is structurally identical to `level-2`'s two-layer
+hairline+ambient recipe — close enough in shape (if not exact px) to treat
+as the intended token, the same way `level-3`'s adoption worked last pass.
+
+Two typography gaps also surfaced, both additive, both composed from
+existing `core/type.json` primitives (no new fontSize/fontWeight/lineHeight
+values needed):
+
+- **`headline-medium`** (`fontSize.xxl`/24px, `fontWeight.medium`,
+  `lineHeight.snug` → 32px, tracking `-0.48px`) — the floating Drawer's own
+  title ("Template Insights") and the `edge` Drawer's "Settings" title both
+  measure this exact style, distinct from the smaller `body-lg-medium`
+  (16px) already used for a Modal/`edge`-Drawer's *internal* header.
+- **`heading-3-medium`** (`fontSize.18`, `fontWeight.medium`,
+  `lineHeight.snug` → 24px, tracking `0px`) — the Dashboard's section
+  headings ("Recent plans," "Knowledge base," "Templates") measure 18px
+  medium, not the existing `heading-3`'s 18px **semibold**.
+- `heading-3` itself gained a missing `letter-spacing: -0.26px` — a card
+  title nested inside the floating Drawer measures 18px semibold at that
+  tracking, and `heading-3` had no letter-spacing entry at all before this
+  (defaulting to `0`/normal). Purely additive refinement; nothing in
+  `packages/ui` consumes `heading-3` yet, so there's no visual-regression
+  risk.
+
+**Drawer's header wasn't pinned.** Reported as "content gets hidden with
+nothing on screen signaling you can scroll to it" — verified the scroll
+mechanism itself already worked (`Drawer.Popup`'s `overflow-y: auto`, bounded
+height in both variants), but the whole popup, header row included, scrolled
+as one block, so the title/close button could scroll out of view along with
+everything else. No component code change (`Drawer.Popup` still imposes no
+header structure, same as `Modal`) — fixed in both examples and the sandbox
+by pinning the consumer-authored header `Stack` with `position: sticky; top:
+0` plus an explicit background (needed since content scrolls underneath a
+sticky element) and a bottom border (signals the scroll boundary). See
+`COMPOSITION.md` §9 for the pattern and why it's simpler here than it would
+be for `Modal` (`Modal.Popup` pads the scroll container directly, which a
+sticky header inside it would need to cancel out with `calc()`).
+
+**Open question, not resolved this pass:** the newer file's small
+account/org-switcher dropdown menus measure a noticeably *lighter* shadow
+(`0 2px 6px` + `0 6px 20px`, both `rgba(0,0,0,0.06)`) than `shadow-level-3`,
+which `Select.Popup` was deliberately moved onto last pass based on the
+*other* Figma file's `Organisms / Modal, Popover` frame. The two sources
+disagree on how heavy a small, dense dropdown's shadow should be —
+`level-3` (heavy, 3-layer, matches Modal/Popover) or something closer to
+`level-1`/`level-2` (lighter, matches this file's menus). Not changed here
+to avoid re-litigating an already-deliberate fix without being asked;
+flagging so a future pass (or whoever builds `Menu`) can settle it with a
+clear product decision rather than by default.

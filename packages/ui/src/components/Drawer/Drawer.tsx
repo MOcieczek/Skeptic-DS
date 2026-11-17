@@ -7,7 +7,18 @@ export type DrawerRootProps = React.ComponentProps<typeof BaseDialog.Root>;
 export type DrawerTriggerProps = React.ComponentProps<typeof BaseDialog.Trigger>;
 export type DrawerPortalProps = React.ComponentProps<typeof BaseDialog.Portal>;
 export type DrawerBackdropProps = React.ComponentProps<typeof BaseDialog.Backdrop>;
-export type DrawerPopupProps = React.ComponentProps<typeof BaseDialog.Popup>;
+export type DrawerPopupProps = React.ComponentProps<typeof BaseDialog.Popup> & {
+  /**
+   * "edge" (default): full-height, flush with the right edge, backdrop
+   * behind it — a page-blocking surface. Pair with the default `modal`
+   * (Drawer.Root) and render Drawer.Backdrop.
+   * "floating": inset from the viewport edges on all 4 sides, rounded on
+   * all 4 corners, no backdrop — a non-blocking surface. Pair with
+   * `<Drawer.Root modal={false}>` and don't render Drawer.Backdrop. See
+   * COMPOSITION.md for when to reach for each.
+   */
+  variant?: "edge" | "floating";
+};
 export type DrawerTitleProps = React.ComponentProps<typeof BaseDialog.Title>;
 export type DrawerDescriptionProps = React.ComponentProps<typeof BaseDialog.Description>;
 export type DrawerCloseProps = React.ComponentProps<typeof BaseDialog.Close>;
@@ -37,8 +48,12 @@ const DrawerBackdrop = React.forwardRef<
 });
 
 const DrawerPopup = React.forwardRef<React.ElementRef<typeof BaseDialog.Popup>, DrawerPopupProps>(
-  function DrawerPopup(otherProps, ref) {
-    const defaultProps = { className: styles.Popup, "data-slot": "drawer-popup" };
+  function DrawerPopup({ variant = "edge", ...otherProps }, ref) {
+    const defaultProps = {
+      className: styles.Popup,
+      "data-slot": "drawer-popup",
+      "data-variant": variant,
+    };
     return <BaseDialog.Popup ref={ref} {...mergeProps(defaultProps, otherProps)} />;
   },
 );
@@ -65,13 +80,22 @@ const DrawerClose = React.forwardRef<React.ElementRef<typeof BaseDialog.Close>, 
 );
 
 /**
- * Full-height panel that slides in from the right edge of the screen, for a
- * multi-section surface (tabs + stacked settings groups) that would crowd a
- * centered Modal. Built on Base UI's Dialog (not its Drawer primitive) since
- * this doesn't need swipe-to-dismiss — see Base UI's dialog.md: "A panel
- * that slides in from the edge of the screen and doesn't need gesture
- * support is a positioned Dialog." See COMPOSITION.md for the
- * header/tabs/sections layout Figma's Drawer organism uses inside the popup.
+ * A side panel built on Base UI's Dialog (not its Drawer primitive) since
+ * neither variant below needs swipe-to-dismiss — see Base UI's dialog.md:
+ * "A panel that slides in from the edge of the screen and doesn't need
+ * gesture support is a positioned Dialog."
+ *
+ * Two variants, set via `Drawer.Popup`'s `variant` prop:
+ * - `"edge"` (default) — full-height, flush with the right edge, backdrop
+ *   behind it, page-blocking. For a multi-section surface (tabs + stacked
+ *   settings groups) that would crowd a centered Modal.
+ * - `"floating"` — inset from the viewport edges on all 4 sides, no
+ *   backdrop, non-blocking (pair with `<Drawer.Root modal={false}>` and
+ *   skip `Drawer.Backdrop`). For a supplementary panel — an insights/detail
+ *   view — the user can leave open while still working the page behind it.
+ *
+ * See COMPOSITION.md for the internal layout each variant uses and for
+ * choosing Drawer vs Modal vs Popover.
  */
 export const Drawer = {
   Root: DrawerRoot,
