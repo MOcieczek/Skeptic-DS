@@ -1,6 +1,6 @@
 import * as React from "react";
 import { NavArrowLeft, NavArrowRight } from "iconoir-react";
-import { IconButton } from "../IconButton/IconButton.js";
+import { Button } from "../Button/Button.js";
 import { Icon } from "../Icon/Icon.js";
 import styles from "./DatePicker.module.css";
 
@@ -98,7 +98,8 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(func
       {...otherProps}
     >
       <div className={styles.Nav} data-slot="date-picker-nav">
-        <IconButton
+        <Button
+          icon
           label="Previous month"
           variant="ghost"
           size="sm"
@@ -107,9 +108,10 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(func
           <Icon size="sm" className={styles.NavIcon}>
             <NavArrowLeft />
           </Icon>
-        </IconButton>
+        </Button>
         <p className={styles.MonthLabel}>{monthLabel}</p>
-        <IconButton
+        <Button
+          icon
           label="Next month"
           variant="ghost"
           size="sm"
@@ -118,7 +120,7 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(func
           <Icon size="sm" className={styles.NavIcon}>
             <NavArrowRight />
           </Icon>
-        </IconButton>
+        </Button>
       </div>
       <div className={styles.Weekdays} data-slot="date-picker-weekdays" aria-hidden="true">
         {WEEKDAY_LABELS.map((weekdayLabel) => (

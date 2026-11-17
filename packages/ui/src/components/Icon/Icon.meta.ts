@@ -15,7 +15,7 @@ export const meta: ComponentMeta = {
   examplesFile: "Icon.examples.tsx",
   usage: {
     do: [
-      "Pass `label` when the icon is the only content conveying meaning (e.g. an IconButton with no visible text).",
+      "Pass `label` when the icon is the only content conveying meaning (e.g. inside an icon-only `Button`).",
       "Leave `label` unset when the icon is purely decorative next to visible text that already says the same thing.",
       "Use an icon from `iconoir-react` (the DS's icon set — see RULES.md) as the child, not a hand-drawn SVG.",
     ],

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Check, NavArrowDown } from "iconoir-react";
+import { Check, NavArrowDown, Xmark } from "iconoir-react";
 import { Icon } from "../Icon/Icon.js";
 import { Button } from "./Button.js";
 
@@ -49,6 +49,52 @@ export function Sizes() {
 
 export function Disabled() {
   return <Button disabled>Disabled</Button>;
+}
+
+export function IconVariants() {
+  return (
+    <>
+      <Button icon label="Close" variant="default">
+        <Xmark />
+      </Button>
+      <Button icon label="Close" variant="secondary">
+        <Xmark />
+      </Button>
+      <Button icon label="Close" variant="outline">
+        <Xmark />
+      </Button>
+      <Button icon label="Close" variant="ghost">
+        <Xmark />
+      </Button>
+      <Button icon label="Close" variant="destructive">
+        <Xmark />
+      </Button>
+    </>
+  );
+}
+
+export function IconSizes() {
+  return (
+    <>
+      <Button icon label="Close" size="sm">
+        <Xmark />
+      </Button>
+      <Button icon label="Close" size="md">
+        <Xmark />
+      </Button>
+      <Button icon label="Close" size="lg">
+        <Xmark />
+      </Button>
+    </>
+  );
+}
+
+export function IconDisabled() {
+  return (
+    <Button icon label="Close" disabled>
+      <Xmark />
+    </Button>
+  );
 }
 
 export function Loading() {

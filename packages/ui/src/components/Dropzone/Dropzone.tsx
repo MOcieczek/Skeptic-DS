@@ -3,7 +3,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Page, PlusCircleSolid, Trash } from "iconoir-react";
 import { Icon } from "../Icon/Icon.js";
-import { IconButton } from "../IconButton/IconButton.js";
+import { Button } from "../Button/Button.js";
 import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden.js";
 import styles from "./Dropzone.module.css";
 
@@ -170,11 +170,11 @@ export const DropzoneFileItem = React.forwardRef<HTMLDivElement, DropzoneFileIte
             <p className={styles.FileError}>{errorMessage ?? "Upload failed"}</p>
           ) : null}
           {status !== "uploading" ? (
-            <IconButton label="Remove" variant="ghost" size="sm" onClick={onRemove}>
+            <Button icon label="Remove" variant="ghost" size="sm" onClick={onRemove}>
               <Icon size="sm">
                 <Trash />
               </Icon>
-            </IconButton>
+            </Button>
           ) : null}
         </>
       ),

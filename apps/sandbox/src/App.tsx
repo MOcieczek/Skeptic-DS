@@ -12,7 +12,6 @@ import {
   Field,
   Form,
   Heading,
-  IconButton,
   Icon,
   Radio,
   RadioGroup,
@@ -127,9 +126,9 @@ export function App() {
           <Badge variant="tag" color="purple">
             Purple
           </Badge>
-          <IconButton label="Close" variant="outline">
+          <Button icon label="Close" variant="outline">
             <Xmark />
-          </IconButton>
+          </Button>
         </Stack>
 
         <Separator orientation="horizontal" />

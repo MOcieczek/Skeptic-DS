@@ -44,6 +44,19 @@ describe("Button", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it("uses `label` as the accessible name and defaults icon variant to ghost", () => {
+    render(
+      <Button icon label="Close">
+        <svg />
+      </Button>,
+    );
+    const el = screen.getByRole("button", { name: "Close" });
+    expect(el).toHaveAttribute("data-slot", "button");
+    expect(el).toHaveAttribute("data-icon", "");
+    expect(el).toHaveAttribute("data-variant", "ghost");
+    expect(el).toHaveAttribute("data-size", "md");
+  });
+
   it("forwards a ref to the underlying button element", () => {
     let node: HTMLButtonElement | null = null;
     render(

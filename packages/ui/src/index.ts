@@ -1,9 +1,6 @@
 export { Button } from "./components/Button/Button.js";
 export type { ButtonProps, ButtonVariant, ButtonSize } from "./components/Button/Button.js";
 
-export { IconButton } from "./components/IconButton/IconButton.js";
-export type { IconButtonProps, IconButtonVariant } from "./components/IconButton/IconButton.js";
-
 export { Badge } from "./components/Badge.js";
 export type { BadgeProps, BadgeVariant, BadgeColor } from "./components/Badge.js";
 

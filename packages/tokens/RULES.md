@@ -206,6 +206,21 @@ a presentational formatting toolbar — it reports which button was pressed via
 concern, same as `Toast` not implementing notification scheduling). Use plain
 `Input`/`Textarea` + `Field.*` when none of that is needed.
 
+**`IconButton` merged into `Button` (`icon` + `label` props):** the two
+components were already the same element under the hood — `IconButton` was
+a thin wrapper that forced square sizing and a required `label`. Rather
+than keep two exports with duplicated variant/size types, `icon`/`label`
+are now props on `Button` itself: `icon: true` applies the square sizing
+(reusing `IconButton`'s per-size widths, now under `.Button[data-icon]`)
+and defaults `variant` to `"ghost"` (matching `IconButton`'s old default)
+unless overridden; `label` is required (and becomes `aria-label`) exactly
+when `icon` is true, enforced by a discriminated union on `ButtonProps`.
+`data-slot` stays `"button"` in both modes — `data-icon` is the boolean
+flag, following the same presence-attribute pattern as `data-disabled`.
+Every internal consumer (`TextField`'s clear button, `RichTextarea`'s
+toolbar, `DatePicker`'s month nav, `Dropzone`'s remove button) was updated
+to `<Button icon label="…">`.
+
 `DatePicker`'s selected-day fill reuses the existing `primary`/`primary-fg`
 pair (Figma's literal was pure black, but that's exactly the role `primary`
 already plays — a high-contrast filled control — and reusing it means the
@@ -235,11 +250,11 @@ pnpm won't resolve it as a phantom dependency through the workspace).
 
 ```tsx
 import { Trash } from "iconoir-react";
-import { Icon, IconButton } from "@skeptic-ds/ui";
+import { Button, Icon } from "@skeptic-ds/ui";
 
-<IconButton label="Remove">
+<Button icon label="Remove">
   <Icon size="sm"><Trash /></Icon>
-</IconButton>
+</Button>
 ```
 
 - Always size through `Icon`'s `size` prop, never through the icon's own

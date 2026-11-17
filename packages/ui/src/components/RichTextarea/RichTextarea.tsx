@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Bold, Code, Italic, Link, List, NumberedListLeft, Quote, Strikethrough, Underline } from "iconoir-react";
-import { IconButton } from "../IconButton/IconButton.js";
+import { Button } from "../Button/Button.js";
 import styles from "./RichTextarea.module.css";
 
 const TOOLBAR_ACTIONS = [
@@ -70,8 +70,9 @@ export const RichTextarea = React.forwardRef<HTMLTextAreaElement, RichTextareaPr
         >
           <div className={styles.Toolbar} role="toolbar" aria-label="Formatting">
             {TOOLBAR_ACTIONS.map(({ label: actionLabel, Icon: ActionIcon }) => (
-              <IconButton
+              <Button
                 key={actionLabel}
+                icon
                 label={actionLabel}
                 variant="ghost"
                 size="sm"
@@ -79,7 +80,7 @@ export const RichTextarea = React.forwardRef<HTMLTextAreaElement, RichTextareaPr
                 onClick={() => onToolbarAction?.(actionLabel)}
               >
                 <ActionIcon />
-              </IconButton>
+              </Button>
             ))}
           </div>
           <textarea

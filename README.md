@@ -71,8 +71,8 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 
 | Component                          | Base                              | Notes |
 | ----------------------------------- | ---------------------------------- | ----- |
-| `Button`                            | plain `<button>`                   | `variant`: `default` \| `secondary` \| `outline` \| `ghost` \| `destructive` (default `"default"`). `size`: `sm` \| `md` \| `lg` (default `"md"`). |
-| `Badge`                             | plain `<span>`                     | `variant`: `default` \| `secondary` \| `outline` \| `destructive` \| `tag` (default `"default"`). `tag` variant takes `data-color`: `gray` \| `red` \| `green` \| `blue` \| `purple`. |
+| `Button`                            | plain `<button>`                   | `variant`: `default` \| `secondary` \| `outline` \| `ghost` \| `destructive` (default `"default"`). `size`: `sm` \| `md` \| `lg` (default `"md"`). `icon` + `label` for a square, icon-only button (defaults `variant` to `"ghost"`). |
+| `Badge`                             | plain `<span>`                     | `variant`: `default` \| `secondary` \| `outline` \| `destructive` \| `tag` (default `"default"`). `tag` variant takes `color`: `gray` \| `red` \| `green` \| `yellow` \| `blue` \| `purple`. |
 | `Chip`                              | plain element (`useRender`)        | `leadingIcon`/`trailingIcon` slots; `onRemove` for a removable chip; `selected` for the filled/active look. |
 | `Tabs`                              | Base UI `Tabs` (`@base-ui/react/tabs`) | `.Root/.List/.Tab/.Panel`. Segmented pill style — the active tab's own background shows selection, no `.Indicator`. |
 | `Search`                            | plain element (`useRender`)        | A search input with a leading icon; `label` sets the accessible name (no visible `<label>`). |
@@ -85,7 +85,7 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Tooltip`                           | Base UI `Tooltip`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup`. |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
-IconButton, Checkbox, Select, Dialog, Popover, Menu, Toast, Avatar, etc.)
+Checkbox, Select, Dialog, Popover, Menu, Toast, Avatar, etc.)
 land in Phase 2/3; `Tabs`, `Chip`, `Search`, `TextField`, `RichTextarea`,
 `DatePicker`, `Dropzone` and `Toast` have already landed, built to match the
 Figma source file atom-for-atom. **Next candidates**: Combobox, DataTable —

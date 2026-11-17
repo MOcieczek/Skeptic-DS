@@ -24,6 +24,12 @@
 .Button[data-size="sm"] { height: 28px; padding-inline: var(--sk-space-4); font-size: var(--sk-font-size-xs); line-height: var(--sk-line-height-tight); }
 .Button[data-size="lg"] { height: 48px; padding-inline: var(--sk-space-8); font-size: var(--sk-font-size-lg); line-height: var(--sk-line-height-normal); }
 
+/* Icon-only — square, no inline padding or label gap */
+.Button[data-icon] { padding-inline: 0; gap: 0; }
+.Button[data-icon][data-size="sm"] { width: 28px; }
+.Button[data-icon][data-size="md"] { width: 40px; }
+.Button[data-icon][data-size="lg"] { width: 48px; }
+
 /* Variants */
 .Button[data-variant="default"] {
   background-color: var(--sk-color-primary);

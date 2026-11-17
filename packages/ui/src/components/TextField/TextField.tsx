@@ -3,7 +3,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { InfoCircle, Xmark } from "iconoir-react";
 import { Icon } from "../Icon/Icon.js";
-import { IconButton } from "../IconButton/IconButton.js";
+import { Button } from "../Button/Button.js";
 import { Tooltip } from "../Tooltip.js";
 import styles from "./TextField.module.css";
 
@@ -97,7 +97,8 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(func
           props: mergeProps<"input">(defaultProps, otherProps),
         })}
         {onClear && !disabled ? (
-          <IconButton
+          <Button
+            icon
             label="Clear"
             variant="ghost"
             size="sm"
@@ -105,7 +106,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(func
             onClick={onClear}
           >
             <Xmark />
-          </IconButton>
+          </Button>
         ) : null}
       </div>
       {error && errorMessage ? (

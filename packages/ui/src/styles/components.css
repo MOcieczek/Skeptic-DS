@@ -33,8 +33,7 @@
   }
 }
 
-/* Button / IconButton moved to components/Button/Button.module.css and
-   components/IconButton/IconButton.module.css (Phase 2). */
+/* Button (icon-only mode included) moved to components/Button/Button.module.css (Phase 2). */
 
 /* Input moved to components/Input/Input.module.css (Phase 2). */
 
