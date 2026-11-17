@@ -257,3 +257,36 @@ import { Icon, IconButton } from "@skeptic-ds/ui";
   this replaced every ad-hoc glyph component that existed before it
   (`DatePicker`'s chevrons, `Dropzone`'s add/file/trash icons, the
   sandbox's close/caret/check/info icons).
+
+## New atoms — `Chip`, `Tabs`, `Search`
+
+Added to close the gap between this package and Figma's "Atoms" page
+(`Chips`, `Controls` → `Tabs`/`Fitted tabs`, and `Search` frames). All three
+map entirely onto existing tokens — no new primitives or semantics were
+needed:
+
+- **`Chip`**: Figma's three states (default/hover/selected) use
+  `rgba(0,0,0,0.1)` border and `rgba(0,0,0,0.05)` fill. `rgba(0,0,0,0.1)` is
+  an exact match for `border-subtle`; `rgba(0,0,0,0.05)` has no primitive of
+  its own, but it's close enough in weight to the existing `accent` token
+  (`gray.100`, used for `Input`'s hover fill) to reuse rather than add a new
+  5%-alpha step — so `Chip`'s hover/selected fill is `accent`, not a new
+  token. Radius 48px → `radius-full` (same reasoning as `Button`: any value
+  ≥ half the control's height is fully rounded).
+- **`Tabs`**: the segmented-pill container's `rgba(0,0,0,0.05)` fill is
+  `accent` for the same reason as `Chip`. The active tab's drop shadow
+  (`0px 2px 1px rgba(0,0,0,0.07)`) doesn't match any shadow token exactly,
+  but it's the same "barely-there" role as `shadow-xs` (already used for
+  `Button`'s resting shadow), so it reuses that instead of adding a new,
+  near-duplicate shadow step.
+- **`Search`**: adapted deliberately, not pixel-copied. Figma's `Search`
+  atom is borderless until focused (correct for its one in-header use
+  case), but that's a one-off treatment, not this system's input language.
+  `Search` instead reuses `Input`/`TextField`'s established filled-box
+  pattern (`surface-subtle` rest → `accent` hover → `surface` +
+  `border-emphasis` + `shadow-md` focus) so it looks consistent sitting next
+  to any other field in the system. The full "search-with-results-dropdown"
+  pattern shown in Figma (grouped results, avatars, a "no results" state)
+  is a product-specific organism, not an atom — it isn't built here; compose
+  it in product code from `Search` plus your own results list when a real
+  product need calls for it.

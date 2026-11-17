@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Calendar, Check, InfoCircle, NavArrowDown, Xmark } from "iconoir-react";
+import { Calendar, Check, InfoCircle, NavArrowDown, User, Xmark } from "iconoir-react";
 import {
   Badge,
   Button,
   Checkbox,
   CheckboxGroup,
+  Chip,
   DatePicker,
   Dropzone,
   DropzoneFileItem,
@@ -16,10 +17,12 @@ import {
   Radio,
   RadioGroup,
   RichTextarea,
+  Search,
   Select,
   Separator,
   Stack,
   Switch,
+  Tabs,
   Text,
   TextField,
   Textarea,
@@ -261,6 +264,52 @@ export function App() {
             onClear={() => {}}
           />
           <RichTextarea label="Label" optional placeholder="Enter a description" helperText="Helper text" />
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Chips
+        </Heading>
+
+        <Stack direction="row" gap="4" wrap align="center">
+          <Chip leadingIcon={<User />}>Item</Chip>
+          <Chip leadingIcon={<User />} onRemove={() => {}}>
+            Item
+          </Chip>
+          <Chip leadingIcon={<User />} selected onRemove={() => {}}>
+            Item
+          </Chip>
+          <Chip leadingIcon={<User />} trailingIcon={<NavArrowDown />}>
+            Item
+          </Chip>
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Tabs
+        </Heading>
+
+        <Tabs.Root defaultValue="overview" style={{ maxWidth: 420 }}>
+          <Tabs.List>
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="projects">Projects</Tabs.Tab>
+            <Tabs.Tab value="account">Account</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value="overview">Workspace stats and activity.</Tabs.Panel>
+          <Tabs.Panel value="projects">Milestones and deadlines.</Tabs.Panel>
+          <Tabs.Panel value="account">Profile and preferences.</Tabs.Panel>
+        </Tabs.Root>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Search
+        </Heading>
+
+        <Stack direction="column" gap="4" style={{ maxWidth: 420 }}>
+          <Search label="Search" placeholder="Search plan, customers, templates" />
         </Stack>
       </Stack>
     </div>

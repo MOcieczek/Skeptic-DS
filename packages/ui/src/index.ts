@@ -7,6 +7,9 @@ export type { IconButtonProps, IconButtonVariant } from "./components/IconButton
 export { Badge } from "./components/Badge.js";
 export type { BadgeProps, BadgeVariant, BadgeColor } from "./components/Badge.js";
 
+export { Chip } from "./components/Chip/Chip.js";
+export type { ChipProps } from "./components/Chip/Chip.js";
+
 export { Input } from "./components/Input/Input.js";
 export type { InputProps } from "./components/Input/Input.js";
 
@@ -89,6 +92,17 @@ export type { VisuallyHiddenProps } from "./components/VisuallyHidden/VisuallyHi
 
 export { Icon } from "./components/Icon/Icon.js";
 export type { IconProps, IconSize } from "./components/Icon/Icon.js";
+
+export { Tabs } from "./components/Tabs/Tabs.js";
+export type {
+  TabsRootProps,
+  TabsListProps,
+  TabsTabProps,
+  TabsPanelProps,
+} from "./components/Tabs/Tabs.js";
+
+export { Search } from "./components/Search/Search.js";
+export type { SearchProps } from "./components/Search/Search.js";
 
 export { Toggle } from "./components/Toggle.js";
 export type { ToggleProps } from "./components/Toggle.js";
