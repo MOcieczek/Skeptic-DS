@@ -17,6 +17,10 @@ Sources:
   `Dashboard` (`96:16930`), a standalone templates `List` (`96:19236`), and
   `Settings` (`166:46735` — the edge Drawer placed in a real page).
 
+See [`visual-references/`](./visual-references/) for a screenshot of each of
+the frames above — a visual supplement to the rules below, not a substitute
+for reading them.
+
 ## 1. Screen composition — the shell
 
 General rules for a whole page, confirmed identically across the Dashboard
