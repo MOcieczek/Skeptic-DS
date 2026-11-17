@@ -26,3 +26,12 @@ export function Disabled() {
     </label>
   );
 }
+
+export function CircleShape() {
+  return (
+    <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+      <Checkbox shape="circle" defaultChecked />
+      Rounded checkbox
+    </label>
+  );
+}

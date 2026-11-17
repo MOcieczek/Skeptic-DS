@@ -27,6 +27,7 @@ import {
   TextField,
   Textarea,
   Toast,
+  Tooltip,
   useToastManager,
 } from "@skeptic-ds/ui";
 
@@ -108,8 +109,23 @@ export function App() {
           <Button variant="ghost">Ghost</Button>
           <Button variant="destructive">Delete</Button>
           <Badge variant="secondary">New</Badge>
-          <Badge variant="tag" data-color="blue">
-            Tag
+          <Badge variant="tag" color="gray">
+            Gray
+          </Badge>
+          <Badge variant="tag" color="red">
+            Red
+          </Badge>
+          <Badge variant="tag" color="green">
+            Green
+          </Badge>
+          <Badge variant="tag" color="yellow">
+            Yellow
+          </Badge>
+          <Badge variant="tag" color="blue">
+            Blue
+          </Badge>
+          <Badge variant="tag" color="purple">
+            Purple
           </Badge>
           <IconButton label="Close" variant="outline">
             <Xmark />
@@ -176,7 +192,9 @@ export function App() {
             <Select.Trigger aria-label="Favorite apple">
               <Select.Value placeholder="Select apple" />
               <Select.Icon>
-                <NavArrowDown />
+                <Icon size="lg">
+                  <NavArrowDown />
+                </Icon>
               </Select.Icon>
             </Select.Trigger>
             <Select.Portal>
@@ -185,10 +203,12 @@ export function App() {
                   <Select.List>
                     {apples.map(({ label, value }) => (
                       <Select.Item key={value} value={value}>
-                        <Select.ItemIndicator>
-                          <Check />
-                        </Select.ItemIndicator>
                         <Select.ItemText>{label}</Select.ItemText>
+                        <Select.ItemIndicator>
+                          <Icon size="sm">
+                            <Check />
+                          </Icon>
+                        </Select.ItemIndicator>
                       </Select.Item>
                     ))}
                   </Select.List>
@@ -214,6 +234,21 @@ export function App() {
             </Toast.Viewport>
           </Toast.Portal>
         </Toast.Provider>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Tooltip
+        </Heading>
+
+        <Tooltip.Root defaultOpen>
+          <Tooltip.Trigger render={<Button variant="outline">Hover me</Button>} />
+          <Tooltip.Portal>
+            <Tooltip.Positioner sideOffset={8}>
+              <Tooltip.Popup>One-line tooltip</Tooltip.Popup>
+            </Tooltip.Positioner>
+          </Tooltip.Portal>
+        </Tooltip.Root>
 
         <Separator orientation="horizontal" />
 

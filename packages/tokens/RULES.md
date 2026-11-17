@@ -290,3 +290,208 @@ needed:
   is a product-specific organism, not an atom — it isn't built here; compose
   it in product code from `Search` plus your own results list when a real
   product need calls for it.
+
+## Styling sync — `Checkbox`, `Radio`, `Switch`
+
+Checked against Figma's `Atoms / Controls` master components
+(`Controls / Checkbox`, `Controls / Rounded Checkbox`, `Controls / Radio`,
+`Controls / Switch`), which turned out to differ from what was already
+built in several ways, not just size:
+
+- **Size**: all three were built at 24px (`space-6`); Figma uses 20px
+  (`space-7`) for `Checkbox`/`Radio`, and a 32×20px (`space-9`×`space-7`)
+  track for `Switch` (was 36×24px).
+- **Rest-state border**: `rgba(0,0,0,0.2)` — an exact match for the
+  existing `fg-disabled` token — not `border-strong` as before.
+- **Checked fill**: `#222222`, an exact match for the existing
+  `surface-contrast` token (already used by `DatePicker`'s selected day),
+  not `fg`. The checkmark/dot color on top of it is `fg-on-contrast`
+  (white), not `fg`.
+- **`Switch`'s track was rebuilt as filled, not bordered**: Figma's rest
+  state fills the whole 32×20 track with `fg-disabled`
+  (`rgba(0,0,0,0.2)`), it doesn't show a white track with a border. The
+  thumb is always `fg-on-contrast` (white) in both states — only the track
+  color and the thumb's position change.
+- **`Radio`'s checked state was wrong, not just mis-sized**: Figma's
+  selected radio fills the *entire* 20px circle with `surface-contrast`
+  and shows a small `fg-on-contrast` dot (8px, `space-4`) in the middle —
+  not a white circle with a colored border and a small colored dot, which
+  is what was built originally.
+- **`Checkbox` gained a `shape` prop** (`"square"` default, `"circle"`) to
+  also cover Figma's separate `Controls / Rounded Checkbox` master
+  component, which is visually identical to `Checkbox` except for
+  `border-radius: full` instead of `radius-md` — not worth a second
+  component for one radius difference.
+
+All of the above map onto existing tokens; no new primitives or semantics
+were added.
+
+## Styling sync — `Select`
+
+Figma's "Dropdown" atom turned out to be the same filled-field molecule as
+`Input`/`TextField`/`Search` (same `surface-subtle` → `accent` →
+`surface`+`border-emphasis` box, same label/helper-text row), just with a
+trailing chevron instead of a leading icon — not the compact, always-bordered
+control that was built originally (32px tall, white background, visible
+border at rest). `Select.Trigger` was rebuilt to match that same box
+language, for the same consistency reason `Search` was.
+
+The popup (`Select.Popup`) uses `radius-xl` (12px) with `radius-lg` (8px,
+`xl` minus the popup's own `space-2` padding — the usual concentric-radius
+relationship) for `Select.Item`, and highlighted items use `surface-subtle`
+(an exact match for Figma's `#f8f8f8`), not `accent-hover`.
+
+`Select.Item`'s layout also changed from a grid with a leading indicator
+column to a flex row with a trailing one — Figma's check mark sits after
+the label, not before it. `Select.ItemText` must come before
+`Select.ItemIndicator` in JSX now (documented in `Select.meta.ts`).
+
+`Select.examples.tsx` also had two leftover hand-drawn SVGs
+(`CaretUpDownIcon`, `CheckIcon`) that predated the Iconoir adoption pass —
+replaced with `iconoir-react`'s `NavArrowDown`/`Check`, matching every other
+component.
+
+## Styling sync — Badge tag colors
+
+Figma's tag reference ("tags" frame, `Organisms / Drawer`) shows four tag
+hues — Green, Red, Yellow, Grey — each in three intensities (soft, soft
+with a darker border, solid). Skeptic DS's `tag` variant only has one
+intensity per color, so each color here maps to Figma's *lightest* tier
+(background + border), with the text color reused from whichever existing
+semantic `fg`/`palette` token already matches that tier's intent most
+closely (see below) rather than introducing a near-duplicate shade.
+
+- `label.red.fg` and `label.green.fg` now reference `{palette.danger}` /
+  `{palette.success}` instead of hardcoded hex — same visual intent
+  (red/green now reuse the one danger/success red-green already defined
+  elsewhere in the system), and `green.fg` moves from `#15803d` to the
+  exact `#16a34a` success token, matching Figma's own mid-tier green text.
+- Added `label.yellow` (new: Figma has no DS equivalent for this color).
+  `bg` is a new primitive (`#fefce8`, Figma's literal tier-1 yellow) since
+  no existing token serves that pale-yellow role; `fg` reuses the existing
+  `{palette.attention}` token rather than adding a new amber shade.
+- Figma's tags all carry a border matching the tag's hue. Badge's base
+  rule already had `border: 1px solid transparent` (unused); the tag
+  variant now sets `border-color` per color, reusing the existing
+  `border-danger` / `border-success` / `border-attention` tokens — all
+  three are exact hex matches to Figma's tier-1 borders. `gray`/`blue`/
+  `purple` have no Figma-defined tag of that hue, so they fall back to
+  `border-subtle` for visual consistency with the bordered colors.
+- `blue` and `purple` are kept as-is (no Figma reference found for them in
+  this pass) — additive extras beyond Figma's set, not a conflict with it.
+
+## Styling sync — Toast, Tooltip
+
+`Toast` already matched Figma exactly before this pass — `surface-contrast`
+background, `fg-on-contrast` text, `radius-full`, `shadow-overlay`, and
+every spacing value (`space-10` height, `space-6` padding, `space-9`/
+`space-4` gaps) are all exact-value token matches to Figma's "Toast" atom.
+No changes made.
+
+`Tooltip`'s popup was using the wrong dark fill (`gray-900` = `#18181b`,
+not Figma's `#222222`) instead of `surface-contrast` (the same fill Toast/
+Checkbox/Radio/Switch already use for this exact role) — fixed. Also
+fixed: radius (`radius-sm`/4px → `radius-lg`/8px, matching Figma's
+one-line tooltip), vertical padding (`space-2`/4px → `space-3`/6px,
+horizontal was already `space-4`/8px and correct), text color (raw
+`color-white` → semantic `fg-on-contrast`), and weight (`medium` → `normal`,
+matching Figma's one-line tooltip text, which is Regular not Medium).
+
+Figma's "Tooltip" atom also has three richer variants (header+description,
+a "with days" chip-and-chevron row, a multi-line email list) that the
+current `Tooltip` component — a plain single-string Base UI wrapper — does
+not support. Not built: these are composite content patterns, not a
+plain-tooltip style variant, and out of scope for a styling-values sync;
+flagging here in case a future product need calls for a richer
+Tooltip/Popover variant.
+
+No exact-match shadow token exists for Figma's tooltip shadow (two
+`rgba(0,0,0,0.06)` layers, 2px/6px and 6px/20px) — every existing shadow
+token (`shadow-sm` through `shadow-lg`, `level-1..3`, `overlay`) differs in
+blur/spread/color enough that none is a clean match. Left `shadow-md` in
+place (already in use, visually close) rather than add a near-duplicate
+shadow token for a barely-perceptible difference.
+
+## Styling sync — DatePicker, Dropzone
+
+`DatePicker` was already a near-exact match against Figma's "Date Picker"
+atom: day cell size/radius (`space-9`/`radius-full`), the outside-month
+color (`fg-disabled` — already an exact match to Figma's
+`rgba(0,0,0,0.2)`), and the selected-day fill (`primary`/`primary-fg`,
+`#18181b` vs Figma's literal `#000000` — near enough not to chase) all
+check out. Figma renders the weekday header and nav chevrons as
+`rgba(0,0,0,0.6)` / `rgba(0,0,0,0.4)` (exact matches to the existing
+`border-emphasis` / `border-placeholder-hover` alpha tokens), while the DS
+uses the opaque `fg-muted` / `fg-subtle` grays for that same role — close
+in luminance, not exact. Left as-is: swapping only DatePicker to the
+alpha-based border tokens for text would make it the odd one out against
+every other component's use of `fg-muted`/`fg-subtle` for secondary/
+tertiary text, which is a bigger consistency cost than the small color
+delta it would fix. No code changes to DatePicker.
+
+`Dropzone`'s main drop box (`.Box`) already matched Figma's "Upload" atom
+almost exactly (`border-placeholder` background, dashed `rgba(0,0,0,0.2)`
+border, hint/description font sizes and line-heights, `space-5`/`space-2`
+gaps all exact). Two real mismatches fixed:
+- Vertical padding was `space-9` (32px); Figma's "Upload" atom uses 20px,
+  an exact match for `space-7` — fixed.
+- `.FileItem`'s filename (`.Name`) was colored `fg` (near-black `#18181b`),
+  but Figma's file-name caption is `rgba(0,0,0,0.6)` — a visibly lighter
+  weight, matching the DS's own `fg-muted` role used for every other
+  secondary label in this same component. Fixed `fg` → `fg-muted`
+  (reusing the existing muted-text role rather than chasing the literal
+  alpha value, for the same consistency reason DatePicker's grays were
+  left alone).
+
+Also fixed at the token level (affects every future consumer, not just
+Dropzone): the semantic **`caption`**/**`caption-medium`** typography
+tokens had the wrong `fontSize` (`caption` used `fontSize.sm` = 13px
+instead of `fontSize.xs` = 12px) and the wrong `lineHeight` (both used
+`tight`/`normal` instead of `snug` = 1.3333, which is the only ratio that
+resolves to Figma's literal 16px at a 12px font size). Figma's "Caption"
+text style is 12px/16px for both Regular and Medium weight (confirmed via
+the Tooltip and Dropzone atoms) — `caption` now reads
+`fontSize.xs`/`fontWeight.normal`/`lineHeight.snug`, `caption-medium`
+`fontSize.xs`/`fontWeight.medium`/`lineHeight.snug`. Only
+`Dropzone.module.css`'s `.Name` referenced `typography-caption` before
+this fix, and nothing yet references `typography-caption-medium`, so this
+was a safe, contained correction with no other visual side effects.
+
+## Styling sync — Heading scale
+
+Figma has a dedicated Typography foundations frame (`Section` node, under
+the "Components" canvas) spelling out the full type scale in px, which is
+a stronger source than inferring sizes from individual component
+snippets: Heading 1 = 32/40, Heading 2 = 24/32, Heading 3 = 18/24,
+Body = 16/24, Subhead = 14/20, Caption = 12/16 (Regular and Medium share
+the same size/line-height per step). This confirms the `caption` fix above
+independently, and also caught the following in `heading-1`/`heading-2`/
+`heading-3`:
+
+- `heading-1` used `fontSize.xxxl` (30px); Figma wants 32px, an exact
+  match for the existing `fontSize.32` token (already defined, just
+  unused by any heading step) — fixed. `lineHeight.tight` (1.25 × 32 = 40)
+  was already exactly right.
+- `heading-2`'s `fontSize.xxl` (24px) was already correct, but its
+  `lineHeight.tight` (1.25 × 24 = 30) should be `lineHeight.snug`
+  (1.3333 × 24 = 32, Figma's exact value) — fixed.
+- `heading-3` used `fontSize.xl` (20px); Figma wants 18px, which sits in
+  a genuine gap in the scale (`lg`=16, `xl`=20, nothing at 18) — added a
+  new core token `fontSize.18` (`1.125rem`, same one-off-literal naming
+  as the existing `fontSize.15`/`fontSize.32`) and switched `heading-3` to
+  it, with `lineHeight.snug` (1.3333 × 18 = 24, exact).
+
+`heading-4`/`5`/`6` have no counterpart in Figma's foundations frame (it
+only defines Heading 1–3) — left untouched, they're DS-specific scale
+extensions beyond Figma's defined set.
+
+The same foundations frame's color legend also independently confirms
+several mappings already used elsewhere in this sync pass: `#222222` for
+titles (→ `surface-contrast`), `rgba(0,0,0,0.6)` "Secondary text"
+(→ roughly `fg-muted`), `rgba(0,0,0,0.2)` "Disabled text" (→ `fg-disabled`,
+exact), `rgba(0,0,0,0.1)` "Borders, dividers" (→ `border-subtle`, exact),
+`#F8F8F8` "Backgrounds" (→ `surface-subtle`, exact), and `rgba(0,0,0,0.05)`
+"Hovers" (→ `accent`'s `gray.100`/`#f4f4f5`, close enough not to change —
+a 5%-black overlay and `#f4f4f5` differ by only ~2 of 255 luminance
+units). No further token changes made from this legend; it validates
+decisions already made above rather than raising new ones.

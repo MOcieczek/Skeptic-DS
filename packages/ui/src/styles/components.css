@@ -77,26 +77,39 @@
   color: var(--sk-color-danger-fg);
 }
 
-/* Tag variant — soft tinted color pairs, for scannable category/label chips */
+/* Tag variant — soft tinted color pairs, for scannable category/label chips.
+   Figma's tag chips carry a matching-hue border; reuse the existing
+   border-{danger,success,attention} tokens (gray/blue/purple have no
+   Figma-defined border, so they fall back to border-subtle). */
 [data-slot="badge"][data-variant="tag"][data-color="gray"] {
   background-color: var(--sk-color-label-gray-bg);
   color: var(--sk-color-label-gray-fg);
+  border-color: var(--sk-color-border-subtle);
 }
 [data-slot="badge"][data-variant="tag"][data-color="red"] {
   background-color: var(--sk-color-label-red-bg);
   color: var(--sk-color-label-red-fg);
+  border-color: var(--sk-color-border-danger);
 }
 [data-slot="badge"][data-variant="tag"][data-color="green"] {
   background-color: var(--sk-color-label-green-bg);
   color: var(--sk-color-label-green-fg);
+  border-color: var(--sk-color-border-success);
+}
+[data-slot="badge"][data-variant="tag"][data-color="yellow"] {
+  background-color: var(--sk-color-label-yellow-bg);
+  color: var(--sk-color-label-yellow-fg);
+  border-color: var(--sk-color-border-attention);
 }
 [data-slot="badge"][data-variant="tag"][data-color="blue"] {
   background-color: var(--sk-color-label-blue-bg);
   color: var(--sk-color-label-blue-fg);
+  border-color: var(--sk-color-border-subtle);
 }
 [data-slot="badge"][data-variant="tag"][data-color="purple"] {
   background-color: var(--sk-color-label-purple-bg);
   color: var(--sk-color-label-purple-fg);
+  border-color: var(--sk-color-border-subtle);
 }
 
 /* -----------------------------------------------------------------------------
@@ -206,13 +219,13 @@
 [data-slot="tooltip-popup"] {
   font-family: var(--sk-font-family-sans);
   font-size: var(--sk-font-size-xs);
-  font-weight: var(--sk-font-weight-medium);
+  font-weight: var(--sk-font-weight-normal);
   line-height: var(--sk-line-height-tight);
-  color: var(--sk-color-white);
-  background-color: var(--sk-color-gray-900);
-  padding-block: var(--sk-space-2);
+  color: var(--sk-color-fg-on-contrast);
+  background-color: var(--sk-color-surface-contrast);
+  padding-block: var(--sk-space-3);
   padding-inline: var(--sk-space-4);
-  border-radius: var(--sk-radius-sm);
+  border-radius: var(--sk-radius-lg);
   box-shadow: var(--sk-shadow-md);
   transition: opacity var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
               transform var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);

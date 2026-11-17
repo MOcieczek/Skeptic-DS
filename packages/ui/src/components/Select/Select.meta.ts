@@ -42,7 +42,10 @@ export const meta: ComponentMeta = {
   componentTokens: [],
   examplesFile: "Select.examples.tsx",
   usage: {
-    do: ["Provide a Select.Value placeholder and label the trigger via an aria-label or a visible label."],
+    do: [
+      "Provide a Select.Value placeholder and label the trigger via an aria-label or a visible label.",
+      "Put Select.ItemText before Select.ItemIndicator — Figma's check mark is trailing, not leading.",
+    ],
     dont: ["Don't use Select for large filterable lists — prefer a Combobox once one exists in the system."],
   },
 };

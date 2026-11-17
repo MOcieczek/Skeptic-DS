@@ -39,6 +39,7 @@
       "gray": { "bg": { "$type": "color", "$value": "{palette.label.gray.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.gray.fg}" } },
       "red": { "bg": { "$type": "color", "$value": "{palette.label.red.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.red.fg}" } },
       "green": { "bg": { "$type": "color", "$value": "{palette.label.green.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.green.fg}" } },
+      "yellow": { "bg": { "$type": "color", "$value": "{palette.label.yellow.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.yellow.fg}" } },
       "blue": { "bg": { "$type": "color", "$value": "{palette.label.blue.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.blue.fg}" } },
       "purple": { "bg": { "$type": "color", "$value": "{palette.label.purple.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.purple.fg}" } }
     }

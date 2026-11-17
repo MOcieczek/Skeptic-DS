@@ -1,7 +1,7 @@
 import * as React from "react";
 
 export type BadgeVariant = "default" | "secondary" | "outline" | "destructive" | "tag";
-export type BadgeColor = "gray" | "red" | "green" | "blue" | "purple";
+export type BadgeColor = "gray" | "red" | "green" | "yellow" | "blue" | "purple";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;

@@ -39,6 +39,7 @@
       "gray": { "bg": { "$type": "color", "$value": "{color.gray.700}" }, "fg": { "$type": "color", "$value": "{color.gray.50}" } },
       "red": { "bg": { "$type": "color", "$value": "#7f1d1d" }, "fg": { "$type": "color", "$value": "#fca5a5" } },
       "green": { "bg": { "$type": "color", "$value": "#14532d" }, "fg": { "$type": "color", "$value": "#86efac" } },
+      "yellow": { "bg": { "$type": "color", "$value": "#78350f" }, "fg": { "$type": "color", "$value": "#fde68a" } },
       "blue": { "bg": { "$type": "color", "$value": "#1e3a8a" }, "fg": { "$type": "color", "$value": "#93c5fd" } },
       "purple": { "bg": { "$type": "color", "$value": "#581c87" }, "fg": { "$type": "color", "$value": "#d8b4fe" } }
     }

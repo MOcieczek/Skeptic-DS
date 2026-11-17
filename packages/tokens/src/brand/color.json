@@ -23,11 +23,15 @@
       },
       "red": {
         "bg": { "$type": "color", "$value": "#fef2f2" },
-        "fg": { "$type": "color", "$value": "#b91c1c" }
+        "fg": { "$type": "color", "$value": "{palette.danger}" }
       },
       "green": {
         "bg": { "$type": "color", "$value": "#f0fdf4" },
-        "fg": { "$type": "color", "$value": "#15803d" }
+        "fg": { "$type": "color", "$value": "{palette.success}" }
+      },
+      "yellow": {
+        "bg": { "$type": "color", "$value": "#fefce8" },
+        "fg": { "$type": "color", "$value": "{palette.attention}" }
       },
       "blue": {
         "bg": { "$type": "color", "$value": "#eff6ff" },

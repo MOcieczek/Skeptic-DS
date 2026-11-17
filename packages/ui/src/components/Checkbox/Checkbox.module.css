@@ -2,24 +2,25 @@
   box-sizing: border-box;
   display: inline-flex;
   flex-shrink: 0;
-  width: var(--sk-space-6);
-  height: var(--sk-space-6);
+  width: var(--sk-space-7);
+  height: var(--sk-space-7);
   align-items: center;
   justify-content: center;
   padding: 0;
   margin: 0;
-  color: var(--sk-color-surface);
-  background-color: var(--sk-color-surface);
-  border: 1px solid var(--sk-color-border-strong);
-  border-radius: var(--sk-radius-sm);
+  color: var(--sk-color-fg-on-contrast);
+  background-color: transparent;
+  border: 1.5px solid var(--sk-color-fg-disabled);
+  border-radius: var(--sk-radius-md);
   transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
               border-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
 }
-.Checkbox:hover { border-color: var(--sk-color-fg-subtle); }
+.Checkbox[data-shape="circle"] { border-radius: var(--sk-radius-full); }
+.Checkbox:hover { border-color: var(--sk-color-border-emphasis); }
 .Checkbox[data-checked],
 .Checkbox[data-indeterminate] {
-  background-color: var(--sk-color-fg);
-  border-color: var(--sk-color-fg);
+  background-color: var(--sk-color-surface-contrast);
+  border-color: var(--sk-color-surface-contrast);
 }
 .Checkbox:focus-visible {
   outline: none;
@@ -41,6 +42,6 @@
 }
 
 .Icon {
-  width: var(--sk-space-4);
-  height: var(--sk-space-4);
+  width: var(--sk-space-5);
+  height: var(--sk-space-5);
 }

@@ -2,22 +2,22 @@
   box-sizing: border-box;
   display: inline-flex;
   flex-shrink: 0;
-  width: var(--sk-space-6);
-  height: var(--sk-space-6);
+  width: var(--sk-space-7);
+  height: var(--sk-space-7);
   align-items: center;
   justify-content: center;
   padding: 0;
   margin: 0;
-  color: var(--sk-color-surface);
-  background-color: var(--sk-color-surface);
-  border: 1px solid var(--sk-color-border-strong);
+  background-color: transparent;
+  border: 1.5px solid var(--sk-color-fg-disabled);
   border-radius: var(--sk-radius-full);
   transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
               border-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
 }
-.Radio:hover { border-color: var(--sk-color-fg-subtle); }
+.Radio:hover { border-color: var(--sk-color-border-emphasis); }
 .Radio[data-checked] {
-  border-color: var(--sk-color-fg);
+  background-color: var(--sk-color-surface-contrast);
+  border-color: var(--sk-color-surface-contrast);
 }
 .Radio:focus-visible {
   outline: none;
@@ -41,8 +41,8 @@
 }
 .Indicator::before {
   content: "";
-  width: var(--sk-space-3);
-  height: var(--sk-space-3);
+  width: var(--sk-space-4);
+  height: var(--sk-space-4);
   border-radius: var(--sk-radius-full);
-  background-color: var(--sk-color-fg);
+  background-color: var(--sk-color-fg-on-contrast);
 }
