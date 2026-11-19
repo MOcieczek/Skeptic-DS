@@ -13,8 +13,7 @@
   user-select: none;
   transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
               border-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
-              color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
-              box-shadow var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
+              color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
   /* default size = md: 40px tall, Subhead/Medium (14/20/500) — matches Figma's Button spec */
   height: 40px;
   padding-inline: var(--sk-space-6);
@@ -34,7 +33,6 @@
 .Button[data-variant="default"] {
   background-color: var(--sk-color-primary);
   color: var(--sk-color-primary-fg);
-  box-shadow: var(--sk-shadow-xs);
 }
 .Button[data-variant="default"]:hover { background-color: var(--sk-color-primary-hover); }
 
@@ -48,7 +46,6 @@
   background-color: var(--sk-color-surface);
   color: var(--sk-color-fg);
   border-color: var(--sk-color-border-strong);
-  box-shadow: var(--sk-shadow-xs);
 }
 .Button[data-variant="outline"]:hover { background-color: var(--sk-color-accent); }
 
@@ -61,7 +58,6 @@
 .Button[data-variant="destructive"] {
   background-color: var(--sk-color-danger);
   color: var(--sk-color-danger-fg);
-  box-shadow: var(--sk-shadow-xs);
 }
 .Button[data-variant="destructive"]:hover { filter: brightness(0.92); }
 
