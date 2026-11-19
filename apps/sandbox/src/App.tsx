@@ -1,5 +1,17 @@
 import { useEffect, useState } from "react";
-import { Building, Calendar, Check, InfoCircle, NavArrowDown, User, Xmark } from "iconoir-react";
+import {
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
+  Building,
+  Calendar,
+  Check,
+  InfoCircle,
+  NavArrowDown,
+  User,
+  Xmark,
+} from "iconoir-react";
 import {
   Badge,
   Button,
@@ -29,6 +41,8 @@ import {
   Textarea,
   Thumbnail,
   Toast,
+  Toggle,
+  ToggleGroup,
   Tooltip,
   useToastManager,
 } from "@skeptic-ds/ui";
@@ -364,6 +378,36 @@ export function App() {
           <Tabs.Panel value="projects">Milestones and deadlines.</Tabs.Panel>
           <Tabs.Panel value="account">Profile and preferences.</Tabs.Panel>
         </Tabs.Root>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Toggle Group
+        </Heading>
+
+        <Stack direction="row" gap="6" align="center">
+          <ToggleGroup defaultValue={["general"]}>
+            <Toggle value="general">General</Toggle>
+            <Toggle value="attributes">Attributes</Toggle>
+            <Toggle value="activity">Activity</Toggle>
+            <Toggle value="other">Other</Toggle>
+          </ToggleGroup>
+
+          <ToggleGroup defaultValue={["center"]}>
+            <Toggle value="left" aria-label="Align left">
+              <Icon size="sm"><AlignLeft /></Icon>
+            </Toggle>
+            <Toggle value="center" aria-label="Align center">
+              <Icon size="sm"><AlignCenter /></Icon>
+            </Toggle>
+            <Toggle value="right" aria-label="Align right">
+              <Icon size="sm"><AlignRight /></Icon>
+            </Toggle>
+            <Toggle value="justify" aria-label="Justify">
+              <Icon size="sm"><AlignJustify /></Icon>
+            </Toggle>
+          </ToggleGroup>
+        </Stack>
 
         <Separator orientation="horizontal" />
 
