@@ -4,6 +4,7 @@ export const meta: ComponentMeta = {
   name: "Switch",
   description: "A control that indicates whether a setting is on or off, built on Base UI's Switch primitive.",
   wraps: "@base-ui/react/switch",
+  category: "input",
   parts: ["Switch"],
   props: {},
   dataAttributes: [
@@ -19,6 +20,8 @@ export const meta: ComponentMeta = {
   ],
   componentTokens: [],
   examplesFile: "Switch.examples.tsx",
+  thumbnailExample: "Standalone",
+  defaultSpec: { part: "Switch" },
   usage: {
     do: ["Wrap it in a <label> or Field.Label for an accessible name."],
     dont: ["Don't use Switch for a binary choice that submits a form on its own — prefer Checkbox there."],

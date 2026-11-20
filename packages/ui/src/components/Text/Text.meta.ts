@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "Inline or block body copy. Renders a <span> by default; use `render` to change the tag (e.g. <p>, <label>).",
   wraps: null,
+  category: "display",
   parts: ["Text"],
   props: {
     variant: ["body", "muted", "subtle", "danger"],
@@ -14,6 +15,8 @@ export const meta: ComponentMeta = {
   dataAttributes: ["data-slot=text", "data-variant", "data-size", "data-weight"],
   componentTokens: [],
   examplesFile: "Text.examples.tsx",
+  thumbnailExample: "Variants",
+  defaultSpec: { part: "Text" },
   usage: {
     do: [
       "Use for any run of body copy, labels, or captions that isn't a Heading.",

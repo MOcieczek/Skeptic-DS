@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A click-or-drag file upload target, plus `Dropzone.FileItem` for listing the files chosen through it. Base UI has no file-upload primitive, so this follows the plain-element `useRender` pattern used by Heading/Text/Icon. The file list is a simple row (icon, name, status) rather than Figma's full thumbnail-grid pattern — no current product need for grid-style previews.",
   wraps: null,
+  category: "input",
   parts: ["Dropzone", "Dropzone.FileItem"],
   props: {
     disabled: ["false", "true"],
@@ -25,6 +26,8 @@ export const meta: ComponentMeta = {
     "--sk-typography-body-lg",
   ],
   examplesFile: "Dropzone.examples.tsx",
+  thumbnailExample: "Default",
+  defaultSpec: { part: "Dropzone" },
   usage: {
     do: [
       "Pass `onFilesSelected` to handle both a drop and the native file picker (clicking/pressing Enter on the target opens it).",

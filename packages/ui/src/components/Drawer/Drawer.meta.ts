@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "Compound component wrapping Base UI's Dialog primitive (not Base UI's own Drawer primitive, which adds swipe-gesture support neither variant here needs). Two variants via Drawer.Popup's `variant` prop: `edge` (default) — full-height, flush right, backdrop, page-blocking, for a multi-section surface like plan/template settings (Figma's `Organisms / Drawer`: Header row, Tabs strip, stacked labelled sections); `floating` — inset from the viewport edges, rounded on all 4 corners, no backdrop, non-blocking, for a supplementary panel like a plan's insights/detail view the user can leave open alongside the page. See COMPOSITION.md for both layouts and for choosing Drawer vs Modal vs Popover.",
   wraps: "@base-ui/react/dialog",
+  category: "overlay",
   parts: [
     "Drawer.Root",
     "Drawer.Trigger",
@@ -39,6 +40,23 @@ export const meta: ComponentMeta = {
     "--sk-typography-headline-medium",
   ],
   examplesFile: "Drawer.examples.tsx",
+  thumbnailExample: "Standalone",
+  defaultSpec: {
+    part: "Drawer.Root",
+    children: [
+      { part: "Drawer.Trigger" },
+      {
+        part: "Drawer.Portal",
+        children: [
+          { part: "Drawer.Backdrop" },
+          {
+            part: "Drawer.Popup",
+            children: [{ part: "Drawer.Title" }, { part: "Drawer.Close" }],
+          },
+        ],
+      },
+    ],
+  },
   usage: {
     do: [
       "Reach for Drawer when content needs tabs or more than one labelled section — that's what distinguishes it from Modal in Figma's own usage.",

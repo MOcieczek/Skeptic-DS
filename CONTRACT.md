@@ -93,14 +93,27 @@ Planned shape:
   "components": {
     "Button": {
       "wraps": null,
+      "category": "action",
       "parts": ["Button"],
       "props": { "variant": ["default", "secondary", "outline", "ghost", "destructive"], "size": ["sm", "md", "lg"] },
       "componentTokens": [],
-      "examplesFile": "Button.examples.tsx"
+      "examplesFile": "Button.examples.tsx",
+      "thumbnailExample": "Variants",
+      "defaultSpec": { "part": "Button" }
     }
   }
 }
 ```
+
+`category`, `thumbnailExample` and `defaultSpec` are optional, additive fields on
+`ComponentMeta` (`packages/ui/src/meta-types.ts`) — a declared composition
+tree for "what a default instance looks like," so a tool assembling a page
+doesn't have to run example code to work that out. `defaultSpec` nodes name
+either one of the component's own `parts` (dot notation, e.g.
+`"Select.Trigger"`) or, for a required child from another component, that
+component's own part name (e.g. `"Checkbox"` inside `CheckboxGroup`'s
+`defaultSpec`) — only the parts an actual default instance uses, not every
+declared part.
 
 Until this lands, Brand Canvas should read the component source directly
 (`packages/ui/src/components/*.tsx`) and the table in `README.md`.

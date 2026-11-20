@@ -4,6 +4,7 @@ export const meta: ComponentMeta = {
   name: "Checkbox",
   description: "A single checkbox, built on Base UI's Checkbox primitive, with a built-in check/dash indicator.",
   wraps: "@base-ui/react/checkbox",
+  category: "input",
   parts: ["Checkbox"],
   props: {
     shape: ["square", "circle"],
@@ -22,6 +23,8 @@ export const meta: ComponentMeta = {
   ],
   componentTokens: [],
   examplesFile: "Checkbox.examples.tsx",
+  thumbnailExample: "Standalone",
+  defaultSpec: { part: "Checkbox" },
   usage: {
     do: [
       "Wrap it in a <label> or Field.Label for an accessible name.",

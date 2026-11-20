@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A single-month calendar for choosing a date. Base UI has no date-picker primitive, so this follows the plain-element pattern with its own vanilla date math — no external date library. Supports controlled or uncontrolled `value`/`month`, and per-date disabling.",
   wraps: null,
+  category: "input",
   parts: ["DatePicker"],
   props: {},
   dataAttributes: [
@@ -20,6 +21,8 @@ export const meta: ComponentMeta = {
   ],
   componentTokens: ["--sk-typography-body-lg-medium"],
   examplesFile: "DatePicker.examples.tsx",
+  thumbnailExample: "Uncontrolled",
+  defaultSpec: { part: "DatePicker" },
   usage: {
     do: [
       "Use `isDateDisabled` to block unavailable dates (weekends, past dates, etc.) rather than hiding them.",

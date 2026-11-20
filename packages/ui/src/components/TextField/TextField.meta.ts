@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A labelled, single-line text input with an optional leading icon and trailing clear button — a filled-background field (surface-subtle at rest, surface on focus/error) distinct from the plainer Input/Field.Control pair.",
   wraps: null,
+  category: "input",
   parts: ["TextField"],
   props: {
     label: "ReactNode",
@@ -19,6 +20,8 @@ export const meta: ComponentMeta = {
   dataAttributes: ["data-slot=text-field", "data-slot=text-field-input", "data-error", "data-disabled"],
   componentTokens: [],
   examplesFile: "TextField.examples.tsx",
+  thumbnailExample: "Default",
+  defaultSpec: { part: "TextField" },
   usage: {
     do: [
       "Reach for TextField when the field needs a leading icon, a clear button, an info tooltip, or an \"Optional\" marker — e.g. a date or search field.",

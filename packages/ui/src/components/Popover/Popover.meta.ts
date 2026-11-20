@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "Compound component wrapping Base UI's Popover primitive — a lightweight panel anchored to its trigger (assignee pickers, mention lists, color pickers, inline date pickers). v1 covers Root/Trigger/Portal/Positioner/Popup/Title/Description/Close; Arrow/Backdrop/Viewport are deferred (no current product need — Figma's popovers have no caret and aren't modal). See COMPOSITION.md for layering vs Modal/Drawer and for the list-item pattern used inside Popup.",
   wraps: "@base-ui/react/popover",
+  category: "overlay",
   parts: [
     "Popover.Root",
     "Popover.Trigger",
@@ -33,6 +34,22 @@ export const meta: ComponentMeta = {
     "--sk-z-index-popover",
   ],
   examplesFile: "Popover.examples.tsx",
+  thumbnailExample: "Standalone",
+  defaultSpec: {
+    part: "Popover.Root",
+    children: [
+      { part: "Popover.Trigger" },
+      {
+        part: "Popover.Portal",
+        children: [
+          {
+            part: "Popover.Positioner",
+            children: [{ part: "Popover.Popup" }],
+          },
+        ],
+      },
+    ],
+  },
   usage: {
     do: [
       "Use Popover for content tied to a trigger (a button, a field) that should close on outside click — assignee pickers, mention lists, inline pickers.",

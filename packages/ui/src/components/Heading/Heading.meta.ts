@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A document heading. `level` picks the semantic tag (h1…h6); `size` picks the visual scale, so hierarchy and type scale can differ without skipping heading levels for appearance.",
   wraps: null,
+  category: "display",
   parts: ["Heading"],
   props: {
     level: ["1", "2", "3", "4", "5", "6"],
@@ -13,6 +14,8 @@ export const meta: ComponentMeta = {
   dataAttributes: ["data-slot=heading", "data-size"],
   componentTokens: [],
   examplesFile: "Heading.examples.tsx",
+  thumbnailExample: "Levels",
+  defaultSpec: { part: "Heading" },
   usage: {
     do: [
       "Pick `level` for document structure (don't skip levels); pick `size` for how it should look.",

@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A labelled, multi-line text field with a formatting toolbar above the text area — matches Figma's TextArea \"Rich text\" column. The toolbar is presentational only: it renders real, accessible buttons (Bold, Italic, Underline, Strikethrough, Link, lists, Quote, Code) and reports which one was activated via `onToolbarAction`, but does not implement rich-text editing itself — wire that up to your own markdown/rich-text logic. Use the plain `Textarea` + `Field.*` for an ordinary multi-line field with no toolbar.",
   wraps: null,
+  category: "input",
   parts: ["RichTextarea"],
   props: {
     label: "ReactNode",
@@ -17,6 +18,8 @@ export const meta: ComponentMeta = {
   dataAttributes: ["data-slot=rich-textarea", "data-error", "data-disabled"],
   componentTokens: [],
   examplesFile: "RichTextarea.examples.tsx",
+  thumbnailExample: "Default",
+  defaultSpec: { part: "RichTextarea" },
   usage: {
     do: [
       "Treat the toolbar buttons as presentational hooks — apply the actual formatting to the underlying value yourself in `onToolbarAction`.",

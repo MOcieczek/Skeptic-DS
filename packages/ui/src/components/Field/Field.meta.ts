@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "Compound component wrapping Base UI's Field primitive: groups a control with its label, description, and validation error.",
   wraps: "@base-ui/react/field",
+  category: "input",
   parts: [
     "Field.Root",
     "Field.Label",
@@ -35,6 +36,11 @@ export const meta: ComponentMeta = {
   ],
   componentTokens: [],
   examplesFile: "Field.examples.tsx",
+  thumbnailExample: "Basic",
+  defaultSpec: {
+    part: "Field.Root",
+    children: [{ part: "Field.Label" }, { part: "Field.Control" }, { part: "Field.Description" }],
+  },
   usage: {
     do: [
       "Use Field.Item to group a single checkbox/radio with its own label inside a CheckboxGroup/RadioGroup.",

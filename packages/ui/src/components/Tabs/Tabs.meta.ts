@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A segmented, pill-shaped tab control — matches Figma's \"Fitted tabs\" atom. Built on Base UI's Tabs primitive. The active tab gets its own white, shadowed pill rather than an underline indicator, so `Tabs.Indicator` isn't used.",
   wraps: "@base-ui/react/tabs",
+  category: "navigation",
   parts: ["Tabs.Root", "Tabs.List", "Tabs.Tab", "Tabs.Panel"],
   props: {},
   dataAttributes: [
@@ -17,6 +18,14 @@ export const meta: ComponentMeta = {
   ],
   componentTokens: [],
   examplesFile: "Tabs.examples.tsx",
+  thumbnailExample: "Default",
+  defaultSpec: {
+    part: "Tabs.Root",
+    children: [
+      { part: "Tabs.List", children: [{ part: "Tabs.Tab", count: 3 }] },
+      { part: "Tabs.Panel", count: 3 },
+    ],
+  },
   usage: {
     do: [
       "Give every `Tabs.Tab` a unique `value` and a matching `Tabs.Panel` with the same `value`.",

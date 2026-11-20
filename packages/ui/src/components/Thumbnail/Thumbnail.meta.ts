@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A fixed-size image tile for a client/brand logo or person avatar, built on Base UI's Avatar primitive — shows Thumbnail.Image once it loads, falling back to Thumbnail.Fallback (an icon or initials) when there's no image or it fails to load.",
   wraps: "@base-ui/react/avatar",
+  category: "display",
   parts: ["Thumbnail.Root", "Thumbnail.Image", "Thumbnail.Fallback"],
   props: {
     size: ["sm", "md", "lg", "xl"],
@@ -19,6 +20,11 @@ export const meta: ComponentMeta = {
   ],
   componentTokens: [],
   examplesFile: "Thumbnail.examples.tsx",
+  thumbnailExample: "Sizes",
+  defaultSpec: {
+    part: "Thumbnail.Root",
+    children: [{ part: "Thumbnail.Image" }, { part: "Thumbnail.Fallback" }],
+  },
   usage: {
     do: [
       "Use shape=\"square\" (default) for a client/brand logo tile — the rounded \"app icon\" look; shape=\"circle\" for a person avatar. Never mix the two for the same kind of entity (see COMPOSITION.md §6).",

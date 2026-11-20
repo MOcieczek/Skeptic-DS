@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A small pill — matches Figma's Chips atom. Composes a leading icon, a label, and either a trailing remove button (`onRemove`) or a trailing glyph (`trailingIcon`, e.g. a chevron for a dropdown-opening chip). `selected` gives the darker, filled look used once a filter chip is applied.",
   wraps: null,
+  category: "display",
   parts: ["Chip"],
   props: {
     leadingIcon: "ReactNode",
@@ -16,6 +17,8 @@ export const meta: ComponentMeta = {
   dataAttributes: ["data-slot=chip", "data-selected"],
   componentTokens: [],
   examplesFile: "Chip.examples.tsx",
+  thumbnailExample: "Default",
+  defaultSpec: { part: "Chip" },
   usage: {
     do: [
       "Use `render={<button />}` (the `useRender` pattern) to make the whole chip clickable, e.g. to toggle `selected`.",

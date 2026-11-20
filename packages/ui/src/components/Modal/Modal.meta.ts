@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "Compound component wrapping Base UI's Dialog primitive — a centered dialog for a focused task (share, assign, confirm), dimmed by a backdrop. For a panel anchored to its trigger instead of centered, use Popover; for an edge-anchored sliding panel, use Drawer. See COMPOSITION.md for how to lay out the header/body/actions inside Modal.Popup.",
   wraps: "@base-ui/react/dialog",
+  category: "overlay",
   parts: [
     "Modal.Root",
     "Modal.Trigger",
@@ -34,6 +35,23 @@ export const meta: ComponentMeta = {
     "--sk-z-index-modal",
   ],
   examplesFile: "Modal.examples.tsx",
+  thumbnailExample: "Standalone",
+  defaultSpec: {
+    part: "Modal.Root",
+    children: [
+      { part: "Modal.Trigger" },
+      {
+        part: "Modal.Portal",
+        children: [
+          { part: "Modal.Backdrop" },
+          {
+            part: "Modal.Popup",
+            children: [{ part: "Modal.Title" }, { part: "Modal.Close" }],
+          },
+        ],
+      },
+    ],
+  },
   usage: {
     do: [
       "Always render Modal.Backdrop before Modal.Popup inside Modal.Portal — both read `--sk-z-index-modal`, and DOM order keeps the popup on top.",

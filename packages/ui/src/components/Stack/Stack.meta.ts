@@ -5,6 +5,7 @@ export const meta: ComponentMeta = {
   description:
     "A flex layout primitive for spacing a row or column of children using Skeptic DS space tokens — never raw gap/margin values.",
   wraps: null,
+  category: "layout",
   parts: ["Stack"],
   props: {
     direction: ["row", "column"],
@@ -16,6 +17,8 @@ export const meta: ComponentMeta = {
   dataAttributes: ["data-slot=stack", "data-direction", "data-gap", "data-align", "data-justify", "data-wrap"],
   componentTokens: [],
   examplesFile: "Stack.examples.tsx",
+  thumbnailExample: "Row",
+  defaultSpec: { part: "Stack" },
   usage: {
     do: [
       "Use Stack instead of ad-hoc flex CSS for spacing rows/columns of components.",

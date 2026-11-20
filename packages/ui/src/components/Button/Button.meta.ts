@@ -4,6 +4,7 @@ export const meta: ComponentMeta = {
   name: "Button",
   description: "A clickable action trigger, built on Base UI's Button primitive.",
   wraps: "@base-ui/react/button",
+  category: "action",
   parts: ["Button"],
   props: {
     variant: ["default", "secondary", "outline", "ghost", "destructive"],
@@ -14,6 +15,8 @@ export const meta: ComponentMeta = {
   dataAttributes: ["data-slot=button", "data-variant", "data-size", "data-icon", "data-disabled"],
   componentTokens: [],
   examplesFile: "Button.examples.tsx",
+  thumbnailExample: "Variants",
+  defaultSpec: { part: "Button" },
   usage: {
     do: [
       "Use `type=\"submit\"` explicitly inside a Form — Base UI's Button doesn't default to it.",
