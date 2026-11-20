@@ -9,7 +9,7 @@ describe("Popover", () => {
     render(<examples.Standalone />);
     const popup = screen.getByRole("dialog", { name: "Assign to" });
     expect(popup).toHaveAttribute("data-slot", "popover-popup");
-    expect(screen.getByText("Eugene Olefir")).toBeInTheDocument();
+    expect(screen.getByText("Tomasz Keaton")).toBeInTheDocument();
   });
 
   it("closes on outside click", async () => {

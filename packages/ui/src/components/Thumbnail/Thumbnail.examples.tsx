@@ -8,26 +8,26 @@ const LOGO =
 export function Sizes() {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 16 }}>
-      <Thumbnail.Root size="sm" aria-label="OpenPurpose">
-        <Thumbnail.Image src={LOGO} alt="OpenPurpose" />
+      <Thumbnail.Root size="sm" aria-label="Skeptic">
+        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
-      <Thumbnail.Root size="md" aria-label="OpenPurpose">
-        <Thumbnail.Image src={LOGO} alt="OpenPurpose" />
+      <Thumbnail.Root size="md" aria-label="Skeptic">
+        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
-      <Thumbnail.Root size="lg" aria-label="OpenPurpose">
-        <Thumbnail.Image src={LOGO} alt="OpenPurpose" />
+      <Thumbnail.Root size="lg" aria-label="Skeptic">
+        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
-      <Thumbnail.Root size="xl" aria-label="OpenPurpose">
-        <Thumbnail.Image src={LOGO} alt="OpenPurpose" />
+      <Thumbnail.Root size="xl" aria-label="Skeptic">
+        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
@@ -38,16 +38,16 @@ export function Sizes() {
 
 export function CircleShape() {
   return (
-    <Thumbnail.Root shape="circle" aria-label="Jordan Lee">
-      <Thumbnail.Image src={LOGO} alt="Jordan Lee" />
-      <Thumbnail.Fallback>JL</Thumbnail.Fallback>
+    <Thumbnail.Root shape="circle" aria-label="Priya Nakamura">
+      <Thumbnail.Image src={LOGO} alt="Priya Nakamura" />
+      <Thumbnail.Fallback>PN</Thumbnail.Fallback>
     </Thumbnail.Root>
   );
 }
 
 export function FallbackIcon() {
   return (
-    <Thumbnail.Root aria-label="OpenPurpose">
+    <Thumbnail.Root aria-label="Skeptic">
       <Thumbnail.Fallback>
         <Building />
       </Thumbnail.Fallback>
@@ -57,8 +57,8 @@ export function FallbackIcon() {
 
 export function FallbackInitials() {
   return (
-    <Thumbnail.Root shape="circle" aria-label="Jordan Lee">
-      <Thumbnail.Fallback>JL</Thumbnail.Fallback>
+    <Thumbnail.Root shape="circle" aria-label="Priya Nakamura">
+      <Thumbnail.Fallback>PN</Thumbnail.Fallback>
     </Thumbnail.Root>
   );
 }

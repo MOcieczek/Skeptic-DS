@@ -167,8 +167,8 @@ export function App() {
               </Icon>
             </Thumbnail.Fallback>
           </Thumbnail.Root>
-          <Thumbnail.Root shape="circle" size="lg" aria-label="Jordan Lee">
-            <Thumbnail.Image src="/demo/avatar.webp" alt="Jordan Lee" />
+          <Thumbnail.Root shape="circle" size="lg" aria-label="Priya Nakamura">
+            <Thumbnail.Image src="/demo/avatar.webp" alt="Priya Nakamura" />
             <Thumbnail.Fallback>
               <Icon>
                 <User />
@@ -460,8 +460,8 @@ export function App() {
                 <Popover.Popup aria-label="Assign to">
                   <Stack direction="column" gap="0">
                     {[
-                      { name: "Eugene Olefir", email: "eugene@openpurpose.com" },
-                      { name: "Farzad Ban", email: "farzad@openpurpose.com" },
+                      { name: "Tomasz Keaton", email: "tomasz@skeptic.com" },
+                      { name: "Aiko Devereux", email: "aiko@skeptic.com" },
                     ].map((person) => (
                       <Stack
                         key={person.email}
@@ -523,8 +523,8 @@ export function App() {
                   </Tabs.List>
                   <Tabs.Panel value="general">
                     <Stack direction="column" gap="6" style={{ paddingTop: "var(--sk-space-6)" }}>
-                      <TextField label="Plan name" defaultValue="Onboarding for OpenPurpose" />
-                      <TextField label="Customer" defaultValue="OpenPurpose" />
+                      <TextField label="Plan name" defaultValue="Onboarding for Skeptic" />
+                      <TextField label="Customer" defaultValue="Skeptic" />
                     </Stack>
                   </Tabs.Panel>
                   <Tabs.Panel value="access">Who can see and edit this plan.</Tabs.Panel>

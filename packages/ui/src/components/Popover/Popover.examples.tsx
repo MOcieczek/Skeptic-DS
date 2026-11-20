@@ -4,8 +4,8 @@ import { Text } from "../Text/Text.js";
 import { Popover } from "./Popover.js";
 
 const people = [
-  { name: "Eugene Olefir", email: "eugene@openpurpose.com" },
-  { name: "Farzad Ban", email: "farzad@openpurpose.com" },
+  { name: "Tomasz Keaton", email: "tomasz@skeptic.com" },
+  { name: "Aiko Devereux", email: "aiko@skeptic.com" },
 ];
 
 export function Standalone() {

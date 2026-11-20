@@ -7,7 +7,7 @@ import * as examples from "./Thumbnail.examples.js";
 describe("Thumbnail", () => {
   it("renders with data-slot and defaults to size=lg, shape=square", () => {
     render(
-      <Thumbnail.Root aria-label="OpenPurpose">
+      <Thumbnail.Root aria-label="Skeptic">
         <Thumbnail.Fallback>OP</Thumbnail.Fallback>
       </Thumbnail.Root>,
     );
@@ -18,7 +18,7 @@ describe("Thumbnail", () => {
 
   it("reflects the size prop", () => {
     render(
-      <Thumbnail.Root aria-label="OpenPurpose" size="xl">
+      <Thumbnail.Root aria-label="Skeptic" size="xl">
         <Thumbnail.Fallback>OP</Thumbnail.Fallback>
       </Thumbnail.Root>,
     );
@@ -27,16 +27,16 @@ describe("Thumbnail", () => {
 
   it("reflects the shape prop", () => {
     render(
-      <Thumbnail.Root aria-label="Jordan Lee" shape="circle">
-        <Thumbnail.Fallback>JL</Thumbnail.Fallback>
+      <Thumbnail.Root aria-label="Priya Nakamura" shape="circle">
+        <Thumbnail.Fallback>PN</Thumbnail.Fallback>
       </Thumbnail.Root>,
     );
-    expect(screen.getByText("JL").closest('[data-slot="thumbnail"]')).toHaveAttribute("data-shape", "circle");
+    expect(screen.getByText("PN").closest('[data-slot="thumbnail"]')).toHaveAttribute("data-shape", "circle");
   });
 
   it("renders the fallback's data-slot when there's no image", () => {
     render(
-      <Thumbnail.Root aria-label="OpenPurpose">
+      <Thumbnail.Root aria-label="Skeptic">
         <Thumbnail.Fallback>OP</Thumbnail.Fallback>
       </Thumbnail.Root>,
     );
@@ -47,7 +47,7 @@ describe("Thumbnail", () => {
     let node: HTMLElement | null = null;
     render(
       <Thumbnail.Root
-        aria-label="OpenPurpose"
+        aria-label="Skeptic"
         ref={(el) => {
           node = el;
         }}

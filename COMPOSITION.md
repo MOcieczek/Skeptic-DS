@@ -13,18 +13,27 @@ Sources:
   `Organisms / Content. Edit mode` / `. View mode` (`1:23100` / `1:23163`),
   `Organisms / Modal, Popover` (`1:23323`), `Organisms / Drawer` (`1:3494`).
 - Figma file `AJPzuCmMMjpqcGoeAmmqyT` ("Product-Inspo-2"), frames `Drawer`
-  (`1:7509` — a floating, non-blocking panel: "Template Insights"),
-  `Dashboard` (`96:16930`), a standalone templates `List` (`96:19236`), and
-  `Settings` (`166:46735` — the edge Drawer placed in a real page).
+  (`1:7509` — a floating, non-blocking panel), `Dashboard` (`96:16930`), a
+  standalone templates `List` (`96:19236`), and `Settings` (`166:46735` —
+  the edge Drawer placed in a real page).
+- A handful of plain screenshots of the same reference product's live UI (no
+  Figma node — pasted captures, not design frames), covering patterns the
+  frames above don't: a Modal's nested checklist content (§7), a Popover's
+  tabs+file-list and role-assignment patterns (§8), a floating Drawer's
+  analytics card (§9), a fuller Content detail page (§10), and a dedicated
+  Settings page shell (§11).
 
-See [`visual-references/`](./visual-references/) for a screenshot of each of
-the frames above — a visual supplement to the rules below, not a substitute
-for reading them.
+These sources belong to an external reference product, used here only to
+derive layout/spacing/behavior rules, not to showcase it. The screenshots
+themselves were a temporary working aid, not meant to live in this repo
+long-term, and have since been removed; every name, company, and piece of
+content quoted below (in prose or code samples) is invented for this DS's
+own examples, never copied from the source.
 
 ## 1. Screen composition — the shell
 
 General rules for a whole page, confirmed identically across the Dashboard
-and Settings screens — read this before §§4–10, which are about one
+and Settings screens — read this before §§4–11, which are about one
 organism at a time.
 
 - **App shell**: a fixed `64px` header (see §4) across the full viewport
@@ -193,7 +202,7 @@ A section heading itself ("Recent plans", "Knowledge base", "Templates") is
 `--sk-typography-heading-3-medium` (18px, medium, snug line-height) —
 distinct from `heading-3` (18px **semibold**), which this pass found used
 instead for a card title nested inside a floating panel (§9). Both are new
-tokens added this pass; see §11.
+tokens added this pass; see §12.
 
 A status/integration summary row ("HubSpot synced ● · 3 connections") uses
 the exact same anatomy as a List row (§6) — a List row isn't just for
@@ -264,6 +273,40 @@ some don't; some have a title, `Choose type` doesn't). Compose it yourself:
 - Actions row: right-aligned, `gap: --sk-space-3` (12px) between buttons —
   matches every Figma Modal variant that has a footer.
 
+### Nested checklist / task-tree content
+
+A fuller "plan overview" Modal nests this inside `Modal.Popup`, above the
+footer, in place of a single flat body: a metadata row under the title
+(`Start: …` / `Target: …`, dot-separated, muted text, with a chevron to
+collapse it), a `Tabs` strip (`All tasks` / `My tasks` / `Resources`), then
+a two-level checklist:
+
+```
+Phase row   (Stack, row, align="center", gap="3")
+├─ status icon (check / ring-progress)
+├─ phase name (body-lg-medium)
+├─ "x/y tasks" count (muted, right-aligned)
+└─ chevron (expand/collapse)
+   └─ Task row, repeated, one step indented and visually lighter:
+      ├─ status icon (smaller)
+      ├─ task name
+      ├─ due date (muted, right-aligned)
+      └─ assignee Thumbnail (circle, sm)
+```
+
+There's no dedicated tree/checklist component yet (same gap as `ListItem`,
+README's "Next candidates") — compose it from `Stack` rows, reusing the List
+recipe (§6) for each row and just indenting + reducing weight for the nested
+level, rather than inventing a second row shape.
+
+A Modal footer doesn't have to be the right-aligned Cancel/Confirm pair the
+code sample above shows — this Modal's footer is a left-aligned action
+*toolbar* instead (`Complete`, `Do it later`, `Reassign`, `Comment`, each a
+`Button` with a leading icon, flush together with no gap). Pick whichever
+reads right for the task: a short confirm/cancel decision stays
+right-aligned; a set of independent actions on one object reads better as a
+left-aligned toolbar.
+
 ## 8. Popover — internal layout
 
 `Popover.Popup` is tight — `padding: --sk-space-2` (4px), no imposed gap.
@@ -274,6 +317,36 @@ popup's own `radius-xxl`/16px) and `padding: --sk-space-5 --sk-space-4`
 the parent surface's radius minus one step, not its own arbitrary value.
 Apply the same step-down inside `Modal`/`Drawer` wherever you nest a
 selectable row (list items, cards) inside their `radius-xxl` surface.
+
+### Tabs + nested file-row list
+
+A Popover's content can carry its own `Tabs`-like segmented switcher
+(e.g. `Assigned to me` / `Everything` / `Files & forms`) near the top of
+`Popover.Popup`, above a scrollable list. Below the switcher, group a parent
+row (a task/checkbox-style row) with its file/form children nested under it,
+each child reusing the List row recipe (§6) at the step-down radius above: a
+leading file-type `Icon`, a two-line filename + `type • size` text column,
+and a trailing text-button action (`Download`/`Copy`). An empty filtered
+view gets one line of muted instructional text, not a blank Popup.
+
+### Participants / role-assignment — observed, not yet buildable
+
+A "Participants" Popover variant assigns people to named roles via
+drag-and-drop: each role is a target box, empty/invalid when nothing's
+assigned (dashed border, `--sk-color-danger`-tinted background, an inline
+error row — danger icon + "Missing [Role]. Drag someone into this role").
+Below the role targets, a plain member list reuses the List row recipe with
+different trailing actions (a notification-bell toggle + an overflow `···`
+icon instead of `Button`s). The footer is a sharing-controls row (a
+text-style "Copy link" action, a `Checkbox`, and a trailing settings-style
+dropdown), not the button pair §7 uses for Modal.
+
+This is real material for a future pattern, but two of its pieces —
+drag-and-drop reassignment and a settings-style dropdown control — don't
+have an underlying primitive in this system yet (`Menu`, §2, is one;
+drag-and-drop isn't scoped anywhere). Treat this as a flagged gap, not a
+recipe to build from today: write the rule here once the missing primitives
+exist, rather than approximating drag-and-drop with inert UI now.
 
 ## 9. Drawer — internal layout
 
@@ -383,6 +456,21 @@ Drawer.Popup[variant=floating]
 - `z-index: --sk-z-index-popover`, not `--sk-z-index-modal` — it doesn't
   block, so it belongs in the same tier as Popover/Tooltip/Select.
 
+**Analytics summary card**: the floating Drawer's body can hold more than a
+flat metric card (§3) — a heading row (label + a colored percentage pill,
+e.g. `--sk-color-danger`/`--sk-color-success` tinted, plus a right-aligned
+count), a small bar chart (a baseline-labeled y-axis, one bar emphasized in
+the heading's accent color with a dark tooltip popup on it showing two
+values separated by a `>`), then a "Top 3" ranked list below the chart: a
+header row of blank/`Planned`/`Completion` column labels, then rows pairing
+a bold item name + muted category subtitle on the left with two
+right-aligned values. This repeats per metric (e.g. once for a "worst
+performed" danger-toned card, once for a "best performed" success-toned one)
+inside the same flat bordered-card shape §3 already specifies. There's no
+chart component in this system yet (README's "Next candidates") — this is
+reference for what one would need to render, not something to approximate
+with existing atoms.
+
 ### Choosing between them
 
 | | `edge` | `floating` |
@@ -397,20 +485,76 @@ Drawer.Popup[variant=floating]
 | Width cap | 480px | 608px |
 | Title token | `body-lg-medium` | `headline-medium` |
 
-## 10. Content (brief)
+## 10. Content
 
 `Organisms / Content. Edit mode` / `. View mode` aren't overlays — they're
 the editable-content-block pattern used *inside* a page body (an upload
 slot, an embedded video, a link card, a form-submission summary). The one
-reusable rule: an empty/insertable block gets a dashed
-`--sk-color-border-placeholder` outline at `radius-xl` (12px) with
-generous internal padding (`--sk-space-8`, 24px) — this is exactly what
-`Dropzone` already does, confirming `Dropzone` is the system's
-implementation of this pattern. No new component needed here; a future
-"Link card" / "Video embed" block would follow `Dropzone`'s same
-dashed-outline convention rather than inventing a new one.
+reusable rule from the Figma frames: an empty/insertable block gets a dashed
+`--sk-color-border-placeholder` outline at `radius-xl` (12px) with generous
+internal padding (`--sk-space-8`, 24px) — this is exactly what `Dropzone`
+already does, confirming `Dropzone` is the system's implementation of this
+pattern.
 
-## 11. Typography roles used above
+A fuller "task detail" content page (a single piece of content plus its
+metadata, read top to bottom) adds detail the Figma frames didn't carry:
+
+- **Metadata row** under the title: icon + text pairs, dot-separated, muted
+  — an author (`Icon` + name), a relative date (`Icon` + "Yesterday"), a
+  visibility flag (`Icon` + "Internal only"). Same anatomy as the Header's
+  status chip (§4) and a List row's status subtitle (§6): icon carries the
+  meaning, text stays muted.
+- **Upload grid**: `Dropzone` tiled in a grid (not just one full-width
+  target) — each cell is either filled (paperclip icon + two-line filename,
+  truncated), mid-upload (a circular percentage ring), or the dashed
+  empty-slot (a centered `+`). Confirms `Dropzone` composes as a repeating
+  grid cell as well as a single drop target.
+- **Video block**: a plain rectangle placeholder with a centered circular
+  play affordance, no component needed (a `Button`-shaped circle is enough);
+  below it, a "Files to download" list reusing the same file-row recipe as
+  Popover's Files & Forms tab (§8) — leading icon, two-line filename/meta,
+  trailing `Download`.
+- **Footer**: an action-button row (one primary + several secondary ghost
+  buttons with leading icons — the same left-aligned toolbar shape as the
+  Modal checklist's footer, §7) followed by a muted "Next up › [next item]"
+  navigation hint, not part of the button row.
+
+No new component needed for any of this — a future "Link card" / "Video
+embed" block would follow `Dropzone`'s dashed-outline convention rather than
+inventing a new one, and the metadata row / footer-navigation pieces above
+are both just `Stack` + `Icon` + `Text`/`Button` compositions worth reusing
+verbatim rather than re-deriving per screen.
+
+## 11. Settings — dedicated page shell
+
+Distinct from the edge-`Drawer` Settings pattern in §9 (a settings *panel*
+layered over a page) — this is a dedicated page shell for a settings
+*screen*, confirmed directly on the reference product's live UI:
+
+- Reuses the page Header (§4) unchanged.
+- Below it: a page title ("Settings", `--sk-typography-heading-1`), then a
+  two-column layout — a left-nav column of plain text nav items (no
+  dedicated nav component; the active item gets the same resting fill as a
+  hovered List row, §6, at `radius-xl`) beside a right content column.
+- Each content section: a heading, a one-line muted description, then
+  stacked fields built from existing `Field`/`Input`/`TextField`, with a
+  primary submit `Button` right-aligned under that *section's* fields — not
+  a single global save button for the whole page (e.g. "Update profile"
+  under a Profile tab, "Update settings" under an Organization tab).
+- An image/logo upload row pairs a small preview (`Thumbnail.Root` —
+  `shape="circle"` for a person's profile picture, `shape="square"` for a
+  company logo, exactly the distinction `Thumbnail.meta.ts` already
+  documents) with an "Upload new picture" `Button` and a secondary "Remove"
+  `Button`.
+- An inline notice box (an icon + explanatory text in a bordered container,
+  used e.g. to explain that a logo auto-fills from a lookup service unless
+  overridden) is a pattern this system doesn't have a component for yet —
+  closest existing piece is `Field.Description`, but this is boxed and
+  bordered, closer to a small banner. Flag as a future "Banner/Callout"
+  candidate (README's "Next candidates") rather than approximating it with
+  `Field.Description` today.
+
+## 12. Typography roles used above
 
 Two new semantic tokens were added this pass (both additive, both composed
 from existing primitives — see `RULES.md`), plus one existing token gained a
@@ -426,7 +570,7 @@ missing letter-spacing value:
 | Body / secondary text | `--sk-typography-subhead` |
 | Subtitle / caption (Header's "Template name") | `--sk-typography-caption` |
 | Placeholder-weight body text (Search) | `--sk-typography-body-lg` |
-| Page-level greeting ("Hey, Eugene") | `--sk-typography-heading-1` |
+| Page-level greeting ("Hey, Tomasz") | `--sk-typography-heading-1` |
 
 ## For Brand Canvas (or any consuming tool)
 
@@ -443,7 +587,7 @@ Concretely, today:
   and **the elevation/z-index scale** (§3) are the sections worth encoding
   directly in a product-assembly prompt or rule file — they're decision
   rules and reusable numbers, not just description.
-- **Per-organism layout** (§§4–10) is reference for *how* to assemble one,
+- **Per-organism layout** (§§4–11) is reference for *how* to assemble one,
   not a constraint-solver spec; treat it as prose context the same way you'd
   feed a style guide to an LLM doing layout, not as values to validate
   against programmatically.

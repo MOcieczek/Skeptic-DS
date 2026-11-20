@@ -45,8 +45,8 @@ export function Standalone() {
             </Tabs.List>
             <Tabs.Panel value="general">
               <Stack direction="column" gap="6" style={{ paddingTop: "var(--sk-space-6)" }}>
-                <TextField label="Plan name" defaultValue="Onboarding for OpenPurpose" />
-                <TextField label="Customer" defaultValue="OpenPurpose" />
+                <TextField label="Plan name" defaultValue="Onboarding for Skeptic" />
+                <TextField label="Customer" defaultValue="Skeptic" />
               </Stack>
             </Tabs.Panel>
             <Tabs.Panel value="access">Who can see and edit this plan.</Tabs.Panel>
