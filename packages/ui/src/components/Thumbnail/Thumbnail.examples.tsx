@@ -1,5 +1,6 @@
 import { Building } from "iconoir-react";
 import { Thumbnail } from "./Thumbnail.js";
+import type { ThumbnailColor } from "./Thumbnail.js";
 
 // A tiny inline data URI so the image loads deterministically with no network access.
 const LOGO =
@@ -60,5 +61,23 @@ export function FallbackInitials() {
     <Thumbnail.Root shape="circle" aria-label="Priya Nakamura">
       <Thumbnail.Fallback>PN</Thumbnail.Fallback>
     </Thumbnail.Root>
+  );
+}
+
+export function Colors() {
+  const people: Array<{ name: string; initials: string; color: ThumbnailColor }> = [
+    { name: "Priya Nakamura", initials: "PN", color: "purple" },
+    { name: "Aiko Devereux", initials: "AD", color: "teal" },
+    { name: "Tomasz Keaton", initials: "TK", color: "orange" },
+    { name: "Harbor & Finch", initials: "H", color: "pink" },
+  ];
+  return (
+    <div style={{ display: "inline-flex", alignItems: "center", gap: 16 }}>
+      {people.map(({ name, initials, color }) => (
+        <Thumbnail.Root key={name} shape="circle" color={color} aria-label={name}>
+          <Thumbnail.Fallback>{initials}</Thumbnail.Fallback>
+        </Thumbnail.Root>
+      ))}
+    </div>
   );
 }

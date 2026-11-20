@@ -3,6 +3,7 @@
 A spec is plain JSON, so any language works; these helpers just keep the nesting
 readable. Everything is tokens only (var(--sk-*)), never a raw value.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -56,12 +57,26 @@ def icon(name, size="md"):
     return node("Icon", {"size": size}, [node(f"icon:{name}")])
 
 
-def thumb(label, content, shape=None, size=None):
+_TAG_COLORS = ["red", "green", "yellow", "blue", "purple", "pink", "teal", "orange"]
+
+
+def label_color(seed):
+    """Deterministic (never 'gray') colour for a Badge tag or Thumbnail fallback that stands
+    for an entity with no inherent brand colour of its own — a person, a customer with no
+    logo, a plain category label. Same seed always gives the same colour; different seeds
+    land on different colours often enough to read as varied. COMPOSITION.md §13."""
+    h = int(hashlib.sha256(seed.encode()).hexdigest(), 16)
+    return _TAG_COLORS[h % len(_TAG_COLORS)]
+
+
+def thumb(label, content, shape=None, size=None, color=None):
     props = {"aria-label": label}
     if shape:
         props["shape"] = shape
     if size:
         props["size"] = size
+    if color:
+        props["color"] = color
     inner = content if isinstance(content, str) else [content]
     return node("ThumbnailRoot", props, [node("ThumbnailFallback", None, inner)])
 
@@ -82,16 +97,26 @@ def icon_button(label, name, variant="ghost", size="md"):
 
 
 # ───────────── The List row recipe (COMPOSITION.md §6) ─────────────
+def truncated(text_node):
+    """Forces a text node to truncate with an ellipsis instead of wrapping — a name or
+    title in a list row must never wrap onto a second line (COMPOSITION.md §6)."""
+    text_node.setdefault("props", {}).setdefault("style", {}).update(
+        {"overflow": "hidden", "textOverflow": "ellipsis", "whiteSpace": "nowrap", "minWidth": 0}
+    )
+    return text_node
+
+
 def list_row(thumbnail, title, subtitle, actions=None, selected=False):
     style = {"gap": S(6), "padding": f"{S(5)} {S(6)}", "boxSizing": "border-box"}
     if selected:
         style.update({"background": "var(--sk-color-bg-subtle)", "borderRadius": "var(--sk-radius-xl)"})
+    title_node = truncated(text(title, "lg", "medium")) if isinstance(title, str) else title
     cols = [
         thumbnail,
-        stack("column", children=[text(title, "lg", "medium") if isinstance(title, str) else title, subtitle], gap="0", flex=1, minWidth=0),
+        stack("column", children=[title_node, subtitle], gap="0", flex=1, minWidth=0),
     ]
     if actions:
-        cols.append(stack("row", "center", children=actions, gap="0"))
+        cols.append(stack("row", "center", children=actions, gap="0", flexShrink=0))
     return stack("row", "center", children=cols, **style)
 
 
@@ -111,17 +136,27 @@ def status(label):
 
 # ───────────── The shell (COMPOSITION.md §1, §4) ─────────────
 def header():
+    """The one page header, identical on every page (COMPOSITION.md §1) — never parametrize
+    its width per page; a page with wider content should narrow its content to 672px
+    (canvas()'s single-column width) instead of widening the header to match it."""
     return stack(
         "row", "center", "between",
         children=[
             stack("row", "center", children=[
                 thumb("Skeptic", icon("Building")),
                 button("Skeptic", "ghost", "md", trailing="NavArrowDown"),
-            ], gap=S(4), width=280),
+            ], gap=S(4), width=260, flexShrink=0),
             stack("row", None, "center", children=[
-                node("Search", {"label": "Search plans, customers, templates", "placeholder": "Search plans, customers, templates", "style": {"width": 672, "maxWidth": "100%"}}),
+                # A `column` wrapper so Search's outer box (not just its <input>, which is
+                # the only part a `style` prop on the Search node itself would reach) stretches
+                # to the full 672px via the default cross-axis stretch, instead of guessing a
+                # pixel width for the input that happens to add up to 672 once its icon/padding
+                # are included.
+                stack("column", children=[
+                    node("Search", {"label": "Search plans, customers, templates", "placeholder": "Search plans, customers, templates"}),
+                ], width=672, flexShrink=0, maxWidth="100%"),
             ], gap=S(4), flex=1, minWidth=0),
-            stack("row", "center", "end", children=[thumb("Tomasz Keaton", "T", "circle")], gap=S(4), width=280),
+            stack("row", "center", "end", children=[thumb("Tomasz Keaton", "T", "circle", color=label_color("Tomasz Keaton"))], gap=S(4), width=260, flexShrink=0),
         ],
         gap=S(6), height=64, padding=f"0 {S(6)}", boxSizing="border-box", flexShrink=0,
     )
@@ -153,10 +188,10 @@ def section(title, content, right=None):
 
 def plan_rows():
     return [
-        list_row(thumb("Brightwell Ltd", "B"), "Onboarding plan for Brightwell Ltd", status("Active"),
+        list_row(thumb("Brightwell Ltd", "B", color=label_color("Brightwell Ltd")), "Onboarding plan for Brightwell Ltd", status("Active"),
                  [button("Open"), icon_button("More", "MoreVert")], selected=True),
-        list_row(thumb("Harbor & Finch", "H"), "Onboarding plan for Harbor & Finch", status("Active")),
-        list_row(thumb("Lumen Works", "L"), "Onboarding plan for Lumen Works", status("Active")),
+        list_row(thumb("Harbor & Finch", "H", color=label_color("Harbor & Finch")), "Onboarding plan for Harbor & Finch", status("Active")),
+        list_row(thumb("Lumen Works", "L", color=label_color("Lumen Works")), "Onboarding plan for Lumen Works", status("Active")),
     ]
 
 

@@ -46,6 +46,8 @@
 [data-slot="badge"] {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
+  flex: none;
   gap: var(--sk-space-2);
   font-family: var(--sk-font-family-sans);
   font-size: var(--sk-font-size-xs);
@@ -108,6 +110,21 @@
 [data-slot="badge"][data-variant="tag"][data-color="purple"] {
   background-color: var(--sk-color-label-purple-bg);
   color: var(--sk-color-label-purple-fg);
+  border-color: var(--sk-color-border-subtle);
+}
+[data-slot="badge"][data-variant="tag"][data-color="pink"] {
+  background-color: var(--sk-color-label-pink-bg);
+  color: var(--sk-color-label-pink-fg);
+  border-color: var(--sk-color-border-subtle);
+}
+[data-slot="badge"][data-variant="tag"][data-color="teal"] {
+  background-color: var(--sk-color-label-teal-bg);
+  color: var(--sk-color-label-teal-fg);
+  border-color: var(--sk-color-border-subtle);
+}
+[data-slot="badge"][data-variant="tag"][data-color="orange"] {
+  background-color: var(--sk-color-label-orange-bg);
+  color: var(--sk-color-label-orange-fg);
   border-color: var(--sk-color-border-subtle);
 }
 

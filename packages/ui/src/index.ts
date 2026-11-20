@@ -177,6 +177,7 @@ export type {
   ThumbnailFallbackProps,
   ThumbnailSize,
   ThumbnailShape,
+  ThumbnailColor,
 } from "./components/Thumbnail/Thumbnail.js";
 
 export { Toast, useToastManager, createToastManager } from "./components/Toast/Toast.js";

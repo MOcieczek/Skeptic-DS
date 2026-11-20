@@ -46,7 +46,8 @@
                   "align": "center",
                   "style": {
                     "gap": "var(--sk-space-4)",
-                    "width": 280
+                    "width": 260,
+                    "flexShrink": 0
                   }
                 },
                 "children": [
@@ -110,15 +111,24 @@
                 },
                 "children": [
                   {
-                    "component": "Search",
+                    "component": "Stack",
                     "props": {
-                      "label": "Search plans, customers, templates",
-                      "placeholder": "Search plans, customers, templates",
+                      "direction": "column",
                       "style": {
                         "width": 672,
+                        "flexShrink": 0,
                         "maxWidth": "100%"
                       }
-                    }
+                    },
+                    "children": [
+                      {
+                        "component": "Search",
+                        "props": {
+                          "label": "Search plans, customers, templates",
+                          "placeholder": "Search plans, customers, templates"
+                        }
+                      }
+                    ]
                   }
                 ]
               },
@@ -130,7 +140,8 @@
                   "justify": "end",
                   "style": {
                     "gap": "var(--sk-space-4)",
-                    "width": 280
+                    "width": 260,
+                    "flexShrink": 0
                   }
                 },
                 "children": [
@@ -138,7 +149,8 @@
                     "component": "ThumbnailRoot",
                     "props": {
                       "aria-label": "Tomasz Keaton",
-                      "shape": "circle"
+                      "shape": "circle",
+                      "color": "green"
                     },
                     "children": [
                       {
@@ -236,7 +248,8 @@
                                   {
                                     "component": "ThumbnailRoot",
                                     "props": {
-                                      "aria-label": "Brightwell Ltd"
+                                      "aria-label": "Brightwell Ltd",
+                                      "color": "pink"
                                     },
                                     "children": [
                                       {
@@ -260,7 +273,13 @@
                                         "component": "Text",
                                         "props": {
                                           "size": "lg",
-                                          "weight": "medium"
+                                          "weight": "medium",
+                                          "style": {
+                                            "overflow": "hidden",
+                                            "textOverflow": "ellipsis",
+                                            "whiteSpace": "nowrap",
+                                            "minWidth": 0
+                                          }
                                         },
                                         "children": "Onboarding plan for Brightwell Ltd"
                                       },
@@ -303,7 +322,8 @@
                                       "direction": "row",
                                       "align": "center",
                                       "style": {
-                                        "gap": "0"
+                                        "gap": "0",
+                                        "flexShrink": 0
                                       }
                                     },
                                     "children": [
@@ -356,7 +376,8 @@
                                   {
                                     "component": "ThumbnailRoot",
                                     "props": {
-                                      "aria-label": "Harbor & Finch"
+                                      "aria-label": "Harbor & Finch",
+                                      "color": "orange"
                                     },
                                     "children": [
                                       {
@@ -380,7 +401,13 @@
                                         "component": "Text",
                                         "props": {
                                           "size": "lg",
-                                          "weight": "medium"
+                                          "weight": "medium",
+                                          "style": {
+                                            "overflow": "hidden",
+                                            "textOverflow": "ellipsis",
+                                            "whiteSpace": "nowrap",
+                                            "minWidth": 0
+                                          }
                                         },
                                         "children": "Onboarding plan for Harbor & Finch"
                                       },
@@ -434,7 +461,8 @@
                                   {
                                     "component": "ThumbnailRoot",
                                     "props": {
-                                      "aria-label": "Lumen Works"
+                                      "aria-label": "Lumen Works",
+                                      "color": "teal"
                                     },
                                     "children": [
                                       {
@@ -458,7 +486,13 @@
                                         "component": "Text",
                                         "props": {
                                           "size": "lg",
-                                          "weight": "medium"
+                                          "weight": "medium",
+                                          "style": {
+                                            "overflow": "hidden",
+                                            "textOverflow": "ellipsis",
+                                            "whiteSpace": "nowrap",
+                                            "minWidth": 0
+                                          }
                                         },
                                         "children": "Onboarding plan for Lumen Works"
                                       },
@@ -815,7 +849,7 @@
                               "variant": "outline",
                               "size": "md"
                             },
-                            "children": "View breakdown"
+                            "children": "Export"
                           }
                         ]
                       },
@@ -823,21 +857,134 @@
                         "component": "Stack",
                         "props": {
                           "direction": "row",
+                          "align": "center",
+                          "justify": "between",
                           "style": {
-                            "gap": "var(--sk-space-2)"
+                            "gap": "var(--sk-space-4)"
                           }
                         },
                         "children": [
                           {
-                            "component": "Chip",
+                            "component": "TabsRoot",
                             "props": {
-                              "selected": true
+                              "defaultValue": "fastest"
                             },
-                            "children": "This plan"
+                            "children": [
+                              {
+                                "component": "TabsList",
+                                "children": [
+                                  {
+                                    "component": "TabsTab",
+                                    "props": {
+                                      "value": "slowest"
+                                    },
+                                    "children": "Slowest"
+                                  },
+                                  {
+                                    "component": "TabsTab",
+                                    "props": {
+                                      "value": "fastest"
+                                    },
+                                    "children": "Fastest"
+                                  },
+                                  {
+                                    "component": "TabsTab",
+                                    "props": {
+                                      "value": "customer"
+                                    },
+                                    "children": "Customer"
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "TabsPanel",
+                                "props": {
+                                  "value": "slowest",
+                                  "style": {
+                                    "display": "none"
+                                  }
+                                }
+                              },
+                              {
+                                "component": "TabsPanel",
+                                "props": {
+                                  "value": "fastest",
+                                  "style": {
+                                    "display": "none"
+                                  }
+                                }
+                              },
+                              {
+                                "component": "TabsPanel",
+                                "props": {
+                                  "value": "customer",
+                                  "style": {
+                                    "display": "none"
+                                  }
+                                }
+                              }
+                            ]
                           },
                           {
-                            "component": "Chip",
-                            "children": "All plans"
+                            "component": "TabsRoot",
+                            "props": {
+                              "defaultValue": "active"
+                            },
+                            "children": [
+                              {
+                                "component": "TabsList",
+                                "children": [
+                                  {
+                                    "component": "TabsTab",
+                                    "props": {
+                                      "value": "all"
+                                    },
+                                    "children": "All"
+                                  },
+                                  {
+                                    "component": "TabsTab",
+                                    "props": {
+                                      "value": "active"
+                                    },
+                                    "children": "Active"
+                                  },
+                                  {
+                                    "component": "TabsTab",
+                                    "props": {
+                                      "value": "completed"
+                                    },
+                                    "children": "Completed"
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "TabsPanel",
+                                "props": {
+                                  "value": "all",
+                                  "style": {
+                                    "display": "none"
+                                  }
+                                }
+                              },
+                              {
+                                "component": "TabsPanel",
+                                "props": {
+                                  "value": "active",
+                                  "style": {
+                                    "display": "none"
+                                  }
+                                }
+                              },
+                              {
+                                "component": "TabsPanel",
+                                "props": {
+                                  "value": "completed",
+                                  "style": {
+                                    "display": "none"
+                                  }
+                                }
+                              }
+                            ]
                           }
                         ]
                       },
@@ -953,14 +1100,16 @@
                                     },
                                     "children": [
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "Icon",
                                         "props": {
-                                          "aria-label": "Brightwell Ltd"
+                                          "size": "lg",
+                                          "style": {
+                                            "color": "var(--sk-color-fg-success)"
+                                          }
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
-                                            "children": "B"
+                                            "component": "icon:CheckCircleSolid"
                                           }
                                         ]
                                       },
@@ -1034,14 +1183,16 @@
                                     },
                                     "children": [
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "Icon",
                                         "props": {
-                                          "aria-label": "Harbor & Finch"
+                                          "size": "lg",
+                                          "style": {
+                                            "color": "var(--sk-color-fg-success)"
+                                          }
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
-                                            "children": "H"
+                                            "component": "icon:CheckCircleSolid"
                                           }
                                         ]
                                       },
@@ -1115,14 +1266,16 @@
                                     },
                                     "children": [
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "Icon",
                                         "props": {
-                                          "aria-label": "Lumen Works"
+                                          "size": "lg",
+                                          "style": {
+                                            "color": "var(--sk-color-fg-success)"
+                                          }
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
-                                            "children": "L"
+                                            "component": "icon:CheckCircleSolid"
                                           }
                                         ]
                                       },
@@ -1196,14 +1349,16 @@
                                     },
                                     "children": [
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "Icon",
                                         "props": {
-                                          "aria-label": "Brightwell Ltd"
+                                          "size": "lg",
+                                          "style": {
+                                            "color": "var(--sk-color-fg-success)"
+                                          }
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
-                                            "children": "B"
+                                            "component": "icon:CheckCircleSolid"
                                           }
                                         ]
                                       },
@@ -1456,7 +1611,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Kickoff & discovery"
+                                    "children": "📒 Kickoff & discovery"
                                   },
                                   {
                                     "component": "Text",
@@ -1492,7 +1647,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Technical setup"
+                                    "children": "📦 Technical setup"
                                   },
                                   {
                                     "component": "Text",
@@ -1528,7 +1683,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Weekly calls"
+                                    "children": "📧 Weekly calls"
                                   },
                                   {
                                     "component": "Text",
@@ -1564,7 +1719,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Objects & activities"
+                                    "children": "💣 Objects & activities"
                                   },
                                   {
                                     "component": "Text",
@@ -1600,7 +1755,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Properties & segmenting data"
+                                    "children": "✏️ Properties & segmenting data"
                                   },
                                   {
                                     "component": "Text",
@@ -1636,7 +1791,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Import & data capture"
+                                    "children": "⚖️ Import & data capture"
                                   },
                                   {
                                     "component": "Text",
@@ -1734,7 +1889,11 @@
                                 "children": "~1 day"
                               },
                               {
-                                "component": "Chip",
+                                "component": "Badge",
+                                "props": {
+                                  "variant": "tag",
+                                  "color": "green"
+                                },
                                 "children": "Nice job!"
                               }
                             ]
@@ -1766,7 +1925,11 @@
                                 "children": "~4 days"
                               },
                               {
-                                "component": "Chip",
+                                "component": "Badge",
+                                "props": {
+                                  "variant": "tag",
+                                  "color": "yellow"
+                                },
                                 "children": "Room for improvement"
                               }
                             ]
@@ -1887,7 +2050,7 @@
                                   "size": "sm",
                                   "variant": "muted",
                                   "style": {
-                                    "width": 60,
+                                    "width": 80,
                                     "textAlign": "right"
                                   }
                                 },
@@ -1935,7 +2098,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Account configuration"
+                                    "children": "⚙️ Account configuration"
                                   },
                                   {
                                     "component": "Text",
@@ -1978,30 +2141,40 @@
                                     "props": {
                                       "direction": "row",
                                       "align": "center",
+                                      "justify": "end",
                                       "style": {
-                                        "gap": "var(--sk-space-1)",
-                                        "color": "var(--sk-color-fg-success)"
+                                        "width": 80,
+                                        "flexShrink": 0
                                       }
                                     },
                                     "children": [
                                       {
-                                        "component": "Icon",
+                                        "component": "Badge",
                                         "props": {
-                                          "size": "sm"
+                                          "variant": "tag",
+                                          "color": "green"
                                         },
                                         "children": [
                                           {
-                                            "component": "icon:NavArrowUp"
+                                            "component": "Icon",
+                                            "props": {
+                                              "size": "sm"
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "icon:NavArrowDown"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "sm",
+                                              "weight": "medium"
+                                            },
+                                            "children": "6"
                                           }
                                         ]
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "sm",
-                                          "weight": "medium"
-                                        },
-                                        "children": "6"
                                       }
                                     ]
                                   }
@@ -2027,7 +2200,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Getting started"
+                                    "children": "💘 Getting started"
                                   },
                                   {
                                     "component": "Text",
@@ -2070,30 +2243,40 @@
                                     "props": {
                                       "direction": "row",
                                       "align": "center",
+                                      "justify": "end",
                                       "style": {
-                                        "gap": "var(--sk-space-1)",
-                                        "color": "var(--sk-color-fg-success)"
+                                        "width": 80,
+                                        "flexShrink": 0
                                       }
                                     },
                                     "children": [
                                       {
-                                        "component": "Icon",
+                                        "component": "Badge",
                                         "props": {
-                                          "size": "sm"
+                                          "variant": "tag",
+                                          "color": "green"
                                         },
                                         "children": [
                                           {
-                                            "component": "icon:NavArrowUp"
+                                            "component": "Icon",
+                                            "props": {
+                                              "size": "sm"
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "icon:NavArrowDown"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "sm",
+                                              "weight": "medium"
+                                            },
+                                            "children": "15"
                                           }
                                         ]
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "sm",
-                                          "weight": "medium"
-                                        },
-                                        "children": "15"
                                       }
                                     ]
                                   }
@@ -2119,7 +2302,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Training"
+                                    "children": "📚 Training"
                                   },
                                   {
                                     "component": "Text",
@@ -2162,30 +2345,40 @@
                                     "props": {
                                       "direction": "row",
                                       "align": "center",
+                                      "justify": "end",
                                       "style": {
-                                        "gap": "var(--sk-space-1)",
-                                        "color": "var(--sk-color-fg-danger)"
+                                        "width": 80,
+                                        "flexShrink": 0
                                       }
                                     },
                                     "children": [
                                       {
-                                        "component": "Icon",
+                                        "component": "Badge",
                                         "props": {
-                                          "size": "sm"
+                                          "variant": "tag",
+                                          "color": "red"
                                         },
                                         "children": [
                                           {
-                                            "component": "icon:NavArrowDown"
+                                            "component": "Icon",
+                                            "props": {
+                                              "size": "sm"
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "icon:NavArrowUp"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "sm",
+                                              "weight": "medium"
+                                            },
+                                            "children": "7"
                                           }
                                         ]
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "sm",
-                                          "weight": "medium"
-                                        },
-                                        "children": "7"
                                       }
                                     ]
                                   }
@@ -2211,7 +2404,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Go live"
+                                    "children": "🚀 Go live"
                                   },
                                   {
                                     "component": "Text",
@@ -2254,30 +2447,40 @@
                                     "props": {
                                       "direction": "row",
                                       "align": "center",
+                                      "justify": "end",
                                       "style": {
-                                        "gap": "var(--sk-space-1)",
-                                        "color": "var(--sk-color-fg-success)"
+                                        "width": 80,
+                                        "flexShrink": 0
                                       }
                                     },
                                     "children": [
                                       {
-                                        "component": "Icon",
+                                        "component": "Badge",
                                         "props": {
-                                          "size": "sm"
+                                          "variant": "tag",
+                                          "color": "red"
                                         },
                                         "children": [
                                           {
-                                            "component": "icon:NavArrowUp"
+                                            "component": "Icon",
+                                            "props": {
+                                              "size": "sm"
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "icon:NavArrowUp"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "sm",
+                                              "weight": "medium"
+                                            },
+                                            "children": "86"
                                           }
                                         ]
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "sm",
-                                          "weight": "medium"
-                                        },
-                                        "children": "86"
                                       }
                                     ]
                                   }
@@ -2303,7 +2506,7 @@
                                         "minWidth": 0
                                       }
                                     },
-                                    "children": "Final steps"
+                                    "children": "🥳 Final steps"
                                   },
                                   {
                                     "component": "Text",
@@ -2346,30 +2549,40 @@
                                     "props": {
                                       "direction": "row",
                                       "align": "center",
+                                      "justify": "end",
                                       "style": {
-                                        "gap": "var(--sk-space-1)",
-                                        "color": "var(--sk-color-fg-success)"
+                                        "width": 80,
+                                        "flexShrink": 0
                                       }
                                     },
                                     "children": [
                                       {
-                                        "component": "Icon",
+                                        "component": "Badge",
                                         "props": {
-                                          "size": "sm"
+                                          "variant": "tag",
+                                          "color": "red"
                                         },
                                         "children": [
                                           {
-                                            "component": "icon:NavArrowUp"
+                                            "component": "Icon",
+                                            "props": {
+                                              "size": "sm"
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "icon:NavArrowUp"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "sm",
+                                              "weight": "medium"
+                                            },
+                                            "children": "8"
                                           }
                                         ]
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "sm",
-                                          "weight": "medium"
-                                        },
-                                        "children": "8"
                                       }
                                     ]
                                   }

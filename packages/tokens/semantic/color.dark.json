@@ -42,7 +42,21 @@
       "green": { "bg": { "$type": "color", "$value": "#14532d" }, "fg": { "$type": "color", "$value": "#86efac" } },
       "yellow": { "bg": { "$type": "color", "$value": "#78350f" }, "fg": { "$type": "color", "$value": "#fde68a" } },
       "blue": { "bg": { "$type": "color", "$value": "#1e3a8a" }, "fg": { "$type": "color", "$value": "#93c5fd" } },
-      "purple": { "bg": { "$type": "color", "$value": "#581c87" }, "fg": { "$type": "color", "$value": "#d8b4fe" } }
+      "purple": { "bg": { "$type": "color", "$value": "#581c87" }, "fg": { "$type": "color", "$value": "#d8b4fe" } },
+      "pink": { "bg": { "$type": "color", "$value": "#831843" }, "fg": { "$type": "color", "$value": "#f9a8d4" } },
+      "teal": { "bg": { "$type": "color", "$value": "#134e4a" }, "fg": { "$type": "color", "$value": "#5eead4" } },
+      "orange": { "bg": { "$type": "color", "$value": "#7c2d12" }, "fg": { "$type": "color", "$value": "#fdba74" } }
+    },
+    "swatch": {
+      "gray": { "bg": { "$type": "color", "$value": "{color.gray.500}" }, "fg": { "$type": "color", "$value": "#ffffff" } },
+      "red": { "bg": { "$type": "color", "$value": "#dc2626" }, "fg": { "$type": "color", "$value": "#ffffff" } },
+      "green": { "bg": { "$type": "color", "$value": "#16a34a" }, "fg": { "$type": "color", "$value": "#ffffff" } },
+      "yellow": { "bg": { "$type": "color", "$value": "#eab308" }, "fg": { "$type": "color", "$value": "#422006" } },
+      "blue": { "bg": { "$type": "color", "$value": "#2563eb" }, "fg": { "$type": "color", "$value": "#ffffff" } },
+      "purple": { "bg": { "$type": "color", "$value": "#a855f7" }, "fg": { "$type": "color", "$value": "#ffffff" } },
+      "pink": { "bg": { "$type": "color", "$value": "#ec4899" }, "fg": { "$type": "color", "$value": "#ffffff" } },
+      "teal": { "bg": { "$type": "color", "$value": "#14b8a6" }, "fg": { "$type": "color", "$value": "#ffffff" } },
+      "orange": { "bg": { "$type": "color", "$value": "#f97316" }, "fg": { "$type": "color", "$value": "#ffffff" } }
     }
   }
 }

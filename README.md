@@ -79,7 +79,7 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | Component                          | Base                              | Notes |
 | ----------------------------------- | ---------------------------------- | ----- |
 | `Button`                            | plain `<button>`                   | `variant`: `default` \| `secondary` \| `outline` \| `ghost` \| `destructive` (default `"default"`). `size`: `sm` \| `md` \| `lg` (default `"md"`). `icon` + `label` for a square, icon-only button (defaults `variant` to `"ghost"`). |
-| `Badge`                             | plain `<span>`                     | `variant`: `default` \| `secondary` \| `outline` \| `destructive` \| `tag` (default `"default"`). `tag` variant takes `color`: `gray` \| `red` \| `green` \| `yellow` \| `blue` \| `purple`. |
+| `Badge`                             | plain `<span>`                     | `variant`: `default` \| `secondary` \| `outline` \| `destructive` \| `tag` (default `"default"`). `tag` variant takes `color`: `gray` \| `red` \| `green` \| `yellow` \| `blue` \| `purple` \| `pink` \| `teal` \| `orange` — always the soft, pastel-tinted `--sk-color-label-*` look. For a non-semantic tag (no status meaning), prefer a colour over `gray` — see `COMPOSITION.md` §13. |
 | `Chip`                              | plain element (`useRender`)        | `leadingIcon`/`trailingIcon` slots; `onRemove` for a removable chip; `selected` for the filled/active look. |
 | `Tabs`                              | Base UI `Tabs` (`@base-ui/react/tabs`) | `.Root/.List/.Tab/.Panel`. Segmented pill style — the active tab's own background shows selection, no `.Indicator`. |
 | `Search`                            | plain element (`useRender`)        | A search input with a leading icon; `label` sets the accessible name (no visible `<label>`). |
@@ -93,7 +93,7 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Modal`                              | Base UI `Dialog`                    | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Centered, page-blocking. See `COMPOSITION.md` for layout and for choosing Modal vs Popover vs Drawer. |
 | `Popover`                            | Base UI `Popover`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup/.Title/.Description/.Close`. Anchored, non-blocking. |
 | `Drawer`                             | Base UI `Dialog` (not Base UI's own `Drawer` — no gesture support needed) | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Two variants via `.Popup`'s `variant` prop: `edge` (default) — full-height, right edge, backdrop, page-blocking; `floating` — inset from the viewport edges, no backdrop, non-blocking. See `COMPOSITION.md` for choosing between them. |
-| `Thumbnail`                          | Base UI `Avatar`                   | `.Root/.Image/.Fallback`. A fixed-size image tile for a client/brand logo or person avatar. `shape`: `square` (default, the rounded "app icon" look) \| `circle` (for a person avatar). `size`: `sm` \| `md` \| `lg` (default, `40px` — the existing List/Header/Dashboard convention) \| `xl` (`56px`, for a more prominent standalone logo). |
+| `Thumbnail`                          | Base UI `Avatar`                   | `.Root/.Image/.Fallback`. A fixed-size image tile for a client/brand logo or person avatar. `shape`: `square` (default, the rounded "app icon" look) \| `circle` (for a person avatar). `size`: `sm` \| `md` \| `lg` (default, `40px` — the existing List/Header/Dashboard convention) \| `xl` (`56px`, for a more prominent standalone logo). `color`: same 9 colour names as `Badge`'s `tag` variant, but a separate, fully saturated `--sk-color-swatch-*` token family (white text, dark for `yellow`) — for the fallback tile only, prefer one over the neutral default for a person/customer with no brand colour of its own, see `COMPOSITION.md` §13. |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
 Checkbox, Select, Menu, Toast, etc.) land in Phase 2/3; `Tabs`,
@@ -106,7 +106,22 @@ rules (page shell, content width, vertical rhythm). **Next candidates**:
 Card (a flat bordered container — shows up repeatedly in Dashboard and the
 floating Drawer, composed today via a plain `Stack` + inline styles, see
 `COMPOSITION.md` §§5/9), Menu (small dropdown/account-switcher menus),
-Combobox, DataTable — only once a real product needs one.
+Combobox, DataTable — only once a real product needs one. Surfaced by the
+fuller "Template insights" floating Drawer (Figma `103:64248`,
+`visual-references/reference-drawer-floating`), which is a DataTable sibling
+and a gap list in miniature — real gaps, not yet built because no product
+has needed them:
+- **Chart** — a line graph with an axis and a hover tooltip ("Average days
+  to completion"). Composed today as an explicit labelled placeholder, never
+  approximated with styled boxes — see `COMPOSITION.md` §9.
+- **A segmented/stacked duration bar** — the colored horizontal bar
+  visualizing phase-duration proportions, same "no primitive yet" bucket as
+  Chart.
+- **Pagination** — numbered pages with an active state (`1 2 3 4 5`); today
+  only a bare `Button` pair (prev/next) exists.
+- **DataTable** itself — sortable headers, row hover, a disclosure/expand
+  affordance per row; tables are hand-stacked via `Stack` today, which is
+  why they read flatter than Figma's.
 
 Removed from scape-ds in the audit: `NavItem` (product-specific, not
 Base UI-backed — see CHANGELOG).

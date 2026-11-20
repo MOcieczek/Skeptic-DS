@@ -9,7 +9,10 @@ building a product on this DS.
 
 Content is invented throughout: business **Skeptic**; people **Tomasz
 Keaton, Aiko Devereux, Priya Nakamura**; customers **Brightwell Ltd, Harbor &
-Finch, Lumen Works**.
+Finch, Lumen Works**. Every person/customer `Thumbnail` and plain category
+`Badge` tag uses a deterministic, pseudo-random colour (COMPOSITION.md §13);
+every fixed-width container (Modal/Drawer/Popover popups, the page header)
+follows the fit-and-truncate rules in COMPOSITION.md §14.
 
 ## What's here
 
@@ -24,9 +27,10 @@ Finch, Lumen Works**.
     against Figma node `166:46735` (Members tab: invite-by-email, a team list, and a
     radio/checkbox access-control section)
   - `reference-drawer-floating` — the "Template insights" panel, `Drawer variant="floating"`
-    (§9), rebuilt against Figma node `182:47482`: KPI cards, an explicit "no chart component
-    yet" placeholder, a plan-breakdown table, a phase-duration table, two "Early momentum"
-    stat cards, and a "Speeding up phases" comparison table
+    (§9), rebuilt against Figma node `103:64248`: KPI cards, an explicit "no chart component
+    yet" placeholder, a plan-breakdown table with Tabs-as-filter and a status `Icon` per row,
+    an `Export` button, a phase-duration table, two "Early momentum" stat cards using Badge
+    tag-color pills, and a "Speeding up phases" comparison table with Badge change-pills
   - `reference-settings` — a dedicated Settings page shell, two-column nav + content (§11)
   - `reference-content` — a task-detail content page: metadata row, upload grid, video
     block, footer nav (§10)

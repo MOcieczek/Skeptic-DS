@@ -42,7 +42,21 @@
       "green": { "bg": { "$type": "color", "$value": "{palette.label.green.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.green.fg}" } },
       "yellow": { "bg": { "$type": "color", "$value": "{palette.label.yellow.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.yellow.fg}" } },
       "blue": { "bg": { "$type": "color", "$value": "{palette.label.blue.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.blue.fg}" } },
-      "purple": { "bg": { "$type": "color", "$value": "{palette.label.purple.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.purple.fg}" } }
+      "purple": { "bg": { "$type": "color", "$value": "{palette.label.purple.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.purple.fg}" } },
+      "pink": { "bg": { "$type": "color", "$value": "{palette.label.pink.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.pink.fg}" } },
+      "teal": { "bg": { "$type": "color", "$value": "{palette.label.teal.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.teal.fg}" } },
+      "orange": { "bg": { "$type": "color", "$value": "{palette.label.orange.bg}" }, "fg": { "$type": "color", "$value": "{palette.label.orange.fg}" } }
+    },
+    "swatch": {
+      "gray": { "bg": { "$type": "color", "$value": "{palette.swatch.gray.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.gray.fg}" } },
+      "red": { "bg": { "$type": "color", "$value": "{palette.swatch.red.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.red.fg}" } },
+      "green": { "bg": { "$type": "color", "$value": "{palette.swatch.green.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.green.fg}" } },
+      "yellow": { "bg": { "$type": "color", "$value": "{palette.swatch.yellow.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.yellow.fg}" } },
+      "blue": { "bg": { "$type": "color", "$value": "{palette.swatch.blue.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.blue.fg}" } },
+      "purple": { "bg": { "$type": "color", "$value": "{palette.swatch.purple.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.purple.fg}" } },
+      "pink": { "bg": { "$type": "color", "$value": "{palette.swatch.pink.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.pink.fg}" } },
+      "teal": { "bg": { "$type": "color", "$value": "{palette.swatch.teal.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.teal.fg}" } },
+      "orange": { "bg": { "$type": "color", "$value": "{palette.swatch.orange.bg}" }, "fg": { "$type": "color", "$value": "{palette.swatch.orange.fg}" } }
     }
   }
 }

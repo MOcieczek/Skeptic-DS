@@ -39,7 +39,8 @@
               "align": "center",
               "style": {
                 "gap": "var(--sk-space-4)",
-                "width": 280
+                "width": 260,
+                "flexShrink": 0
               }
             },
             "children": [
@@ -103,15 +104,24 @@
             },
             "children": [
               {
-                "component": "Search",
+                "component": "Stack",
                 "props": {
-                  "label": "Search plans, customers, templates",
-                  "placeholder": "Search plans, customers, templates",
+                  "direction": "column",
                   "style": {
                     "width": 672,
+                    "flexShrink": 0,
                     "maxWidth": "100%"
                   }
-                }
+                },
+                "children": [
+                  {
+                    "component": "Search",
+                    "props": {
+                      "label": "Search plans, customers, templates",
+                      "placeholder": "Search plans, customers, templates"
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -123,7 +133,8 @@
               "justify": "end",
               "style": {
                 "gap": "var(--sk-space-4)",
-                "width": 280
+                "width": 260,
+                "flexShrink": 0
               }
             },
             "children": [
@@ -131,7 +142,8 @@
                 "component": "ThumbnailRoot",
                 "props": {
                   "aria-label": "Tomasz Keaton",
-                  "shape": "circle"
+                  "shape": "circle",
+                  "color": "green"
                 },
                 "children": [
                   {
@@ -346,10 +358,9 @@
                       {
                         "component": "Stack",
                         "props": {
-                          "direction": "row",
+                          "direction": "column",
                           "style": {
-                            "gap": "var(--sk-space-4)",
-                            "flexWrap": "wrap"
+                            "gap": "var(--sk-space-2)"
                           }
                         },
                         "children": [

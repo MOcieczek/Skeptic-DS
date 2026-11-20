@@ -13,9 +13,12 @@ Sources:
   `Organisms / Content. Edit mode` / `. View mode` (`1:23100` / `1:23163`),
   `Organisms / Modal, Popover` (`1:23323`), `Organisms / Drawer` (`1:3494`).
 - Figma file `AJPzuCmMMjpqcGoeAmmqyT` ("Product-Inspo-2"), frames `Drawer`
-  (`1:7509` — a floating, non-blocking panel; a fuller analytics pass of the
+  (`1:7509` — a floating, non-blocking panel; fuller analytics passes of the
   same panel, with a KPI row, a plan-breakdown table, a phase-duration table,
-  and two comparison tables, is `182:47482`), `Dashboard` (`96:16930`), a
+  and two comparison tables, are `182:47482` and `103:64248` — the latter is
+  the one `visual-references/reference-drawer-floating` is built from, since
+  it's the more complete/higher-fidelity of the two), `Dashboard`
+  (`96:16930`), a
   standalone templates `List` (`96:19236`), and `Settings` (`166:46735` —
   the edge Drawer placed in a real page; its Members tab — invite-by-email,
   a team list, a radio + checkbox access-control section — is the one
@@ -481,7 +484,7 @@ Drawer.Popup[variant=floating]
 
 **Analytics summary card**: the floating Drawer's body can hold a whole stack
 of these, each the same flat bordered-card shape §3 already specifies,
-confirmed directly against the fuller `182:47482` frame:
+confirmed directly against the fuller `182:47482`/`103:64248` frames:
 
 - A KPI row: two stat cells side by side (label, a large value, a small
   `--sk-color-fg-success`/`-danger`-toned delta line underneath — "+4
@@ -490,24 +493,35 @@ confirmed directly against the fuller `182:47482` frame:
   y-axis, one bar emphasized with a dark tooltip popup on it showing two
   values separated by a `>`). There's no chart component in this system yet
   (README's "Next candidates") — leave an explicit, labelled placeholder
-  here, not an approximation.
+  here, not an approximation. The same frame also has a colored segmented
+  duration bar (visualizing phase-duration proportions) — same "no
+  primitive yet" bucket, same placeholder rule.
 - A **table card** is buildable today, and isn't the same gap as the chart:
-  a heading + muted one-line description, then a header row of column
-  labels (muted, right-aligned for numeric columns) over a divider, then
-  plain `Stack` rows reusing the List recipe's column shapes (§6) at a
-  tighter row padding — a leading thumbnail + label on the left, muted or
-  colored values right-aligned. `182:47482` has three of these: a
-  plan-breakdown table (customer + started/finished/duration), a
-  phase-duration table (phase name + duration), and a "speeding up phases"
-  comparison table (plan + this-month/last-month + a success/danger
-  `+N`/`-N` change cell, icon + colored text). A ranked "Top 3" variant of
-  this same table (bold item name + muted category subtitle, two
-  right-aligned values, no leading thumbnail) is also valid.
+  a heading + muted one-line description (optionally with a trailing
+  action `Button`, e.g. "Export"), an optional filter row of one or two
+  segmented `Tabs` (sort order, status — no visible panel content, they're
+  a pure segmented-control look here), then a header row of column labels
+  (muted, right-aligned for numeric columns) over a divider, then plain
+  `Stack` rows reusing the List recipe's column shapes (§6) at a tighter
+  row padding — a leading status `Icon` (not a thumbnail — this is a status
+  table, not a people list) + label on the left, muted or colored values
+  right-aligned. `103:64248` has three of these: a plan-breakdown table
+  (status icon + customer + started/finished/duration), a phase-duration
+  table (an emoji-prefixed phase name + duration), and a "speeding up
+  phases" comparison table (plan + this-month/last-month + a change cell:
+  a `Badge` `variant="tag"` colored `green`/`red`, with a leading
+  chevron `Icon`, not plain colored text — it's a pill in the source, and
+  `Badge`'s tag variant is exactly that). A ranked "Top 3" variant of this
+  same table (bold item name + muted category subtitle, two right-aligned
+  values, no leading icon) is also valid. A true sortable/expandable
+  **DataTable** (clickable column headers, a per-row disclosure caret,
+  row hover) is still a real gap — this recipe is its hand-built stand-in,
+  not a full substitute.
 - A **paired stat-card row** ("Early momentum"): two of the KPI cells from
-  the first bullet side by side, each followed by a status `Chip` instead of
-  a delta line (e.g. "Nice job!" / "Room for improvement") — the same
-  component used for the Dashboard's filter chips (§5), repurposed as a
-  plain status label here (no `selected` state, not interactive).
+  the first bullet side by side, each followed by a status `Badge`
+  (`variant="tag"`, colored `green`/`yellow`) instead of a delta line (e.g.
+  "Nice job!" / "Room for improvement") — `Badge`'s tag variant, not `Chip`:
+  this is a plain status label, never a selectable filter.
 
 `visual-references/reference-drawer-floating` builds one of each.
 
@@ -611,6 +625,133 @@ missing letter-spacing value:
 | Subtitle / caption (Header's "Template name") | `--sk-typography-caption` |
 | Placeholder-weight body text (Search) | `--sk-typography-body-lg` |
 | Page-level greeting ("Hey, Tomasz") | `--sk-typography-heading-1` |
+
+## 13. Colour — tags, avatars & thumbnails
+
+A standing rule, not tied to one organism: whenever a `Badge` `variant="tag"`
+or a `Thumbnail` fallback tile stands for something with **no inherent
+status or brand meaning** — a person's initials, a customer with no logo
+yet, a plain category label — reach for colour instead of defaulting
+everything to the same neutral gray. Pick one of the system's 8 colours —
+`red`, `green`, `yellow`, `blue`, `purple`, `pink`, `teal`, `orange` (not
+`gray`, which this rule exists to get away from) — pseudo-randomly per
+entity, e.g. hashed from its name/id, so the same person or customer always
+lands on the same colour across a session instead of reshuffling on every
+render.
+
+`Badge` and `Thumbnail` share this 8-colour vocabulary but **not the same
+tokens** — each keeps its own component's established look:
+
+- `Badge`'s `tag` variant stays on `--sk-color-label-*` — its existing soft,
+  pastel-tinted pairing (a light tint background, a saturated text colour).
+  This never changes, whether the tag is semantic (`Active`, a change-pill)
+  or a plain category label picked by this rule — a `Badge` is a small
+  typographic label and stays low-key.
+- `Thumbnail`'s `color` prop is a *separate*, more saturated token family,
+  `--sk-color-swatch-*` (e.g. `--sk-color-swatch-pink-bg` is `#db2777`, not
+  a pastel tint), paired with white text (dark text for `yellow`, the one
+  hue too light for white to sit on). An avatar/logo tile is a bigger,
+  identity-carrying shape and is meant to read as real colour against this
+  system's light-gray surfaces — that's the whole point of giving it one.
+
+- **Applies to**: a person's/company's `Thumbnail` fallback (initials or a
+  generic icon — never a tile showing a real uploaded image, and via
+  `--sk-color-swatch-*`), and a `Badge` `tag` that's a plain category/topic
+  label (via the ordinary `--sk-color-label-*`, same as any other tag).
+- **Doesn't apply to**: any `Badge` whose colour carries real meaning —
+  status (`Active`/`Draft`/`Error`), the success/danger/attention tones
+  used elsewhere in this file (KPI deltas, change-pills, "Nice job!"/"Room
+  for improvement") — those stay semantic and never get randomized, though
+  they still render with the same soft `--sk-color-label-*` look.
+- `Thumbnail.Root`'s `color` prop (`ThumbnailColor`, aliased to
+  `BadgeColor` for the shared name set — see its `.meta.ts`) is a fill
+  only; it never substitutes for an accessible name (`aria-label` is still
+  required) and never implies status.
+- `Badge` and `Chip` are always `align-self: flex-start` / `flex: none` in
+  their own CSS — a small label must never stretch to fill a flex parent
+  (e.g. a `column` stat card) just because that parent didn't set an
+  explicit `align`. Don't rely on every caller remembering `align="start"`.
+- Reference: `visual-references/reference-dashboard`,
+  `-popover`, `-modal` and `-drawer-edge`'s people/customer `Thumbnail`s,
+  and any plain category `Badge` tag, use this rule.
+
+## 14. Fitting content inside a fixed-width container
+
+A Modal, Drawer and Popover popup are all fixed-width (`Modal.Popup` is
+`min(100vw - 36px, 480px)`; Drawer/Popover similar). A row of text, buttons
+or a table column that was sized without checking what that leaves for its
+siblings will overflow quietly — clipped text, a pill cut off at the edge —
+rather than visibly break the layout, so it's easy to miss until a real
+screenshot shows it.
+
+- **A name/title in a list row must truncate, never wrap.** `helpers.list_row()`
+  (§6) gives its title column `overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap` by default, and its `actions` column `flexShrink: 0`
+  so the action buttons never get squeezed into wrapping first. A composite
+  title (e.g. a name + a muted timestamp on one line, as in the "Your team"
+  panel) needs the same treatment applied by hand to its own text node, plus
+  `flexShrink: 0` on the sibling pieces that must stay fully visible (the
+  timestamp), so only the name itself shrinks to an ellipsis.
+- **A row of action buttons should wrap, not clip.** Give the row a small
+  gap and `flexWrap: "wrap"` rather than `gap: "0"` with no wrap — a second
+  line reads fine; a button cut off mid-word doesn't.
+- **A table's last column needs a real measured width**, not a guess.
+  `Badge`'s tag variant is `flex: none` (§13) — it won't shrink to fit a
+  column that was sized for plain text. Check (or just measure in the
+  browser) that the column's declared width in `table_header()` is wide
+  enough for the actual pill/content in that column, with its own wrapper
+  (`flexShrink: 0`, matching width) rather than relying on the bare node's
+  intrinsic size.
+- **`Tabs.List` hugs its own labels by default** — correct for tabs that
+  sit inline with other content (a page/modal heading row). For tabs acting
+  as a filter/segmented control that should span a Drawer/Modal/Popover
+  body or a page's content width, pass `fullWidth` on `Tabs.List` (and give
+  the wrapping `Tabs.Root` `style={{ width: "100%" }}`) so the strip
+  stretches and each tab shares the row equally — don't do this for two
+  independent tab groups sitting side by side in one row (e.g. the floating
+  Drawer's "Slowest/Fastest/Customer" + "All/Active/Completed" filters),
+  which should each keep hugging their own content.
+- **`Dropzone` and `Dropzone.FileItem` are both already full-width rows**
+  (`width: 100%` / block-level) — the composition bug is reaching for a
+  `flexWrap: "wrap"` row to lay them out as a tile grid, which makes each
+  one shrink to its own content width instead. Stack them in a plain
+  `column` so they read as one list, matching width throughout.
+- **The header never varies per page, so neither should content width** (§1
+  already says this: `672px` "regardless of how wide the canvas itself is").
+  `helpers.header()` takes no width param — it's one shared, identical
+  component (§11: "Reuses the page Header unchanged"). Settings' two-column
+  shell fits its left-nav + form inside the same `672px` `canvas()` every
+  other page uses; it doesn't get a wider canvas of its own just because a
+  two-column layout is tighter. If a page's content genuinely can't fit
+  `672px`, that's a reason to revisit the content (narrow a column, drop a
+  field to a second row) — never to widen the header to match a one-off
+  page.
+- **Sizing `Search` to match that column: style the wrapper, not the
+  input.** `Search`'s (and `TextField`'s) `style`/other DOM props land on
+  the inner `<input>` via `useRender` — never on the outer box that actually
+  draws the border/background/icon padding a reader sees as "the search
+  field." Giving the input itself `width: 672` doesn't make that visible box
+  672px — it makes the box `672px + icon + gap + padding` wider than the
+  content column it's supposed to match. Instead, wrap the `Search` node in
+  a `column` Stack set to `width: 672` and nothing else — the box has no
+  width of its own, so it stretches to fill that column via the default
+  cross-axis stretch (exactly how `canvas()`'s own content column makes its
+  children full-width), and comes out exactly `672px` with no pixel math.
+  That fix only works if the header's middle slot actually *has* `672px` to
+  give it, though — check the arithmetic: `helpers.header()`'s side clusters
+  (logo, avatar) are a fixed width specifically so the middle search slot is
+  symmetric and frame-centered, but if `2 × side-width + gaps + padding +
+  672` exceeds the frame width, a `maxWidth: "100%"` safety cap (there to
+  prevent overflow on a narrow viewport) silently shrinks the search box
+  below `672px` — still centered, so the mismatch is easy to miss in a quick
+  look, but its edges end up inset further than the content column's. The
+  side clusters have no pinned width of their own (§4 pins `672px` for
+  `Search`, nothing for the side slots), so narrow them, not the search.
+- Reference: `visual-references/reference-drawer-edge`'s "Your team" panel,
+  `-modal-checklist`'s action toolbar, `-popover`'s filter tabs,
+  `-drawer-floating`'s "Speeding up phases" table, `-content`'s attachments
+  list + Dropzone, and `-settings`'s now-standard `672px` canvas all
+  demonstrate this section.
 
 ## For Brand Canvas (or any consuming tool)
 

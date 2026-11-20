@@ -20,7 +20,7 @@ from helpers import (  # noqa: E402
 
 def person_row(name, email, initials, role):
     return list_row(
-        thumb(name, initials, "circle"),
+        thumb(name, initials, "circle", color=label_color(name)),
         name,
         text(email, "md", variant="muted"),
         [button(role, "ghost", "md", trailing="NavArrowDown")],
@@ -49,20 +49,6 @@ def pinned_header(title, title_id, size="md"):
         gap=S(4), position="sticky", top=0, zIndex=1, padding=pad,
         background="var(--sk-color-surface)", borderBottom="1px solid var(--sk-color-border-subtle)",
         boxSizing="border-box",
-    )
-
-
-def wide_canvas(children, width=960):
-    """Like helpers.canvas(), but for a page whose content is wider than the
-    672px single-column rule (COMPOSITION.md §1) — e.g. Settings' two-column shell."""
-    return stack(
-        "column",
-        children=[
-            stack("column", "center", children=[stack("column", children=children, gap=S(10), width=width, flexShrink=0)],
-                  gap=S(4), flex=1, minHeight=0, overflowY="auto", padding=f"{S(10)} {S(8)}", boxSizing="border-box")
-        ],
-        background="var(--sk-color-surface)", borderTopLeftRadius="var(--sk-radius-xxl)", borderTopRightRadius="var(--sk-radius-xxl)",
-        gap="0", flex=1, minHeight=0, margin=f"0 {S(4)} {S(4)}", overflow="hidden",
     )
 
 
@@ -249,7 +235,7 @@ def settings_page():
         left_nav,
         stack("column", children=[profile_section, divider(), org_section], gap=S(10), flex=1, minWidth=0),
     ], gap=S(10))
-    body = wide_canvas([
+    body = canvas([
         node("Heading", {"level": 1, "size": 1}, "Settings"),
         content,
     ])
@@ -281,12 +267,12 @@ def content_page():
         meta_item("Clock", "Edited yesterday"),
         meta_item("EyeClosed", "Internal only"),
     )
-    upload_grid = stack("row", children=[
+    upload_grid = stack("column", children=[
         node("DropzoneFileItem", {"name": "brand-guidelines-v3.pdf", "status": "uploaded"}, None),
         node("DropzoneFileItem", {"name": "logo-pack.zip", "status": "uploaded"}, None),
         node("DropzoneFileItem", {"name": "cover-photo.png", "status": "uploading", "progress": 62}, None),
         node("Dropzone", {"label": "Add file"}, None),
-    ], gap=S(4), flexWrap="wrap")
+    ], gap=S(2))
     video_block = stack("column", children=[
         stack("column", children=[icon_button("Play video", "PlaySolid", "ghost", "lg")],
               align="center", justify="center", height=240,
@@ -324,7 +310,7 @@ def task_row(name, done, due, assignee_initials):
         node("Checkbox", {"aria-label": name, "defaultChecked": done}),
         text(name, "sm", variant="muted" if done else None, flex=1, minWidth=0, textDecoration="line-through" if done else "none"),
         text(due, "sm", variant="muted", width=72, textAlign="right"),
-        thumb(assignee_initials, assignee_initials, "circle", "sm"),
+        thumb(assignee_initials, assignee_initials, "circle", "sm", color=label_color(assignee_initials)),
     ], gap=S(3), padding=f"{S(2)} 0 {S(2)} {S(8)}", boxSizing="border-box")
 
 
@@ -381,7 +367,7 @@ def plan_overview_modal():
             button("Do it later", "ghost", "md", leading="Clock"),
             button("Reassign", "ghost", "md", leading="User"),
             button("Comment", "ghost", "md", leading="MessageText"),
-        ], gap="0"),
+        ], gap=S(2), flexWrap="wrap"),
     ])
     return {
         "id": "reference-modal-checklist",

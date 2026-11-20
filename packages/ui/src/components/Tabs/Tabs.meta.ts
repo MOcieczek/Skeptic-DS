@@ -7,7 +7,9 @@ export const meta: ComponentMeta = {
   wraps: "@base-ui/react/tabs",
   category: "navigation",
   parts: ["Tabs.Root", "Tabs.List", "Tabs.Tab", "Tabs.Panel"],
-  props: {},
+  props: {
+    "Tabs.List": ["fullWidth"],
+  },
   dataAttributes: [
     "data-slot=tabs",
     "data-slot=tabs-list",
@@ -15,6 +17,7 @@ export const meta: ComponentMeta = {
     "data-slot=tabs-panel",
     "data-active (Tab)",
     "data-disabled (Tab)",
+    "data-full-width (List, when fullWidth is set)",
   ],
   componentTokens: [],
   examplesFile: "Tabs.examples.tsx",
@@ -30,6 +33,7 @@ export const meta: ComponentMeta = {
     do: [
       "Give every `Tabs.Tab` a unique `value` and a matching `Tabs.Panel` with the same `value`.",
       "Use `defaultValue`/`value` on `Tabs.Root` to set or control which tab is active.",
+      "Pass `fullWidth` on `Tabs.List` when the tabs act as a filter/segmented control that should span its container's full width (a Drawer/Modal/Popover body, a page's content column) — see COMPOSITION.md §14.",
     ],
     dont: [
       "Don't add `Tabs.Indicator` — the active tab's own background already shows selection.",

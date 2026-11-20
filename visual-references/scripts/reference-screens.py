@@ -68,7 +68,7 @@ def dashboard():
 # ───────────── 2. Modal: Share (COMPOSITION.md §7) ─────────────
 def person_row(name, email, initials, role):
     return list_row(
-        thumb(name, initials, "circle"),
+        thumb(name, initials, "circle", color=label_color(name)),
         name,
         text(email, "md", variant="muted"),
         [button(role, "ghost", "md", trailing="NavArrowDown")],
@@ -151,8 +151,8 @@ def popover():
         stack("column", children=[text(line, "md", variant="muted")], padding=f"{S(6)} {S(5)}", boxSizing="border-box")
     ])
     popup = node("PopoverPopup", {"aria-label": "Tasks and files", "style": {"width": 440, "maxHeight": 520, "overflowY": "auto"}}, [
-        node("TabsRoot", {"defaultValue": "files"}, [
-            node("TabsList", None, [
+        node("TabsRoot", {"defaultValue": "files", "style": {"width": "100%"}}, [
+            node("TabsList", {"fullWidth": True}, [
                 node("TabsTab", {"value": "mine"}, "Assigned to me"),
                 node("TabsTab", {"value": "all"}, "Everything"),
                 node("TabsTab", {"value": "files"}, "Files & forms"),

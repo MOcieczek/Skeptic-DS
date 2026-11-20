@@ -47,7 +47,8 @@
                   "align": "center",
                   "style": {
                     "gap": "var(--sk-space-4)",
-                    "width": 280
+                    "width": 260,
+                    "flexShrink": 0
                   }
                 },
                 "children": [
@@ -111,15 +112,24 @@
                 },
                 "children": [
                   {
-                    "component": "Search",
+                    "component": "Stack",
                     "props": {
-                      "label": "Search plans, customers, templates",
-                      "placeholder": "Search plans, customers, templates",
+                      "direction": "column",
                       "style": {
                         "width": 672,
+                        "flexShrink": 0,
                         "maxWidth": "100%"
                       }
-                    }
+                    },
+                    "children": [
+                      {
+                        "component": "Search",
+                        "props": {
+                          "label": "Search plans, customers, templates",
+                          "placeholder": "Search plans, customers, templates"
+                        }
+                      }
+                    ]
                   }
                 ]
               },
@@ -131,7 +141,8 @@
                   "justify": "end",
                   "style": {
                     "gap": "var(--sk-space-4)",
-                    "width": 280
+                    "width": 260,
+                    "flexShrink": 0
                   }
                 },
                 "children": [
@@ -139,7 +150,8 @@
                     "component": "ThumbnailRoot",
                     "props": {
                       "aria-label": "Tomasz Keaton",
-                      "shape": "circle"
+                      "shape": "circle",
+                      "color": "green"
                     },
                     "children": [
                       {
@@ -237,7 +249,8 @@
                                   {
                                     "component": "ThumbnailRoot",
                                     "props": {
-                                      "aria-label": "Brightwell Ltd"
+                                      "aria-label": "Brightwell Ltd",
+                                      "color": "pink"
                                     },
                                     "children": [
                                       {
@@ -261,7 +274,13 @@
                                         "component": "Text",
                                         "props": {
                                           "size": "lg",
-                                          "weight": "medium"
+                                          "weight": "medium",
+                                          "style": {
+                                            "overflow": "hidden",
+                                            "textOverflow": "ellipsis",
+                                            "whiteSpace": "nowrap",
+                                            "minWidth": 0
+                                          }
                                         },
                                         "children": "Onboarding plan for Brightwell Ltd"
                                       },
@@ -304,7 +323,8 @@
                                       "direction": "row",
                                       "align": "center",
                                       "style": {
-                                        "gap": "0"
+                                        "gap": "0",
+                                        "flexShrink": 0
                                       }
                                     },
                                     "children": [
@@ -357,7 +377,8 @@
                                   {
                                     "component": "ThumbnailRoot",
                                     "props": {
-                                      "aria-label": "Harbor & Finch"
+                                      "aria-label": "Harbor & Finch",
+                                      "color": "orange"
                                     },
                                     "children": [
                                       {
@@ -381,7 +402,13 @@
                                         "component": "Text",
                                         "props": {
                                           "size": "lg",
-                                          "weight": "medium"
+                                          "weight": "medium",
+                                          "style": {
+                                            "overflow": "hidden",
+                                            "textOverflow": "ellipsis",
+                                            "whiteSpace": "nowrap",
+                                            "minWidth": 0
+                                          }
                                         },
                                         "children": "Onboarding plan for Harbor & Finch"
                                       },
@@ -435,7 +462,8 @@
                                   {
                                     "component": "ThumbnailRoot",
                                     "props": {
-                                      "aria-label": "Lumen Works"
+                                      "aria-label": "Lumen Works",
+                                      "color": "teal"
                                     },
                                     "children": [
                                       {
@@ -459,7 +487,13 @@
                                         "component": "Text",
                                         "props": {
                                           "size": "lg",
-                                          "weight": "medium"
+                                          "weight": "medium",
+                                          "style": {
+                                            "overflow": "hidden",
+                                            "textOverflow": "ellipsis",
+                                            "whiteSpace": "nowrap",
+                                            "minWidth": 0
+                                          }
                                         },
                                         "children": "Onboarding plan for Lumen Works"
                                       },
@@ -649,7 +683,8 @@
                             "component": "ThumbnailRoot",
                             "props": {
                               "aria-label": "Tomasz Keaton",
-                              "shape": "circle"
+                              "shape": "circle",
+                              "color": "green"
                             },
                             "children": [
                               {
@@ -673,7 +708,13 @@
                                 "component": "Text",
                                 "props": {
                                   "size": "lg",
-                                  "weight": "medium"
+                                  "weight": "medium",
+                                  "style": {
+                                    "overflow": "hidden",
+                                    "textOverflow": "ellipsis",
+                                    "whiteSpace": "nowrap",
+                                    "minWidth": 0
+                                  }
                                 },
                                 "children": "Tomasz Keaton"
                               },
@@ -693,7 +734,8 @@
                               "direction": "row",
                               "align": "center",
                               "style": {
-                                "gap": "0"
+                                "gap": "0",
+                                "flexShrink": 0
                               }
                             },
                             "children": [
@@ -738,7 +780,8 @@
                             "component": "ThumbnailRoot",
                             "props": {
                               "aria-label": "Aiko Devereux",
-                              "shape": "circle"
+                              "shape": "circle",
+                              "color": "purple"
                             },
                             "children": [
                               {
@@ -762,7 +805,13 @@
                                 "component": "Text",
                                 "props": {
                                   "size": "lg",
-                                  "weight": "medium"
+                                  "weight": "medium",
+                                  "style": {
+                                    "overflow": "hidden",
+                                    "textOverflow": "ellipsis",
+                                    "whiteSpace": "nowrap",
+                                    "minWidth": 0
+                                  }
                                 },
                                 "children": "Aiko Devereux"
                               },
@@ -782,7 +831,8 @@
                               "direction": "row",
                               "align": "center",
                               "style": {
-                                "gap": "0"
+                                "gap": "0",
+                                "flexShrink": 0
                               }
                             },
                             "children": [
@@ -827,7 +877,8 @@
                             "component": "ThumbnailRoot",
                             "props": {
                               "aria-label": "Priya Nakamura",
-                              "shape": "circle"
+                              "shape": "circle",
+                              "color": "orange"
                             },
                             "children": [
                               {
@@ -851,7 +902,13 @@
                                 "component": "Text",
                                 "props": {
                                   "size": "lg",
-                                  "weight": "medium"
+                                  "weight": "medium",
+                                  "style": {
+                                    "overflow": "hidden",
+                                    "textOverflow": "ellipsis",
+                                    "whiteSpace": "nowrap",
+                                    "minWidth": 0
+                                  }
                                 },
                                 "children": "Priya Nakamura"
                               },
@@ -871,7 +928,8 @@
                               "direction": "row",
                               "align": "center",
                               "style": {
-                                "gap": "0"
+                                "gap": "0",
+                                "flexShrink": 0
                               }
                             },
                             "children": [

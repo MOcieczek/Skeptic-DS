@@ -27,6 +27,48 @@
   height: calc(var(--sk-space-10) + var(--sk-space-6));
 }
 
+/* Thumbnail's color uses the "swatch" tokens — a separate, deliberately more
+   saturated palette than Badge's "label" tag tokens, even though they share
+   the same 8 color names (COMPOSITION.md §13). An avatar/logo tile is a
+   bigger, identity-carrying shape that should read as real color; a tag is
+   a small typographic label that stays soft by this system's convention. */
+.Thumbnail[data-color="gray"] {
+  background-color: var(--sk-color-swatch-gray-bg);
+  color: var(--sk-color-swatch-gray-fg);
+}
+.Thumbnail[data-color="red"] {
+  background-color: var(--sk-color-swatch-red-bg);
+  color: var(--sk-color-swatch-red-fg);
+}
+.Thumbnail[data-color="green"] {
+  background-color: var(--sk-color-swatch-green-bg);
+  color: var(--sk-color-swatch-green-fg);
+}
+.Thumbnail[data-color="yellow"] {
+  background-color: var(--sk-color-swatch-yellow-bg);
+  color: var(--sk-color-swatch-yellow-fg);
+}
+.Thumbnail[data-color="blue"] {
+  background-color: var(--sk-color-swatch-blue-bg);
+  color: var(--sk-color-swatch-blue-fg);
+}
+.Thumbnail[data-color="purple"] {
+  background-color: var(--sk-color-swatch-purple-bg);
+  color: var(--sk-color-swatch-purple-fg);
+}
+.Thumbnail[data-color="pink"] {
+  background-color: var(--sk-color-swatch-pink-bg);
+  color: var(--sk-color-swatch-pink-fg);
+}
+.Thumbnail[data-color="teal"] {
+  background-color: var(--sk-color-swatch-teal-bg);
+  color: var(--sk-color-swatch-teal-fg);
+}
+.Thumbnail[data-color="orange"] {
+  background-color: var(--sk-color-swatch-orange-bg);
+  color: var(--sk-color-swatch-orange-fg);
+}
+
 .Thumbnail[data-shape="circle"] {
   border-radius: var(--sk-radius-full);
 }

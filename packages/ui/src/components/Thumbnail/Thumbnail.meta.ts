@@ -10,6 +10,7 @@ export const meta: ComponentMeta = {
   props: {
     size: ["sm", "md", "lg", "xl"],
     shape: ["square", "circle"],
+    color: ["gray", "red", "green", "yellow", "blue", "purple", "pink", "teal", "orange"],
   },
   dataAttributes: [
     "data-slot=thumbnail",
@@ -17,6 +18,7 @@ export const meta: ComponentMeta = {
     "data-slot=thumbnail-fallback",
     "data-size",
     "data-shape",
+    "data-color",
   ],
   componentTokens: [],
   examplesFile: "Thumbnail.examples.tsx",
@@ -31,10 +33,12 @@ export const meta: ComponentMeta = {
       "Default size=\"lg\" (40px) matches the List row/Header/Dashboard convention already in use. Reach for size=\"xl\" (56px) for a more prominent, standalone logo — e.g. a settings or detail-view header.",
       "Always include Thumbnail.Fallback with an icon or initials — it only renders once the image fails to load or no src was given, so it's safe to include unconditionally.",
       "Thumbnail.Root carries role=\"img\" — pass it an aria-label (the client/person's name) so it has an accessible name whether the real image or the fallback is showing.",
+      "For an entity with no inherent brand colour (a person, a customer with no logo yet), set color to one of the 8 tag colours (same palette as Badge's tag variant) instead of leaving every fallback tile the same neutral grey — pick pseudo-randomly per entity, kept stable (e.g. hashed from its name/id), not gray and not reassigned on every render. See COMPOSITION.md's colour rule.",
     ],
     dont: [
       "Don't use a raw Base UI Avatar.Root in product code — this already provides sizing, shape and token-based styling.",
       "Don't reach for Thumbnail for a decorative icon-only tile with no image concept (e.g. the Dashboard's circular icon cards, §5) — that's a plain Stack with a centered Icon.",
+      "Don't set color on a Thumbnail that's actually showing an uploaded/real image, and don't use it to imply status (that's Badge's job) — it's purely a fallback-tile fill.",
     ],
   },
 };

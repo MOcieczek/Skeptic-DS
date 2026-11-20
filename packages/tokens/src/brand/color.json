@@ -40,6 +40,56 @@
       "purple": {
         "bg": { "$type": "color", "$value": "#faf5ff" },
         "fg": { "$type": "color", "$value": "#7e22ce" }
+      },
+      "pink": {
+        "bg": { "$type": "color", "$value": "#fdf2f8" },
+        "fg": { "$type": "color", "$value": "#be185d" }
+      },
+      "teal": {
+        "bg": { "$type": "color", "$value": "#f0fdfa" },
+        "fg": { "$type": "color", "$value": "#0f766e" }
+      },
+      "orange": {
+        "bg": { "$type": "color", "$value": "#fff7ed" },
+        "fg": { "$type": "color", "$value": "#c2410c" }
+      }
+    },
+    "swatch": {
+      "gray": {
+        "bg": { "$type": "color", "$value": "{color.gray.400}" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
+      },
+      "red": {
+        "bg": { "$type": "color", "$value": "#dc2626" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
+      },
+      "green": {
+        "bg": { "$type": "color", "$value": "#15803d" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
+      },
+      "yellow": {
+        "bg": { "$type": "color", "$value": "#eab308" },
+        "fg": { "$type": "color", "$value": "#422006" }
+      },
+      "blue": {
+        "bg": { "$type": "color", "$value": "#2563eb" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
+      },
+      "purple": {
+        "bg": { "$type": "color", "$value": "#9333ea" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
+      },
+      "pink": {
+        "bg": { "$type": "color", "$value": "#db2777" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
+      },
+      "teal": {
+        "bg": { "$type": "color", "$value": "#0d9488" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
+      },
+      "orange": {
+        "bg": { "$type": "color", "$value": "#ea580c" },
+        "fg": { "$type": "color", "$value": "#ffffff" }
       }
     }
   }

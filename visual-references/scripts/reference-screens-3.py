@@ -71,14 +71,14 @@ def checkbox_label(label):
 
 def team_row(name, initials, joined, email, role):
     title_row = stack("row", "center", children=[
-        text(name, "lg", "medium"),
-        text("·", "md", variant="muted"),
-        text(joined, "md", color="var(--sk-color-fg-success)"),
-    ], gap=S(2))
+        truncated(text(name, "lg", "medium")),
+        text("·", "md", variant="muted", flexShrink=0),
+        text(joined, "md", color="var(--sk-color-fg-success)", flexShrink=0, whiteSpace="nowrap"),
+    ], gap=S(2), minWidth=0)
     return list_row(
-        thumb(name, initials, "circle"),
+        thumb(name, initials, "circle", color=label_color(name)),
         title_row,
-        text(email, "md", variant="muted"),
+        truncated(text(email, "md", variant="muted")),
         [button(role, "ghost", "md", trailing="NavArrowDown"), icon_button("More", "MoreVert", "ghost", "sm")],
     )
 
@@ -174,9 +174,19 @@ def kpi_card(label, value, sub, sub_color=None):
     ], gap=S(2), flex=1)
 
 
-def plan_breakdown_row(customer, initials, started, finished, duration):
+def status_icon():
+    return node("Icon", {"size": "lg", "style": {"color": "var(--sk-color-fg-success)"}}, [node("icon:CheckCircleSolid")])
+
+
+def segmented_tabs(options, default):
+    tabs = [node("TabsTab", {"value": v}, label) for v, label in options]
+    panels = [node("TabsPanel", {"value": v, "style": {"display": "none"}}) for v, _ in options]
+    return node("TabsRoot", {"defaultValue": default}, [node("TabsList", None, tabs), *panels])
+
+
+def plan_breakdown_row(customer, started, finished, duration):
     return stack("row", "center", children=[
-        stack("row", "center", children=[thumb(customer, initials), text(customer, "md", "medium")], gap=S(3), flex=1, minWidth=0),
+        stack("row", "center", children=[status_icon(), text(customer, "md", "medium")], gap=S(3), flex=1, minWidth=0),
         text(started, "md", variant="muted", width=80),
         text(finished, "md", variant="muted", width=80),
         text(duration, "md", "medium", width=80, textAlign="right"),
@@ -190,19 +200,19 @@ def phase_duration_row(name, duration):
     ], gap=S(4), padding=f"{S(3)} {S(2)}")
 
 
-def change_pill(value):
-    up = not value.startswith("-")
-    return stack("row", "center", children=[icon("NavArrowUp" if up else "NavArrowDown", "sm"), text(value.lstrip("-"), "sm", "medium")],
-                 gap=S(1), color="var(--sk-color-fg-success)" if up else "var(--sk-color-fg-danger)")
+def change_pill(value, direction):
+    color = "green" if direction == "down" else "red"
+    arrow = "NavArrowDown" if direction == "down" else "NavArrowUp"
+    return node("Badge", {"variant": "tag", "color": color}, [icon(arrow, "sm"), text(value, "sm", "medium")])
 
 
-def speeding_row(name, tasks, this_month, last_month, change):
+def speeding_row(name, tasks, this_month, last_month, change_value, change_dir):
     return stack("row", "center", children=[
         text(name, "md", flex=1, minWidth=0),
         text(tasks, "md", variant="muted", width=56, textAlign="right"),
         text(this_month, "md", variant="muted", width=88, textAlign="right"),
         text(last_month, "md", variant="muted", width=88, textAlign="right"),
-        change_pill(change),
+        stack("row", "center", "end", children=[change_pill(change_value, change_dir)], width=80, flexShrink=0),
     ], gap=S(4), padding=f"{S(3)} {S(2)}")
 
 
@@ -243,17 +253,20 @@ def drawer_floating():
                 text("Plan breakdown", "md", "semibold"),
                 text("View data about how long each plan is taking so you can spot potential outliers.", "sm", variant="muted"),
             ], gap=S(1), flex=1, minWidth=0),
-            button("View breakdown", "outline", "md"),
+            button("Export", "outline", "md"),
         ], gap=S(4)),
-        stack("row", children=[node("Chip", {"selected": True}, "This plan"), node("Chip", {}, "All plans")], gap=S(2)),
+        stack("row", "center", "between", children=[
+            segmented_tabs([("slowest", "Slowest"), ("fastest", "Fastest"), ("customer", "Customer")], "fastest"),
+            segmented_tabs([("all", "All"), ("active", "Active"), ("completed", "Completed")], "active"),
+        ], gap=S(4)),
         stack("column", children=[
             table_header(("Plan", None, None), ("Started", 80, "left"), ("Finished", 80, "left"), ("Duration", 80, "right")),
             divider(),
             stack("column", children=[
-                plan_breakdown_row("Brightwell Ltd", "B", "May 15", "Sep 13", "121 days"),
-                plan_breakdown_row("Harbor & Finch", "H", "Apr 2", "Jul 28", "117 days"),
-                plan_breakdown_row("Lumen Works", "L", "Jun 9", "Oct 2", "115 days"),
-                plan_breakdown_row("Brightwell Ltd", "B", "Feb 20", "Jun 11", "111 days"),
+                plan_breakdown_row("Brightwell Ltd", "May 15", "Sep 13", "121 days"),
+                plan_breakdown_row("Harbor & Finch", "Apr 2", "Jul 28", "117 days"),
+                plan_breakdown_row("Lumen Works", "Jun 9", "Oct 2", "115 days"),
+                plan_breakdown_row("Brightwell Ltd", "Feb 20", "Jun 11", "111 days"),
             ], gap="0"),
         ], gap=S(2)),
         pagination("1–4 of 12 plans"),
@@ -268,12 +281,12 @@ def drawer_floating():
             table_header(("Phase", None, None), ("Duration", 80, "right")),
             divider(),
             stack("column", children=[
-                phase_duration_row("Kickoff & discovery", "~6 days"),
-                phase_duration_row("Technical setup", "<1 day"),
-                phase_duration_row("Weekly calls", "~42 days"),
-                phase_duration_row("Objects & activities", "~24 days"),
-                phase_duration_row("Properties & segmenting data", "<1 day"),
-                phase_duration_row("Import & data capture", "<1 day"),
+                phase_duration_row("📒 Kickoff & discovery", "~6 days"),
+                phase_duration_row("📦 Technical setup", "<1 day"),
+                phase_duration_row("📧 Weekly calls", "~42 days"),
+                phase_duration_row("💣 Objects & activities", "~24 days"),
+                phase_duration_row("✏️ Properties & segmenting data", "<1 day"),
+                phase_duration_row("⚖️ Import & data capture", "<1 day"),
             ], gap="0"),
         ], gap=S(2)),
     ])
@@ -287,12 +300,12 @@ def drawer_floating():
             stack("column", children=[
                 text("First plan view", "sm", variant="muted"),
                 text("~1 day", "xl", "semibold"),
-                node("Chip", {}, "Nice job!"),
+                node("Badge", {"variant": "tag", "color": "green"}, "Nice job!"),
             ], gap=S(2), flex=1),
             stack("column", children=[
                 text("First task completion", "sm", variant="muted"),
                 text("~4 days", "xl", "semibold"),
-                node("Chip", {}, "Room for improvement"),
+                node("Badge", {"variant": "tag", "color": "yellow"}, "Room for improvement"),
             ], gap=S(2), flex=1),
         ], gap=S(8)),
     ])
@@ -303,14 +316,14 @@ def drawer_floating():
             text("Focus on driving down your time in each phase, and your time to plan completion will follow suit. Here's a breakdown of how long each is taking:", "sm", variant="muted"),
         ], gap=S(1)),
         stack("column", children=[
-            table_header(("Plan", None, None), ("Tasks", 56, "right"), ("This month", 88, "right"), ("Last month", 88, "right"), ("Change", 60, "right")),
+            table_header(("Plan", None, None), ("Tasks", 56, "right"), ("This month", 88, "right"), ("Last month", 88, "right"), ("Change", 80, "right")),
             divider(),
             stack("column", children=[
-                speeding_row("Account configuration", "43", "0 days", "6 days", "6"),
-                speeding_row("Getting started", "3", "7 days", "2 days", "15"),
-                speeding_row("Training", "2", "14 days", "13 days", "-7"),
-                speeding_row("Go live", "4", "11 days", "5 days", "86"),
-                speeding_row("Final steps", "1", "8 days", "0 days", "8"),
+                speeding_row("⚙️ Account configuration", "43", "0 days", "6 days", "6", "down"),
+                speeding_row("💘 Getting started", "3", "7 days", "2 days", "15", "down"),
+                speeding_row("📚 Training", "2", "14 days", "13 days", "7", "up"),
+                speeding_row("🚀 Go live", "4", "11 days", "5 days", "86", "up"),
+                speeding_row("🥳 Final steps", "1", "8 days", "0 days", "8", "up"),
             ], gap="0"),
         ], gap=S(2)),
     ])

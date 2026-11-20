@@ -15,6 +15,17 @@
   overflow-x: auto;
 }
 
+/* fullWidth: a filter/segmented control spanning its container, each tab
+   sharing the row equally — see TabsListProps' fullWidth doc. */
+.List[data-full-width] {
+  display: flex;
+  align-self: stretch;
+  width: 100%;
+}
+.List[data-full-width] .Tab {
+  flex: 1;
+}
+
 .Tab {
   display: flex;
   align-items: center;
