@@ -20,17 +20,22 @@ Finch, Lumen Works**.
   - `reference-dashboard` — the app shell + Header, a flat card grid, two Lists (§4–6)
   - `reference-modal` — a Share Modal (§7)
   - `reference-popover` — a tabs + nested file-list Popover (§8)
-  - `reference-drawer-edge` — a full settings panel, `Drawer variant="edge"` (§9)
-  - `reference-drawer-floating` — a non-blocking insights panel, `Drawer variant="floating"`,
-    including an explicit "no chart component yet" placeholder (§9)
+  - `reference-drawer-edge` — the Settings panel, `Drawer variant="edge"` (§9/§11), rebuilt
+    against Figma node `166:46735` (Members tab: invite-by-email, a team list, and a
+    radio/checkbox access-control section)
+  - `reference-drawer-floating` — the "Template insights" panel, `Drawer variant="floating"`
+    (§9), rebuilt against Figma node `182:47482`: KPI cards, an explicit "no chart component
+    yet" placeholder, a plan-breakdown table, a phase-duration table, two "Early momentum"
+    stat cards, and a "Speeding up phases" comparison table
   - `reference-settings` — a dedicated Settings page shell, two-column nav + content (§11)
   - `reference-content` — a task-detail content page: metadata row, upload grid, video
     block, footer nav (§10)
   - `reference-modal-checklist` — a fuller plan-overview Modal with a two-level,
     phase/task checklist and a left-aligned action toolbar (§7)
 - `scripts/` — the Python generators that built them (`helpers.py`'s builders, plus
-  `reference-screens.py` and `reference-screens-2.py`). Regenerate or extend from
-  these rather than hand-editing the JSON.
+  `reference-screens.py`, `reference-screens-2.py`, and `reference-screens-3.py`, which
+  rebuilds the edge Drawer and floating Drawer against the real Figma frames above).
+  Regenerate or extend from these rather than hand-editing the JSON.
 
 ## Viewing them
 
@@ -50,13 +55,15 @@ lives at `~/canvas-screens/skeptic-ds/`; this folder is the committed, permanent
 ```bash
 cd /Users/monika/skeptic-ds/visual-references
 python3 scripts/reference-screens.py      # Dashboard, Modal (Share), Popover
-python3 scripts/reference-screens-2.py    # Drawer edge/floating, Settings, Content, Modal (checklist)
+python3 scripts/reference-screens-2.py    # Settings, Content, Modal (checklist) — first pass
+python3 scripts/reference-screens-3.py    # Drawer edge/floating — rebuilt against Figma, overwrites script 2's versions
 ```
 
-Both scripts write via `helpers.write_spec`, which needs `CANVAS_SPECS` set to
+All three write via `helpers.write_spec`, which needs `CANVAS_SPECS` set to
 this folder's `specs/` directory:
 
 ```bash
 CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs python3 scripts/reference-screens.py
 CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs python3 scripts/reference-screens-2.py
+CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs python3 scripts/reference-screens-3.py
 ```

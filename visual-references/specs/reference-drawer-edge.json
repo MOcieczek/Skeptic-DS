@@ -1,6 +1,6 @@
 {
   "id": "reference-drawer-edge",
-  "name": "Reference · Drawer (Edge — Plan settings)",
+  "name": "Reference · Drawer (Edge — Settings)",
   "frame": {
     "width": 1280,
     "height": 800
@@ -524,7 +524,7 @@
           {
             "component": "DrawerPopup",
             "props": {
-              "aria-labelledby": "plan-settings-title"
+              "aria-labelledby": "settings-title"
             },
             "children": [
               {
@@ -548,12 +548,12 @@
                   {
                     "component": "DrawerTitle",
                     "props": {
-                      "id": "plan-settings-title",
+                      "id": "settings-title",
                       "style": {
                         "padding": 0
                       }
                     },
-                    "children": "Plan settings"
+                    "children": "Settings"
                   },
                   {
                     "component": "DrawerClose",
@@ -589,7 +589,7 @@
               {
                 "component": "TabsRoot",
                 "props": {
-                  "defaultValue": "general",
+                  "defaultValue": "members",
                   "style": {
                     "padding": "var(--sk-space-6) var(--sk-space-8) 0"
                   }
@@ -601,23 +601,44 @@
                       {
                         "component": "TabsTab",
                         "props": {
-                          "value": "general"
+                          "value": "profile"
                         },
-                        "children": "General"
+                        "children": "Profile"
                       },
                       {
                         "component": "TabsTab",
                         "props": {
-                          "value": "team"
+                          "value": "company"
                         },
-                        "children": "Team"
+                        "children": "Company"
+                      },
+                      {
+                        "component": "TabsTab",
+                        "props": {
+                          "value": "members"
+                        },
+                        "children": "Members"
+                      },
+                      {
+                        "component": "TabsTab",
+                        "props": {
+                          "value": "attributes"
+                        },
+                        "children": "Attributes"
+                      },
+                      {
+                        "component": "TabsTab",
+                        "props": {
+                          "value": "billing"
+                        },
+                        "children": "Billing"
                       }
                     ]
                   },
                   {
                     "component": "TabsPanel",
                     "props": {
-                      "value": "general"
+                      "value": "profile"
                     },
                     "children": [
                       {
@@ -625,24 +646,17 @@
                         "props": {
                           "direction": "column",
                           "style": {
-                            "gap": "var(--sk-space-6)",
                             "paddingTop": "var(--sk-space-6)"
                           }
                         },
                         "children": [
                           {
-                            "component": "TextField",
+                            "component": "Text",
                             "props": {
-                              "label": "Plan name",
-                              "defaultValue": "Onboarding for Brightwell Ltd"
-                            }
-                          },
-                          {
-                            "component": "TextField",
-                            "props": {
-                              "label": "Customer",
-                              "defaultValue": "Brightwell Ltd"
-                            }
+                              "size": "md",
+                              "variant": "muted"
+                            },
+                            "children": "Your profile settings will show up here."
                           }
                         ]
                       }
@@ -651,7 +665,7 @@
                   {
                     "component": "TabsPanel",
                     "props": {
-                      "value": "team"
+                      "value": "company"
                     },
                     "children": [
                       {
@@ -659,7 +673,6 @@
                         "props": {
                           "direction": "column",
                           "style": {
-                            "gap": "var(--sk-space-4)",
                             "paddingTop": "var(--sk-space-6)"
                           }
                         },
@@ -667,28 +680,37 @@
                           {
                             "component": "Text",
                             "props": {
-                              "size": "sm",
-                              "weight": "medium"
+                              "size": "md",
+                              "variant": "muted"
                             },
-                            "children": "Your team"
-                          },
-                          {
-                            "component": "Stack",
-                            "props": {
-                              "direction": "row",
-                              "style": {
-                                "height": "1px",
-                                "background": "var(--sk-color-border-subtle)"
-                              }
-                            },
-                            "children": []
-                          },
+                            "children": "Company-wide settings will show up here."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "component": "TabsPanel",
+                    "props": {
+                      "value": "members"
+                    },
+                    "children": [
+                      {
+                        "component": "Stack",
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "gap": "var(--sk-space-10)",
+                            "paddingTop": "var(--sk-space-6)"
+                          }
+                        },
+                        "children": [
                           {
                             "component": "Stack",
                             "props": {
                               "direction": "column",
                               "style": {
-                                "gap": "0"
+                                "gap": "var(--sk-space-4)"
                               }
                             },
                             "children": [
@@ -698,84 +720,98 @@
                                   "direction": "row",
                                   "align": "center",
                                   "style": {
-                                    "gap": "var(--sk-space-6)",
-                                    "padding": "var(--sk-space-5) var(--sk-space-6)",
-                                    "boxSizing": "border-box"
+                                    "gap": "var(--sk-space-2)"
                                   }
                                 },
                                 "children": [
                                   {
-                                    "component": "ThumbnailRoot",
+                                    "component": "Text",
                                     "props": {
-                                      "aria-label": "Tomasz Keaton",
-                                      "shape": "circle"
+                                      "size": "md",
+                                      "weight": "medium"
                                     },
-                                    "children": [
-                                      {
-                                        "component": "ThumbnailFallback",
-                                        "children": "T"
+                                    "children": "Invite team members"
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "Stack",
+                                "props": {
+                                  "direction": "row",
+                                  "style": {
+                                    "height": "1px",
+                                    "background": "var(--sk-color-border-subtle)"
+                                  }
+                                },
+                                "children": []
+                              },
+                              {
+                                "component": "Stack",
+                                "props": {
+                                  "direction": "row",
+                                  "align": "end",
+                                  "style": {
+                                    "gap": "var(--sk-space-4)"
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "component": "TextField",
+                                    "props": {
+                                      "label": "Email",
+                                      "placeholder": "aiko@skeptic.com",
+                                      "style": {
+                                        "flex": 1
                                       }
-                                    ]
+                                    }
                                   },
                                   {
-                                    "component": "Stack",
+                                    "component": "Button",
                                     "props": {
-                                      "direction": "column",
-                                      "style": {
-                                        "gap": "0",
-                                        "flex": 1,
-                                        "minWidth": 0
-                                      }
+                                      "variant": "default",
+                                      "size": "md"
                                     },
-                                    "children": [
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "lg",
-                                          "weight": "medium"
-                                        },
-                                        "children": "Tomasz Keaton"
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "md",
-                                          "variant": "muted"
-                                        },
-                                        "children": "tomasz@skeptic.com"
-                                      }
-                                    ]
+                                    "children": "Invite"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "component": "Stack",
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "gap": "var(--sk-space-4)"
+                              }
+                            },
+                            "children": [
+                              {
+                                "component": "Stack",
+                                "props": {
+                                  "direction": "row",
+                                  "align": "center",
+                                  "style": {
+                                    "gap": "var(--sk-space-2)"
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "component": "Text",
+                                    "props": {
+                                      "size": "md",
+                                      "weight": "medium"
+                                    },
+                                    "children": "Your team"
                                   },
                                   {
-                                    "component": "Stack",
+                                    "component": "Icon",
                                     "props": {
-                                      "direction": "row",
-                                      "align": "center",
-                                      "style": {
-                                        "gap": "0"
-                                      }
+                                      "size": "sm"
                                     },
                                     "children": [
                                       {
-                                        "component": "Button",
-                                        "props": {
-                                          "variant": "ghost",
-                                          "size": "md"
-                                        },
-                                        "children": [
-                                          "Owner",
-                                          {
-                                            "component": "Icon",
-                                            "props": {
-                                              "size": "sm"
-                                            },
-                                            "children": [
-                                              {
-                                                "component": "icon:NavArrowDown"
-                                              }
-                                            ]
-                                          }
-                                        ]
+                                        "component": "icon:InfoCircle"
                                       }
                                     ]
                                   }
@@ -785,144 +821,162 @@
                                 "component": "Stack",
                                 "props": {
                                   "direction": "row",
-                                  "align": "center",
                                   "style": {
-                                    "gap": "var(--sk-space-6)",
-                                    "padding": "var(--sk-space-5) var(--sk-space-6)",
-                                    "boxSizing": "border-box"
+                                    "height": "1px",
+                                    "background": "var(--sk-color-border-subtle)"
+                                  }
+                                },
+                                "children": []
+                              },
+                              {
+                                "component": "Stack",
+                                "props": {
+                                  "direction": "column",
+                                  "style": {
+                                    "gap": "0"
                                   }
                                 },
                                 "children": [
-                                  {
-                                    "component": "ThumbnailRoot",
-                                    "props": {
-                                      "aria-label": "Aiko Devereux",
-                                      "shape": "circle"
-                                    },
-                                    "children": [
-                                      {
-                                        "component": "ThumbnailFallback",
-                                        "children": "A"
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "component": "Stack",
-                                    "props": {
-                                      "direction": "column",
-                                      "style": {
-                                        "gap": "0",
-                                        "flex": 1,
-                                        "minWidth": 0
-                                      }
-                                    },
-                                    "children": [
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "lg",
-                                          "weight": "medium"
-                                        },
-                                        "children": "Aiko Devereux"
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "md",
-                                          "variant": "muted"
-                                        },
-                                        "children": "aiko@skeptic.com"
-                                      }
-                                    ]
-                                  },
                                   {
                                     "component": "Stack",
                                     "props": {
                                       "direction": "row",
                                       "align": "center",
                                       "style": {
-                                        "gap": "0"
+                                        "gap": "var(--sk-space-6)",
+                                        "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                        "boxSizing": "border-box"
                                       }
                                     },
                                     "children": [
                                       {
-                                        "component": "Button",
+                                        "component": "ThumbnailRoot",
                                         "props": {
-                                          "variant": "ghost",
-                                          "size": "md"
+                                          "aria-label": "Aiko Devereux",
+                                          "shape": "circle"
                                         },
                                         "children": [
-                                          "Can edit",
                                           {
-                                            "component": "Icon",
+                                            "component": "ThumbnailFallback",
+                                            "children": "A"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "component": "Stack",
+                                        "props": {
+                                          "direction": "column",
+                                          "style": {
+                                            "gap": "0",
+                                            "flex": 1,
+                                            "minWidth": 0
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "Stack",
                                             "props": {
-                                              "size": "sm"
+                                              "direction": "row",
+                                              "align": "center",
+                                              "style": {
+                                                "gap": "var(--sk-space-2)"
+                                              }
                                             },
                                             "children": [
                                               {
-                                                "component": "icon:NavArrowDown"
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "lg",
+                                                  "weight": "medium"
+                                                },
+                                                "children": "Aiko Devereux"
+                                              },
+                                              {
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "md",
+                                                  "variant": "muted"
+                                                },
+                                                "children": "·"
+                                              },
+                                              {
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "md",
+                                                  "style": {
+                                                    "color": "var(--sk-color-fg-success)"
+                                                  }
+                                                },
+                                                "children": "16 hrs ago"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "md",
+                                              "variant": "muted"
+                                            },
+                                            "children": "aiko@skeptic.com"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "component": "Stack",
+                                        "props": {
+                                          "direction": "row",
+                                          "align": "center",
+                                          "style": {
+                                            "gap": "0"
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "Button",
+                                            "props": {
+                                              "variant": "ghost",
+                                              "size": "md"
+                                            },
+                                            "children": [
+                                              "Admin",
+                                              {
+                                                "component": "Icon",
+                                                "props": {
+                                                  "size": "sm"
+                                                },
+                                                "children": [
+                                                  {
+                                                    "component": "icon:NavArrowDown"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Button",
+                                            "props": {
+                                              "variant": "ghost",
+                                              "size": "sm",
+                                              "label": "More",
+                                              "icon": true
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "Icon",
+                                                "props": {
+                                                  "size": "md"
+                                                },
+                                                "children": [
+                                                  {
+                                                    "component": "icon:MoreVert"
+                                                  }
+                                                ]
                                               }
                                             ]
                                           }
                                         ]
                                       }
                                     ]
-                                  }
-                                ]
-                              },
-                              {
-                                "component": "Stack",
-                                "props": {
-                                  "direction": "row",
-                                  "align": "center",
-                                  "style": {
-                                    "gap": "var(--sk-space-6)",
-                                    "padding": "var(--sk-space-5) var(--sk-space-6)",
-                                    "boxSizing": "border-box"
-                                  }
-                                },
-                                "children": [
-                                  {
-                                    "component": "ThumbnailRoot",
-                                    "props": {
-                                      "aria-label": "Priya Nakamura",
-                                      "shape": "circle"
-                                    },
-                                    "children": [
-                                      {
-                                        "component": "ThumbnailFallback",
-                                        "children": "P"
-                                      }
-                                    ]
-                                  },
-                                  {
-                                    "component": "Stack",
-                                    "props": {
-                                      "direction": "column",
-                                      "style": {
-                                        "gap": "0",
-                                        "flex": 1,
-                                        "minWidth": 0
-                                      }
-                                    },
-                                    "children": [
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "lg",
-                                          "weight": "medium"
-                                        },
-                                        "children": "Priya Nakamura"
-                                      },
-                                      {
-                                        "component": "Text",
-                                        "props": {
-                                          "size": "md",
-                                          "variant": "muted"
-                                        },
-                                        "children": "priya@skeptic.com"
-                                      }
-                                    ]
                                   },
                                   {
                                     "component": "Stack",
@@ -930,26 +984,134 @@
                                       "direction": "row",
                                       "align": "center",
                                       "style": {
-                                        "gap": "0"
+                                        "gap": "var(--sk-space-6)",
+                                        "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                        "boxSizing": "border-box"
                                       }
                                     },
                                     "children": [
                                       {
-                                        "component": "Button",
+                                        "component": "ThumbnailRoot",
                                         "props": {
-                                          "variant": "ghost",
-                                          "size": "md"
+                                          "aria-label": "Priya Nakamura",
+                                          "shape": "circle"
                                         },
                                         "children": [
-                                          "Can view",
                                           {
-                                            "component": "Icon",
+                                            "component": "ThumbnailFallback",
+                                            "children": "P"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "component": "Stack",
+                                        "props": {
+                                          "direction": "column",
+                                          "style": {
+                                            "gap": "0",
+                                            "flex": 1,
+                                            "minWidth": 0
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "Stack",
                                             "props": {
-                                              "size": "sm"
+                                              "direction": "row",
+                                              "align": "center",
+                                              "style": {
+                                                "gap": "var(--sk-space-2)"
+                                              }
                                             },
                                             "children": [
                                               {
-                                                "component": "icon:NavArrowDown"
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "lg",
+                                                  "weight": "medium"
+                                                },
+                                                "children": "Priya Nakamura"
+                                              },
+                                              {
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "md",
+                                                  "variant": "muted"
+                                                },
+                                                "children": "·"
+                                              },
+                                              {
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "md",
+                                                  "style": {
+                                                    "color": "var(--sk-color-fg-success)"
+                                                  }
+                                                },
+                                                "children": "2 days ago"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "md",
+                                              "variant": "muted"
+                                            },
+                                            "children": "priya@skeptic.com"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "component": "Stack",
+                                        "props": {
+                                          "direction": "row",
+                                          "align": "center",
+                                          "style": {
+                                            "gap": "0"
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "Button",
+                                            "props": {
+                                              "variant": "ghost",
+                                              "size": "md"
+                                            },
+                                            "children": [
+                                              "Member",
+                                              {
+                                                "component": "Icon",
+                                                "props": {
+                                                  "size": "sm"
+                                                },
+                                                "children": [
+                                                  {
+                                                    "component": "icon:NavArrowDown"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "component": "Button",
+                                            "props": {
+                                              "variant": "ghost",
+                                              "size": "sm",
+                                              "label": "More",
+                                              "icon": true
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "Icon",
+                                                "props": {
+                                                  "size": "md"
+                                                },
+                                                "children": [
+                                                  {
+                                                    "component": "icon:MoreVert"
+                                                  }
+                                                ]
                                               }
                                             ]
                                           }
@@ -960,6 +1122,250 @@
                                 ]
                               }
                             ]
+                          },
+                          {
+                            "component": "Stack",
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "gap": "var(--sk-space-4)"
+                              }
+                            },
+                            "children": [
+                              {
+                                "component": "Stack",
+                                "props": {
+                                  "direction": "row",
+                                  "align": "center",
+                                  "style": {
+                                    "gap": "var(--sk-space-2)"
+                                  }
+                                },
+                                "children": [
+                                  {
+                                    "component": "Text",
+                                    "props": {
+                                      "size": "md",
+                                      "weight": "medium"
+                                    },
+                                    "children": "Who can access plans by default"
+                                  },
+                                  {
+                                    "component": "Icon",
+                                    "props": {
+                                      "size": "sm"
+                                    },
+                                    "children": [
+                                      {
+                                        "component": "icon:InfoCircle"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "Stack",
+                                "props": {
+                                  "direction": "row",
+                                  "style": {
+                                    "height": "1px",
+                                    "background": "var(--sk-color-border-subtle)"
+                                  }
+                                },
+                                "children": []
+                              },
+                              {
+                                "component": "FieldRoot",
+                                "children": [
+                                  {
+                                    "component": "RadioGroup",
+                                    "props": {
+                                      "aria-label": "Who can access plans by default",
+                                      "defaultValue": "invited"
+                                    },
+                                    "children": [
+                                      {
+                                        "component": "FieldItem",
+                                        "children": [
+                                          {
+                                            "component": "FieldLabel",
+                                            "props": {
+                                              "style": {
+                                                "display": "flex",
+                                                "alignItems": "center",
+                                                "gap": "8px"
+                                              }
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "Radio",
+                                                "props": {
+                                                  "value": "anyone"
+                                                }
+                                              },
+                                              {
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "md"
+                                                },
+                                                "children": "Anyone with URL"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "component": "FieldItem",
+                                        "children": [
+                                          {
+                                            "component": "FieldLabel",
+                                            "props": {
+                                              "style": {
+                                                "display": "flex",
+                                                "alignItems": "center",
+                                                "gap": "8px"
+                                              }
+                                            },
+                                            "children": [
+                                              {
+                                                "component": "Radio",
+                                                "props": {
+                                                  "value": "invited"
+                                                }
+                                              },
+                                              {
+                                                "component": "Text",
+                                                "props": {
+                                                  "size": "md"
+                                                },
+                                                "children": "Only invited participants"
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "component": "FieldRoot",
+                                "children": [
+                                  {
+                                    "component": "Stack",
+                                    "props": {
+                                      "direction": "column",
+                                      "style": {
+                                        "gap": "var(--sk-space-2)",
+                                        "paddingLeft": "var(--sk-space-8)"
+                                      }
+                                    },
+                                    "children": [
+                                      {
+                                        "component": "FieldLabel",
+                                        "props": {
+                                          "style": {
+                                            "display": "flex",
+                                            "alignItems": "center",
+                                            "gap": "8px"
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "Checkbox"
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "md",
+                                              "variant": "muted"
+                                            },
+                                            "children": "Allow external participants to invite others"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "component": "FieldLabel",
+                                        "props": {
+                                          "style": {
+                                            "display": "flex",
+                                            "alignItems": "center",
+                                            "gap": "8px"
+                                          }
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "Checkbox"
+                                          },
+                                          {
+                                            "component": "Text",
+                                            "props": {
+                                              "size": "md",
+                                              "variant": "muted"
+                                            },
+                                            "children": "Allow anyone with an email from the customer domain"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "component": "TabsPanel",
+                    "props": {
+                      "value": "attributes"
+                    },
+                    "children": [
+                      {
+                        "component": "Stack",
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "paddingTop": "var(--sk-space-6)"
+                          }
+                        },
+                        "children": [
+                          {
+                            "component": "Text",
+                            "props": {
+                              "size": "md",
+                              "variant": "muted"
+                            },
+                            "children": "Custom plan attributes will show up here."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "component": "TabsPanel",
+                    "props": {
+                      "value": "billing"
+                    },
+                    "children": [
+                      {
+                        "component": "Stack",
+                        "props": {
+                          "direction": "column",
+                          "style": {
+                            "paddingTop": "var(--sk-space-6)"
+                          }
+                        },
+                        "children": [
+                          {
+                            "component": "Text",
+                            "props": {
+                              "size": "md",
+                              "variant": "muted"
+                            },
+                            "children": "Billing and plan details will show up here."
                           }
                         ]
                       }

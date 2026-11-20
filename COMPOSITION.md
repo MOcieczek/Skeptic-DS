@@ -13,9 +13,13 @@ Sources:
   `Organisms / Content. Edit mode` / `. View mode` (`1:23100` / `1:23163`),
   `Organisms / Modal, Popover` (`1:23323`), `Organisms / Drawer` (`1:3494`).
 - Figma file `AJPzuCmMMjpqcGoeAmmqyT` ("Product-Inspo-2"), frames `Drawer`
-  (`1:7509` — a floating, non-blocking panel), `Dashboard` (`96:16930`), a
+  (`1:7509` — a floating, non-blocking panel; a fuller analytics pass of the
+  same panel, with a KPI row, a plan-breakdown table, a phase-duration table,
+  and two comparison tables, is `182:47482`), `Dashboard` (`96:16930`), a
   standalone templates `List` (`96:19236`), and `Settings` (`166:46735` —
-  the edge Drawer placed in a real page).
+  the edge Drawer placed in a real page; its Members tab — invite-by-email,
+  a team list, a radio + checkbox access-control section — is the one
+  rebuilt in `visual-references/`).
 - A handful of plain screenshots of the same reference product's live UI (no
   Figma node — pasted captures, not design frames), covering patterns the
   frames above don't: a Modal's nested checklist content (§7), a Popover's
@@ -423,6 +427,19 @@ Drawer.Popup
 - The whole panel scrolls as one column (`overflow-y: auto` on
   `Drawer.Popup`) — don't give individual sections their own scroll
   containers.
+- An access-control section (`166:46735`'s "Who can access plans by
+  default") pairs a `RadioGroup`/standalone `Checkbox` with its label via
+  `Field.Label` (flattened `FieldLabel`), not a raw `<label>` — but
+  `Field.Label`/`Field.Item` throw ("`FieldRootContext` is missing") unless
+  wrapped in a `Field.Root`, even with no `name` or validation wired up.
+  Wrap each independent control/group in its own bare `Field.Root` (no
+  `Fieldset` needed — this system doesn't have one — so skip the
+  `Fieldset.Root(render={<RadioGroup />})` wrapper Base UI's own docs show).
+  A sub-option that only applies once another control is checked (`166:46735`'s
+  two checkboxes under "Only invited participants") is indented one step
+  (`--sk-space-8`) and set in muted text, with no visual "disabled" treatment
+  of its own — the DS has no conditional-field primitive, so this is a plain
+  content composition, not a component state.
 
 ### `variant="floating"` — inset, non-blocking
 
@@ -462,20 +479,37 @@ Drawer.Popup[variant=floating]
 - `z-index: --sk-z-index-popover`, not `--sk-z-index-modal` — it doesn't
   block, so it belongs in the same tier as Popover/Tooltip/Select.
 
-**Analytics summary card**: the floating Drawer's body can hold more than a
-flat metric card (§3) — a heading row (label + a colored percentage pill,
-e.g. `--sk-color-danger`/`--sk-color-success` tinted, plus a right-aligned
-count), a small bar chart (a baseline-labeled y-axis, one bar emphasized in
-the heading's accent color with a dark tooltip popup on it showing two
-values separated by a `>`), then a "Top 3" ranked list below the chart: a
-header row of blank/`Planned`/`Completion` column labels, then rows pairing
-a bold item name + muted category subtitle on the left with two
-right-aligned values. This repeats per metric (e.g. once for a "worst
-performed" danger-toned card, once for a "best performed" success-toned one)
-inside the same flat bordered-card shape §3 already specifies. There's no
-chart component in this system yet (README's "Next candidates") — this is
-reference for what one would need to render, not something to approximate
-with existing atoms.
+**Analytics summary card**: the floating Drawer's body can hold a whole stack
+of these, each the same flat bordered-card shape §3 already specifies,
+confirmed directly against the fuller `182:47482` frame:
+
+- A KPI row: two stat cells side by side (label, a large value, a small
+  `--sk-color-fg-success`/`-danger`-toned delta line underneath — "+4
+  completed", "+76% vs previous").
+- A chart card: a heading, then a small bar chart (a baseline-labeled
+  y-axis, one bar emphasized with a dark tooltip popup on it showing two
+  values separated by a `>`). There's no chart component in this system yet
+  (README's "Next candidates") — leave an explicit, labelled placeholder
+  here, not an approximation.
+- A **table card** is buildable today, and isn't the same gap as the chart:
+  a heading + muted one-line description, then a header row of column
+  labels (muted, right-aligned for numeric columns) over a divider, then
+  plain `Stack` rows reusing the List recipe's column shapes (§6) at a
+  tighter row padding — a leading thumbnail + label on the left, muted or
+  colored values right-aligned. `182:47482` has three of these: a
+  plan-breakdown table (customer + started/finished/duration), a
+  phase-duration table (phase name + duration), and a "speeding up phases"
+  comparison table (plan + this-month/last-month + a success/danger
+  `+N`/`-N` change cell, icon + colored text). A ranked "Top 3" variant of
+  this same table (bold item name + muted category subtitle, two
+  right-aligned values, no leading thumbnail) is also valid.
+- A **paired stat-card row** ("Early momentum"): two of the KPI cells from
+  the first bullet side by side, each followed by a status `Chip` instead of
+  a delta line (e.g. "Nice job!" / "Room for improvement") — the same
+  component used for the Dashboard's filter chips (§5), repurposed as a
+  plain status label here (no `selected` state, not interactive).
+
+`visual-references/reference-drawer-floating` builds one of each.
 
 ### Choosing between them
 
