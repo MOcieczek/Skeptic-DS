@@ -30,6 +30,12 @@ long-term, and have since been removed; every name, company, and piece of
 content quoted below (in prose or code samples) is invented for this DS's
 own examples, never copied from the source.
 
+[`visual-references/`](./visual-references/) rebuilds eight of the organisms
+below — Dashboard, Modal, Popover, both Drawer variants, Settings, Content,
+and a checklist Modal — out of real, live `@skeptic-ds/ui` components (viewed
+in the Design Canvas app), rather than a screenshot. Read it alongside
+whichever section you're assembling from.
+
 ## 1. Screen composition — the shell
 
 General rules for a whole page, confirmed identically across the Dashboard

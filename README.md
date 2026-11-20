@@ -19,7 +19,9 @@ components into page-level organisms, and
 [`RESPONSIVE.md`](./RESPONSIVE.md) for how components behave as the
 viewport changes — this is a desktop-first system, but every component must
 stay usable (no clipped content, no page-level horizontal scroll) as the
-viewport narrows.
+viewport narrows. [`visual-references/`](./visual-references/) has
+`COMPOSITION.md`'s organisms built as real, running examples (Dashboard,
+Settings, a Drawer, a Modal, ...), viewable in the Design Canvas app.
 
 ## Setup
 
