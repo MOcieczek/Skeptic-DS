@@ -13,7 +13,10 @@ a later phase — see README's phase list).
 Source of truth: DTCG JSON files under:
 
 - `packages/tokens/src/core/**/*.json` — upstream-owned scales (color ramp,
-  space, radius, shadow, type scale, motion, z-index)
+  space, radius, shadow, type scale, motion, z-index, breakpoint — see
+  `RESPONSIVE.md` for the last one; it's a reference scale for `@media`
+  rules in product code, not a CSS custom property usable inside a media
+  condition)
 - `packages/tokens/src/brand/**/*.json` — fork-owned raw brand values
   (palette accents, font family)
 - `packages/tokens/semantic/**/*.json` — upstream-owned token *names*,

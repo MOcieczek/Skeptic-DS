@@ -39,6 +39,7 @@ export const meta: ComponentMeta = {
       "Always render Modal.Backdrop before Modal.Popup inside Modal.Portal — both read `--sk-z-index-modal`, and DOM order keeps the popup on top.",
       "Wrap Modal.Close with `<Button icon label=\"Close\">` (header corner) or a labeled `<Button>` among footer actions — Modal.Close carries no default visual style, matching how little Figma's own Modal variants agree on where the close affordance sits.",
       "Keep Modal.Popup content to a single focused task; for a multi-tab settings surface use Drawer instead.",
+      "Trust Modal.Popup's built-in viewport clamping (`width: min(calc(100vw - var(--sk-space-9)), 480px)`) — it already stays inside the viewport at any width, no product-level override needed (RESPONSIVE.md §1, Tier A).",
     ],
     dont: [
       "Don't use Modal for a panel anchored to a button or field — that's Popover.",

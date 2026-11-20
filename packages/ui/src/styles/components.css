@@ -136,6 +136,14 @@
   padding: var(--sk-space-1);
   border-radius: var(--sk-radius-full);
   background-color: var(--sk-color-accent);
+  /* Hug its content rather than stretching full-width when it's a flex
+     item in a container that stretches children on the cross axis (e.g. a
+     column Stack). */
+  align-self: flex-start;
+  /* Scrolls rather than overflowing the page when the group is wider than
+     its container (narrow viewport, more items than fit). */
+  max-width: 100%;
+  overflow-x: auto;
 }
 [data-slot="toggle"] {
   position: relative;
@@ -148,7 +156,7 @@
   font-family: var(--sk-font-family-sans);
   font-size: var(--sk-font-size-md);
   font-weight: var(--sk-font-weight-medium);
-  color: var(--sk-color-fg-subtle);
+  color: var(--sk-color-fg-muted);
   background: none;
   border: none;
   border-radius: var(--sk-radius-full);
@@ -173,7 +181,7 @@
 [data-slot="toggle"]:has(+ [data-pressed])::after {
   background-color: transparent;
 }
-[data-slot="toggle"]:hover:not([data-pressed]) { color: var(--sk-color-fg-muted); }
+[data-slot="toggle"]:hover:not([data-pressed]) { color: var(--sk-color-fg); }
 [data-slot="toggle"][data-pressed] {
   color: var(--sk-color-fg);
   background-color: var(--sk-color-surface);

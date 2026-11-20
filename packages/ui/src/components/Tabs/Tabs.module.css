@@ -5,6 +5,14 @@
   padding: var(--sk-space-1);
   border-radius: var(--sk-radius-full);
   background-color: var(--sk-color-accent);
+  /* Hug its content rather than stretching full-width when it's a flex
+     item in a container that stretches children on the cross axis (e.g. a
+     column Stack). */
+  align-self: flex-start;
+  /* Scrolls rather than overflowing the page when the tab strip is wider
+     than its container (narrow viewport, more tabs than fit). */
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .Tab {
@@ -16,7 +24,7 @@
   border: none;
   border-radius: var(--sk-radius-full);
   background: none;
-  color: var(--sk-color-fg-subtle);
+  color: var(--sk-color-fg-muted);
   font-family: inherit;
   font-size: var(--sk-font-size-md);
   font-weight: var(--sk-font-weight-medium);
@@ -28,7 +36,7 @@
 }
 
 .Tab:hover:not([data-active]) {
-  color: var(--sk-color-fg-muted);
+  color: var(--sk-color-fg);
 }
 
 .Tab[data-active] {

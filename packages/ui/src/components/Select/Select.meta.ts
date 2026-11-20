@@ -45,6 +45,7 @@ export const meta: ComponentMeta = {
     do: [
       "Provide a Select.Value placeholder and label the trigger via an aria-label or a visible label.",
       "Put Select.ItemText before Select.ItemIndicator — Figma's check mark is trailing, not leading.",
+      "Trust Select.Positioner to auto-flip/shift and stay inside the viewport — don't hardcode a `side`/`align` that assumes there's always room on one side (RESPONSIVE.md §1, Tier A).",
     ],
     dont: ["Don't use Select for large filterable lists — prefer a Combobox once one exists in the system."],
   },

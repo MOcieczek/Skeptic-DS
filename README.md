@@ -12,9 +12,14 @@ packages/ui/       @skeptic-ds/ui — components, styled via data-slot attrs
 apps/sandbox/      the internal project (in client forks: the client product)
 ```
 
-See [`CLAUDE.md`](./CLAUDE.md) for the full operating rules and
+See [`CLAUDE.md`](./CLAUDE.md) for the full operating rules,
 [`CONTRACT.md`](./CONTRACT.md) for the public contract other tools (Brand
-Canvas) can rely on.
+Canvas) can rely on, [`COMPOSITION.md`](./COMPOSITION.md) for assembling
+components into page-level organisms, and
+[`RESPONSIVE.md`](./RESPONSIVE.md) for how components behave as the
+viewport changes — this is a desktop-first system, but every component must
+stay usable (no clipped content, no page-level horizontal scroll) as the
+viewport narrows.
 
 ## Setup
 

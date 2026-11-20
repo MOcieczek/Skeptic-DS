@@ -151,14 +151,16 @@ export function App() {
         <Separator orientation="horizontal" />
 
         <Stack direction="row" gap="6" align="center" wrap>
-          <Thumbnail.Root size="xl" aria-label="OpenPurpose">
+          <Thumbnail.Root size="xl" aria-label="Skeptic">
+            <Thumbnail.Image src="/demo/skeptic-icon.png" alt="Skeptic" />
             <Thumbnail.Fallback style={{ background: "#FFCC00", color: "#3D2E00" }}>
               <Icon size="lg">
                 <Building />
               </Icon>
             </Thumbnail.Fallback>
           </Thumbnail.Root>
-          <Thumbnail.Root size="lg" aria-label="OpenPurpose">
+          <Thumbnail.Root size="lg" aria-label="Skeptic">
+            <Thumbnail.Image src="/demo/skeptic-icon.png" alt="Skeptic" />
             <Thumbnail.Fallback style={{ background: "#FFCC00", color: "#3D2E00" }}>
               <Icon>
                 <Building />
@@ -166,6 +168,7 @@ export function App() {
             </Thumbnail.Fallback>
           </Thumbnail.Root>
           <Thumbnail.Root shape="circle" size="lg" aria-label="Jordan Lee">
+            <Thumbnail.Image src="/demo/avatar.webp" alt="Jordan Lee" />
             <Thumbnail.Fallback>
               <Icon>
                 <User />
@@ -385,7 +388,7 @@ export function App() {
           Toggle Group
         </Heading>
 
-        <Stack direction="row" gap="6" align="center">
+        <Stack direction="row" gap="6" align="center" wrap>
           <ToggleGroup defaultValue={["general"]}>
             <Toggle value="general">General</Toggle>
             <Toggle value="attributes">Attributes</Toggle>

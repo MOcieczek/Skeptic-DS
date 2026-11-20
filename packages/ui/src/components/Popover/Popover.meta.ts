@@ -37,6 +37,7 @@ export const meta: ComponentMeta = {
     do: [
       "Use Popover for content tied to a trigger (a button, a field) that should close on outside click — assignee pickers, mention lists, inline pickers.",
       "Let Popup size to its content; don't force a fixed width across different popover contents.",
+      "Trust Popover.Positioner to auto-flip/shift and stay inside the viewport — don't hardcode a `side`/`align` that assumes there's always room on one side (RESPONSIVE.md §1, Tier A).",
     ],
     dont: [
       "Don't use Popover for a page-blocking task — that needs Modal's backdrop.",

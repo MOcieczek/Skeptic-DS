@@ -44,6 +44,7 @@ export const meta: ComponentMeta = {
       "Reach for Drawer when content needs tabs or more than one labelled section — that's what distinguishes it from Modal in Figma's own usage.",
       "Follow COMPOSITION.md's Header → Tabs → stacked sections layout inside the `edge` variant's Drawer.Popup; each section gets its own label row + divider, matching Figma's Drawer organism.",
       "For the `floating` variant, pass `modal={false}` to Drawer.Root and don't render Drawer.Backdrop — it's a non-blocking panel, the page behind it stays interactive.",
+      "Trust Drawer.Popup's built-in viewport clamping (`min(100vw, 480px)` edge, `min(calc(100vw - var(--sk-space-6) * 2), 608px)` floating) — it already stays inside the viewport at any width, no product-level override needed (RESPONSIVE.md §1, Tier A).",
     ],
     dont: [
       "Don't reach for Base UI's own Drawer primitive here — it adds swipe-to-dismiss and snap points neither variant uses; this wraps Dialog instead.",

@@ -22,6 +22,9 @@ export const meta: ComponentMeta = {
       "Give every `Tabs.Tab` a unique `value` and a matching `Tabs.Panel` with the same `value`.",
       "Use `defaultValue`/`value` on `Tabs.Root` to set or control which tab is active.",
     ],
-    dont: ["Don't add `Tabs.Indicator` — the active tab's own background already shows selection."],
+    dont: [
+      "Don't add `Tabs.Indicator` — the active tab's own background already shows selection.",
+      "Don't rely on Tabs.List's horizontal-scroll overflow fallback (RESPONSIVE.md §1, Tier C) as the primary UX for a crowded tab strip — keep tab count/labels short enough that it's rarely needed.",
+    ],
   },
 };

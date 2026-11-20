@@ -27,6 +27,7 @@ export const meta: ComponentMeta = {
     ],
     dont: [
       "Don't use DatePicker for a date range — it's single-date selection only; a range picker is a candidate for a future, separate component.",
+      "Don't expect the calendar grid to shrink on narrow viewports — its day cells are fixed-size touch targets by design. If it sits inside a narrow container (e.g. a Drawer on a small viewport), give that container `overflow-x: auto` rather than relying on DatePicker to compress (RESPONSIVE.md §1, known exception).",
     ],
   },
 };

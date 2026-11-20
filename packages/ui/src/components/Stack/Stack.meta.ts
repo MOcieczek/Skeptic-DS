@@ -17,7 +17,10 @@ export const meta: ComponentMeta = {
   componentTokens: [],
   examplesFile: "Stack.examples.tsx",
   usage: {
-    do: ["Use Stack instead of ad-hoc flex CSS for spacing rows/columns of components."],
+    do: [
+      "Use Stack instead of ad-hoc flex CSS for spacing rows/columns of components.",
+      "Pass `wrap` on any row Stack (`direction=\"row\"`) whose children aren't a fixed, known-to-fit count — it defaults to `false` (no wrapping) and will overflow a narrow container otherwise. See RESPONSIVE.md.",
+    ],
     dont: ["Don't pass a raw pixel gap via `style` — pick the closest space-scale step."],
   },
 };
