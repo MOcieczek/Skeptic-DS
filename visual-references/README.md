@@ -12,7 +12,10 @@ Keaton, Aiko Devereux, Priya Nakamura**; customers **Brightwell Ltd, Harbor &
 Finch, Lumen Works**. Every person/customer `Thumbnail` and plain category
 `Badge` tag uses a deterministic, pseudo-random colour (COMPOSITION.md §13);
 every fixed-width container (Modal/Drawer/Popover popups, the page header)
-follows the fit-and-truncate rules in COMPOSITION.md §14.
+follows the fit-and-truncate rules in COMPOSITION.md §14. The one exception:
+"yourself" (Tomasz Keaton, the signed-in owner) and "your own company"
+(Skeptic) use the DS's real demo images via `Thumbnail.Image`, not a colour
+fallback — see "Viewing them" for what a canvas needs to serve them.
 
 ## What's here
 
@@ -53,6 +56,16 @@ CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs PORT=5174 npm run 
 or use the `design-canvas-skeptic-ds` entry in `~/.claude/launch.json`, then open
 `/canvas`. (The canvas's own working copy of these specs — used while iterating —
 lives at `~/canvas-screens/skeptic-ds/`; this folder is the committed, permanent copy.)
+
+Two specs reference real demo images — `apps/sandbox/public/demo/skeptic-icon.png`
+(the Skeptic logo) and `apps/sandbox/public/demo/avatar.webp` (Tomasz Keaton's
+photo), via `/demo/skeptic-icon.png` and `/demo/avatar.webp` paths (see
+`SKEPTIC_LOGO`/`TOMASZ_AVATAR` in `scripts/helpers.py`). A Vite dev server only
+serves its own `public/` folder, so a canvas instance needs its own copy of
+these two files at `<canvas repo>/public/demo/` — copy them from this repo's
+`apps/sandbox/public/demo/` (the canonical source) the first time you point a
+canvas at these specs, otherwise the images 404 and the colour fallback shows
+instead.
 
 ## Regenerating
 

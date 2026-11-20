@@ -47,9 +47,17 @@
               {
                 "component": "ThumbnailRoot",
                 "props": {
-                  "aria-label": "Skeptic"
+                  "aria-label": "Skeptic",
+                  "color": "green"
                 },
                 "children": [
+                  {
+                    "component": "ThumbnailImage",
+                    "props": {
+                      "src": "/demo/skeptic-icon.png",
+                      "alt": "Skeptic"
+                    }
+                  },
                   {
                     "component": "ThumbnailFallback",
                     "children": [
@@ -146,6 +154,13 @@
                   "color": "green"
                 },
                 "children": [
+                  {
+                    "component": "ThumbnailImage",
+                    "props": {
+                      "src": "/demo/avatar.webp",
+                      "alt": "Tomasz Keaton"
+                    }
+                  },
                   {
                     "component": "ThumbnailFallback",
                     "children": "T"
@@ -372,9 +387,17 @@
                                     "props": {
                                       "aria-label": "Tomasz Keaton",
                                       "shape": "circle",
-                                      "size": "lg"
+                                      "size": "lg",
+                                      "color": "green"
                                     },
                                     "children": [
+                                      {
+                                        "component": "ThumbnailImage",
+                                        "props": {
+                                          "src": "/demo/avatar.webp",
+                                          "alt": "Tomasz Keaton"
+                                        }
+                                      },
                                       {
                                         "component": "ThumbnailFallback",
                                         "children": "T"
@@ -505,9 +528,17 @@
                                     "props": {
                                       "aria-label": "Skeptic",
                                       "shape": "square",
-                                      "size": "lg"
+                                      "size": "lg",
+                                      "color": "green"
                                     },
                                     "children": [
+                                      {
+                                        "component": "ThumbnailImage",
+                                        "props": {
+                                          "src": "/demo/skeptic-icon.png",
+                                          "alt": "Skeptic"
+                                        }
+                                      },
                                       {
                                         "component": "ThumbnailFallback",
                                         "children": [

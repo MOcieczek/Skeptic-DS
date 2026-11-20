@@ -69,7 +69,17 @@ def label_color(seed):
     return _TAG_COLORS[h % len(_TAG_COLORS)]
 
 
-def thumb(label, content, shape=None, size=None, color=None):
+# The DS's own demo images (apps/sandbox/public/demo/ in the skeptic-ds repo) — the
+# real logo/photo for "yourself" (Tomasz Keaton, the signed-in owner throughout these
+# screens) and "your own company" (Skeptic). Never reuse these for anyone/anything else
+# (Aiko Devereux, Priya Nakamura, or a customer) — those stay on the colour-fallback
+# convention (label_color, COMPOSITION.md §13), since there's one real photo/logo here,
+# not one per entity, and reusing it would make distinct people/companies look identical.
+SKEPTIC_LOGO = "/demo/skeptic-icon.png"
+TOMASZ_AVATAR = "/demo/avatar.webp"
+
+
+def thumb(label, content, shape=None, size=None, color=None, image=None):
     props = {"aria-label": label}
     if shape:
         props["shape"] = shape
@@ -78,7 +88,11 @@ def thumb(label, content, shape=None, size=None, color=None):
     if color:
         props["color"] = color
     inner = content if isinstance(content, str) else [content]
-    return node("ThumbnailRoot", props, [node("ThumbnailFallback", None, inner)])
+    children = []
+    if image:
+        children.append(node("ThumbnailImage", {"src": image, "alt": label}))
+    children.append(node("ThumbnailFallback", None, inner))
+    return node("ThumbnailRoot", props, children)
 
 
 def button(label, variant="ghost", size="md", leading=None, trailing=None, **extra):
@@ -143,7 +157,7 @@ def header():
         "row", "center", "between",
         children=[
             stack("row", "center", children=[
-                thumb("Skeptic", icon("Building")),
+                thumb("Skeptic", icon("Building"), color=label_color("Skeptic"), image=SKEPTIC_LOGO),
                 button("Skeptic", "ghost", "md", trailing="NavArrowDown"),
             ], gap=S(4), width=260, flexShrink=0),
             stack("row", None, "center", children=[
@@ -156,7 +170,7 @@ def header():
                     node("Search", {"label": "Search plans, customers, templates", "placeholder": "Search plans, customers, templates"}),
                 ], width=672, flexShrink=0, maxWidth="100%"),
             ], gap=S(4), flex=1, minWidth=0),
-            stack("row", "center", "end", children=[thumb("Tomasz Keaton", "T", "circle", color=label_color("Tomasz Keaton"))], gap=S(4), width=260, flexShrink=0),
+            stack("row", "center", "end", children=[thumb("Tomasz Keaton", "T", "circle", color=label_color("Tomasz Keaton"), image=TOMASZ_AVATAR)], gap=S(4), width=260, flexShrink=0),
         ],
         gap=S(6), height=64, padding=f"0 {S(6)}", boxSizing="border-box", flexShrink=0,
     )

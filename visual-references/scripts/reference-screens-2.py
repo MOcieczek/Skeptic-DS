@@ -18,9 +18,9 @@ from helpers import (  # noqa: E402
 )
 
 
-def person_row(name, email, initials, role):
+def person_row(name, email, initials, role, image=None):
     return list_row(
-        thumb(name, initials, "circle", color=label_color(name)),
+        thumb(name, initials, "circle", color=label_color(name), image=image),
         name,
         text(email, "md", variant="muted"),
         [button(role, "ghost", "md", trailing="NavArrowDown")],
@@ -69,7 +69,7 @@ def drawer_edge():
             text("Your team", "sm", "medium"),
             divider(),
             stack("column", children=[
-                person_row("Tomasz Keaton", "tomasz@skeptic.com", "T", "Owner"),
+                person_row("Tomasz Keaton", "tomasz@skeptic.com", "T", "Owner", image=TOMASZ_AVATAR),
                 person_row("Aiko Devereux", "aiko@skeptic.com", "A", "Can edit"),
                 person_row("Priya Nakamura", "priya@skeptic.com", "P", "Can view"),
             ], gap="0"),
@@ -182,9 +182,9 @@ def nav_item(label, active=False):
     return stack("row", children=[text(label, "md", "medium" if active else None)], **style)
 
 
-def upload_row(label, content, shape, button_label):
+def upload_row(label, content, shape, button_label, color=None, image=None):
     return stack("row", "center", children=[
-        thumb(label, content, shape, "lg"),
+        thumb(label, content, shape, "lg", color=color, image=image),
         stack("row", children=[button(button_label, "outline", "md"), button("Remove", "ghost", "md")], gap=S(3)),
     ], gap=S(6))
 
@@ -216,7 +216,7 @@ def settings_page():
     profile_section = settings_section(
         "Profile", "Update your name and how you appear across Skeptic.",
         [
-            upload_row("Tomasz Keaton", "T", "circle", "Upload new picture"),
+            upload_row("Tomasz Keaton", "T", "circle", "Upload new picture", color=label_color("Tomasz Keaton"), image=TOMASZ_AVATAR),
             node("TextField", {"label": "Full name", "defaultValue": "Tomasz Keaton"}),
             node("TextField", {"label": "Email", "defaultValue": "tomasz@skeptic.com"}),
         ],
@@ -225,7 +225,7 @@ def settings_page():
     org_section = settings_section(
         "Organization", "Shown to everyone with access to this workspace.",
         [
-            upload_row("Skeptic", icon("Building"), "square", "Upload new logo"),
+            upload_row("Skeptic", icon("Building"), "square", "Upload new logo", color=label_color("Skeptic"), image=SKEPTIC_LOGO),
             notice_box("This logo was filled in automatically from a company lookup — upload your own to override it."),
             node("TextField", {"label": "Company name", "defaultValue": "Skeptic"}),
         ],
