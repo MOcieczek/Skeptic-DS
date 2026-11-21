@@ -27,7 +27,7 @@ def dashboard():
     cards = stack("row", "center", children=[
         *[
             stack("column", children=[
-                thumb(t, icon("Archive"), "circle"),
+                thumb(t, icon("Archive")),
                 text(t, "lg", "medium"),
                 text(d, "md", variant="muted"),
             ], border="1px solid var(--sk-color-border-subtle)", borderRadius="var(--sk-radius-xxl)", gap=S(6), flex=1, padding=S(6), boxSizing="border-box")

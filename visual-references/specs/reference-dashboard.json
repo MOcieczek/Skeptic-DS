@@ -739,8 +739,7 @@
                               {
                                 "component": "ThumbnailRoot",
                                 "props": {
-                                  "aria-label": "How to use templates",
-                                  "shape": "circle"
+                                  "aria-label": "How to use templates"
                                 },
                                 "children": [
                                   {
@@ -796,8 +795,7 @@
                               {
                                 "component": "ThumbnailRoot",
                                 "props": {
-                                  "aria-label": "Invite your people",
-                                  "shape": "circle"
+                                  "aria-label": "Invite your people"
                                 },
                                 "children": [
                                   {
