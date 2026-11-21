@@ -180,6 +180,37 @@ export type {
   ThumbnailColor,
 } from "./components/Thumbnail/Thumbnail.js";
 
+export { Card } from "./components/Card/Card.js";
+export type { CardProps, CardRadius } from "./components/Card/Card.js";
+
+export { Image } from "./components/Image/Image.js";
+export type { ImageProps, ImageFit, ImageRadius } from "./components/Image/Image.js";
+
+export { Progress } from "./components/Progress/Progress.js";
+export type {
+  ProgressRootProps,
+  ProgressTrackProps,
+  ProgressIndicatorProps,
+  ProgressLabelProps,
+  ProgressValueProps,
+  ProgressVariant,
+  ProgressSize,
+} from "./components/Progress/Progress.js";
+
+export { Menu } from "./components/Menu/Menu.js";
+export type {
+  MenuRootProps,
+  MenuTriggerProps,
+  MenuPortalProps,
+  MenuPositionerProps,
+  MenuPopupProps,
+  MenuItemProps,
+  MenuSeparatorProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
+  MenuRadioItemIndicatorProps,
+} from "./components/Menu/Menu.js";
+
 export { Toast, useToastManager, createToastManager } from "./components/Toast/Toast.js";
 export type {
   ToastProviderProps,

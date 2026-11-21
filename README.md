@@ -96,29 +96,26 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Popover`                            | Base UI `Popover`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup/.Title/.Description/.Close`. Anchored, non-blocking. |
 | `Drawer`                             | Base UI `Dialog` (not Base UI's own `Drawer` — no gesture support needed) | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Two variants via `.Popup`'s `variant` prop: `edge` (default) — full-height, right edge, backdrop, page-blocking; `floating` — inset from the viewport edges, no backdrop, non-blocking. See `COMPOSITION.md` for choosing between them. |
 | `Thumbnail`                          | Base UI `Avatar`                   | `.Root/.Image/.Fallback`. A fixed-size image tile for a client/brand logo or person avatar. `shape`: `square` (default, the rounded "app icon" look) \| `circle` (for a person avatar). `size`: `sm` \| `md` \| `lg` (default, `40px` — the existing List/Header/Dashboard convention) \| `xl` (`56px`, for a more prominent standalone logo). `color`: same 9 colour names as `Badge`'s `tag` variant, but a separate, fully saturated `--sk-color-swatch-*` token family (white text, dark for `yellow`) — for the fallback tile only, prefer one over the neutral default for a person/customer with no brand colour of its own, see `COMPOSITION.md` §13. |
+| `Card`                               | plain element (`useRender`)        | A flat bordered container — border only, never a shadow. `radius`: `xxl` (default, resting directly on the page canvas) \| `xl` (nested one level inside another surface, e.g. a floating Drawer's body). Formalizes the plain `Stack` + inline styles recipe already used in the Dashboard's flat card grid, see `COMPOSITION.md` §§3/5/9. |
+| `Image`                              | plain `<img>` (`useRender`)        | A content image at its own real, often non-square dimensions — a cover photo, hero image, inline picture. `alt` is required. `fit`: `cover` (default) \| `contain`. `radius`: `none` \| `md` \| `lg` \| `xl` (default) \| `xxl` \| `full`. Size it through its parent (a wrapping `Stack`/`div` with a fixed height/width); distinct from `Thumbnail`'s fixed-size square/circle identity tile — see `COMPOSITION.md` §10. |
+| `Progress`                           | Base UI `Progress`                 | `.Root/.Track/.Indicator/.Label/.Value`. `variant`: `linear` (default, compose `Track`>`Indicator` like Base UI's own anatomy) \| `circular` (a self-contained percentage ring — pass just `value`). `size`: `sm` \| `md` \| `lg` \| `xl`. `value={null}` for indeterminate. Closes the gap where `Dropzone`'s uploading state was documented (`COMPOSITION.md` §10) as "a circular percentage ring" but only ever rendered plain text — `Dropzone.FileItem` now uses `Progress variant="circular"`. |
+| `Menu`                               | Base UI `Menu`                     | `.Root/.Trigger/.Portal/.Positioner/.Popup/.Item/.Separator/.RadioGroup/.RadioItem/.RadioItemIndicator`. A small dropdown of actions or a single-select list (account/workspace switcher) anchored to its trigger. Compose `Trigger` with a real `Button` via `render`, same as `Popover.Trigger`. Closes the gap COMPOSITION.md §2 flagged from Figma node `1:4598`. |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
-Checkbox, Select, Menu, Toast, etc.) land in Phase 2/3; `Tabs`,
+Checkbox, Select, Toast, etc.) land in Phase 2/3; `Tabs`,
 `Chip`, `Search`, `TextField`, `RichTextarea`, `DatePicker`, `Dropzone`,
-`Toast`, `Modal`, `Popover`, `Drawer` and `Thumbnail` have already landed,
+`Toast`, `Modal`, `Popover`, `Drawer`, `Thumbnail`, `Card`, `Image`,
+`Progress` and `Menu` have already landed,
 built to match the Figma source file atom-for-atom. See `COMPOSITION.md` for how the
 overlay components assemble into the Figma `Organisms` patterns (Header,
 Dashboard, List, Modal/Popover, Drawer) as well as general screen-composition
 rules (page shell, content width, vertical rhythm). **Next candidates**:
-Card (a flat bordered container — shows up repeatedly in Dashboard and the
-floating Drawer, composed today via a plain `Stack` + inline styles, see
-`COMPOSITION.md` §§5/9), Image/Media (a plain content image — a cover photo,
-hero image, inline picture, arbitrary aspect ratio — distinct from
-`Thumbnail`'s fixed-size square/circle identity tile; confirmed as a real
-gap when a product needed a 672×420 cover image and had nothing that fit —
-see `Thumbnail.meta.ts`'s don't-list and `COMPOSITION.md` §10 for today's
-workaround), a colour-matted small image preview (a `Thumbnail`-sized real
+a colour-matted small image preview (a `Thumbnail`-sized real
 image crop with a deliberate colour behind it, e.g. file/asset-type colour
 coding — `Thumbnail.Image` is always `100%×100%` of its root, so there's no
 way to show colour behind it even intentionally; a distinct, smaller gap
-from the Image/Media one above, see `COMPOSITION.md` §10), Menu (small
-dropdown/account-switcher menus), Combobox, DataTable — only once a real
-product needs one. Surfaced by the
+from `Image`'s own cover-photo case, see `COMPOSITION.md` §10), Combobox,
+DataTable — only once a real product needs one. Surfaced by the
 fuller "Template insights" floating Drawer (Figma `103:64248`,
 `visual-references/reference-drawer-floating`), which is a DataTable sibling
 and a gap list in miniature — real gaps, not yet built because no product

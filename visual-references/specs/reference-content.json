@@ -354,18 +354,22 @@
                   {
                     "component": "Stack",
                     "props": {
-                      "aria-label": "Brand guidelines review cover image",
-                      "role": "img",
                       "style": {
-                        "backgroundImage": "url(/demo/skeptic-icon.png)",
-                        "backgroundSize": "cover",
-                        "backgroundPosition": "center",
-                        "borderRadius": "var(--sk-radius-xl)",
                         "height": 240,
                         "flexShrink": 0,
                         "alignSelf": "stretch"
                       }
-                    }
+                    },
+                    "children": [
+                      {
+                        "component": "Image",
+                        "props": {
+                          "src": "/demo/skeptic-icon.png",
+                          "alt": "Brand guidelines review cover image",
+                          "radius": "xl"
+                        }
+                      }
+                    ]
                   },
                   {
                     "component": "Stack",

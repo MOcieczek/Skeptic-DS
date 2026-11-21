@@ -1,0 +1,19 @@
+/* A content image — a cover photo, hero image, or inline picture at its own
+   real (often non-square) dimensions. Unlike `Thumbnail`, there's no fixed
+   size here: the parent controls width/height (inline style, a wrapping
+   Stack), and Image just fills that box (COMPOSITION.md §10). */
+.Image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.Image[data-fit="cover"] { object-fit: cover; }
+.Image[data-fit="contain"] { object-fit: contain; }
+
+.Image[data-radius="none"] { border-radius: 0; }
+.Image[data-radius="md"] { border-radius: var(--sk-radius-md); }
+.Image[data-radius="lg"] { border-radius: var(--sk-radius-lg); }
+.Image[data-radius="xl"] { border-radius: var(--sk-radius-xl); }
+.Image[data-radius="xxl"] { border-radius: var(--sk-radius-xxl); }
+.Image[data-radius="full"] { border-radius: var(--sk-radius-full); }

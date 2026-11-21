@@ -1,0 +1,93 @@
+.Progress[data-variant="linear"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-3);
+  width: 100%;
+}
+
+.Progress[data-variant="circular"] {
+  display: inline-flex;
+}
+
+/* Linear — thin track + filled indicator, Base UI's own anatomy (Track wraps Indicator) */
+.Track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--sk-radius-full);
+  background-color: var(--sk-color-border-subtle);
+}
+.Progress[data-size="sm"] .Track { height: var(--sk-space-1); }
+.Progress[data-size="md"] .Track { height: var(--sk-space-2); }
+.Progress[data-size="lg"] .Track { height: var(--sk-space-3); }
+.Progress[data-size="xl"] .Track { height: var(--sk-space-4); }
+
+.Indicator {
+  height: inherit;
+  background-color: var(--sk-color-fg);
+  border-radius: inherit;
+  transition: width var(--sk-motion-duration-moderate) var(--sk-motion-easing-standard);
+}
+.Indicator[data-indeterminate] {
+  width: 40%;
+  animation: sk-progress-indeterminate 1.2s ease-in-out infinite;
+}
+
+.Label {
+  font-size: var(--sk-font-size-sm);
+  color: var(--sk-color-fg-muted);
+}
+
+/* Circular — a ring drawn with a conic-gradient, punched into a donut with a
+   radial-gradient mask (COMPOSITION.md §10 Dropzone gap: "a circular
+   percentage ring"). */
+.Ring {
+  position: relative;
+  border-radius: var(--sk-radius-full);
+  background-image: conic-gradient(
+    var(--sk-color-fg) calc(var(--sk-progress-pct) * 3.6deg),
+    var(--sk-color-border-subtle) 0deg
+  );
+}
+.Progress[data-indeterminate] .Ring {
+  animation: sk-progress-spin 1s linear infinite;
+}
+
+.Center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Value {
+  font-size: var(--sk-font-size-xs);
+  font-weight: var(--sk-font-weight-medium);
+  color: var(--sk-color-fg-muted);
+}
+
+.Progress[data-variant="circular"][data-size="sm"] .Ring { width: var(--sk-space-8); height: var(--sk-space-8); }
+.Progress[data-variant="circular"][data-size="sm"] .Ring::after { inset: var(--sk-space-1); }
+.Progress[data-variant="circular"][data-size="md"] .Ring { width: var(--sk-space-9); height: var(--sk-space-9); }
+.Progress[data-variant="circular"][data-size="md"] .Ring::after { inset: var(--sk-space-2); }
+.Progress[data-variant="circular"][data-size="lg"] .Ring { width: var(--sk-space-10); height: var(--sk-space-10); }
+.Progress[data-variant="circular"][data-size="lg"] .Ring::after { inset: var(--sk-space-2); }
+.Progress[data-variant="circular"][data-size="xl"] .Ring { width: calc(var(--sk-space-10) + var(--sk-space-6)); height: calc(var(--sk-space-10) + var(--sk-space-6)); }
+.Progress[data-variant="circular"][data-size="xl"] .Ring::after { inset: var(--sk-space-3); }
+
+.Ring::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  background-color: var(--sk-color-surface);
+}
+
+@keyframes sk-progress-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sk-progress-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}

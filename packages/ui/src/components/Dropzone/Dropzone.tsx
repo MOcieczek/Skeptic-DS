@@ -4,6 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { Page, PlusCircleSolid, Trash } from "iconoir-react";
 import { Icon } from "../Icon/Icon.js";
 import { Button } from "../Button/Button.js";
+import { Progress } from "../Progress/Progress.js";
 import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden.js";
 import styles from "./Dropzone.module.css";
 
@@ -165,7 +166,13 @@ const DropzoneFileItem = React.forwardRef<HTMLDivElement, DropzoneFileItemProps>
           </Icon>
           <p className={styles.Name}>{name}</p>
           {status === "uploading" ? (
-            <p className={styles.Progress}>{progress ?? 0}%</p>
+            <Progress.Root
+              variant="circular"
+              size="sm"
+              value={progress ?? 0}
+              aria-label={`Uploading ${name}`}
+              className={styles.Progress}
+            />
           ) : status === "error" ? (
             <p className={styles.FileError}>{errorMessage ?? "Upload failed"}</p>
           ) : null}

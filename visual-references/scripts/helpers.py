@@ -121,26 +121,21 @@ def status_tile(status_key, label=None):
     ])
 
 
-def cover_image(src, alt, width=None, height=320, radius="var(--sk-radius-xl)"):
+def cover_image(src, alt, width=None, height=320, radius="xl"):
     """A content image — a cover photo/hero image/inline picture that's part of the
     content itself, at its own real (often non-square) dimensions. Never `thumb()`/
     `ThumbnailRoot`, which is a fixed-size square/circle identity tile and will
     force-crop anything else (COMPOSITION.md §10, Thumbnail.meta.ts's don't-list).
-    There's no Image/Media component yet (README's "Next candidates") — this plain
-    `Stack` + `background-image`/`cover` is the sanctioned recipe until one exists."""
-    style = {
-        "backgroundImage": f"url({src})",
-        "backgroundSize": "cover",
-        "backgroundPosition": "center",
-        "borderRadius": radius,
-        "height": height,
-        "flexShrink": 0,
-    }
+    Wraps the real `Image` component in a sizing `Stack` (Image itself always fills
+    its parent — the parent is what carries the content's actual dimensions)."""
+    style = {"height": height, "flexShrink": 0}
     if width:
         style["width"] = width
     else:
         style["alignSelf"] = "stretch"
-    return node("Stack", {"aria-label": alt, "role": "img", "style": style}, None)
+    return node("Stack", {"style": style}, [
+        node("Image", {"src": src, "alt": alt, "radius": radius}),
+    ])
 
 
 def icon_tile(icon_name, size=40):

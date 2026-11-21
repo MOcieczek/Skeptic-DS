@@ -141,11 +141,15 @@ organism at a time.
   in the system; unchanged by this pass.
 
 A small account/org-switcher dropdown menu also shows up repeatedly in the
-newer file (profile menu, workspace switcher) — this is a `Menu`, not built
-yet (see README's "Next candidates"). Its measured corner radius is `10px`,
-which doesn't land on any step of our radius scale; when `Menu` is built,
-round to `radius-xl` (12px, matching `Select`'s own dropdown) rather than
-introducing a one-off token for a value nothing else in the file repeats.
+newer file (profile menu, workspace switcher) — this is `Menu` (built
+against Figma node `1:4598`): `Menu.Popup` at `radius-xl` (12px, matching
+`Select`'s own dropdown — the panel's own measured radius), a `Menu.RadioGroup`
+of `Menu.RadioItem`s for the switcher's options (a trailing check on the
+current one via `Menu.RadioItemIndicator`), then a `Menu.Separator` and a
+plain `Menu.Item` for a trailing action ("Manage workspaces"). Item radius
+rounds to `radius-lg` (8px) — one step below the popup's own `radius-xl`,
+same "nested surface, one weight down" rule as `Card`/`Select.Item` — rather
+than a one-off token for the measured `10px`.
 
 Don't nest one overlay type inside another's popup (a Popover inside a
 Modal's content is fine as *content*, but don't open a second Modal from
@@ -221,11 +225,10 @@ Source: `96:16930`. A Dashboard is the Header (§4) plus a stack of sections
 following §1's rhythm (`24px` label→content, `48px` section→section), each
 one of two shapes:
 
-- **A flat card grid** ("Knowledge base"): cards laid out in a row with
-  `gap: --sk-space-6` (16px), each one `border: 1px solid
-  --sk-color-border-subtle`, `border-radius: --sk-radius-xxl`,
-  `padding: --sk-space-6`, internal `gap: --sk-space-6` — **no shadow** (see
-  §3's flat-card rule). Inside: a `40px` circular icon tile
+- **A flat card grid** ("Knowledge base"): `Card` (default `radius="xxl"`)
+  laid out in a row with `gap: --sk-space-6` (16px) between cards — no
+  shadow (see §3's flat-card rule; `Card` never has a shadow option at all).
+  Inside each `Card`: a `40px` circular icon tile
   (`--sk-color-accent`-ish, `radius-full`) with a centered `24px` icon, then
   a title (`--sk-typography-body-lg-medium`/`--sk-color-fg`) and a
   description (`--sk-typography-subhead`/`--sk-color-fg-muted`). **This icon
@@ -392,12 +395,12 @@ icon instead of `Button`s). The footer is a sharing-controls row (a
 text-style "Copy link" action, a `Checkbox`, and a trailing settings-style
 dropdown), not the button pair §7 uses for Modal.
 
-This is real material for a future pattern, but two of its pieces —
-drag-and-drop reassignment and a settings-style dropdown control — don't
-have an underlying primitive in this system yet (`Menu`, §2, is one;
-drag-and-drop isn't scoped anywhere). Treat this as a flagged gap, not a
-recipe to build from today: write the rule here once the missing primitives
-exist, rather than approximating drag-and-drop with inert UI now.
+This is real material for a future pattern, but one of its pieces —
+drag-and-drop reassignment — doesn't have an underlying primitive in this
+system yet and isn't scoped anywhere (the settings-style dropdown is now
+buildable with `Menu`, §2). Treat the drag-and-drop half as a flagged gap,
+not a recipe to build from today: write the rule here once it's scoped,
+rather than approximating it with inert UI now.
 
 ## 9. Drawer — internal layout
 
@@ -497,13 +500,11 @@ Drawer.Popup[variant=floating]
                  the same way the edge variant's example already composes
                  its header row, not baked into Drawer.Title itself)
 └─ Body, padding --sk-space-6 --sk-space-8, gap --sk-space-6, scrolls as one column:
-   └─ a flat bordered "card" per metric/chart/table — border-subtle,
-      radius-xl, padding --sk-space-6. There's no dedicated Card component
-      yet (see README's "Next candidates"); compose one with a plain Stack
-      + inline border/radius/padding, same recipe as a Dashboard flat card
-      (§5) just at radius-xl instead of radius-xxl, since it's nested one
-      level inside an already-xl surface rather than sitting on the page
-      canvas directly.
+   └─ a flat bordered `Card radius="xl"` per metric/chart/table —
+      border-subtle, radius-xl, padding --sk-space-6: one radius weight
+      down from a Dashboard flat card (§5, `Card radius="xxl"`), since it's
+      nested one level inside an already-xl surface rather than sitting on
+      the page canvas directly.
 ```
 
 - **No backdrop** — `<Drawer.Root modal={false}>`, and don't render
@@ -598,7 +599,8 @@ metadata, read top to bottom) adds detail the Figma frames didn't carry:
   meaning, text stays muted.
 - **Upload grid**: `Dropzone` tiled in a grid (not just one full-width
   target) — each cell is either filled (paperclip icon + two-line filename,
-  truncated), mid-upload (a circular percentage ring), or the dashed
+  truncated), mid-upload (`Dropzone.FileItem`'s uploading state — a real
+  circular percentage ring, `Progress variant="circular"`), or the dashed
   empty-slot (a centered `+`). Confirms `Dropzone` composes as a repeating
   grid cell as well as a single drop target.
 - **Video block**: a plain rectangle placeholder with a centered circular
@@ -613,13 +615,12 @@ metadata, read top to bottom) adds detail the Figma frames didn't carry:
   Brand Book cover forced through `Thumbnail` either clips to a tiny square
   or shows its fallback `color` bleeding around the edges, since `color` is
   documented as a fallback-only fill, not a frame for a real image —
-  `Thumbnail.meta.ts`'s don't-list). This is a real gap (README's "Next
-  candidates": Image/Media), not a styling choice — until that component
-  exists, compose a plain element sized to the content's actual dimensions
-  with `background-image`/`object-fit: cover` and `border-radius` from the
-  token scale, same as any other `Stack`-based composition in this file, and
-  never route it through `Thumbnail` just because both involve an image.
-  Reference: `visual-references/reference-content`'s `cover_image()` helper.
+  `Thumbnail.meta.ts`'s don't-list). Use the real `Image` component instead:
+  size it through its parent (a wrapping `Stack`/`div` at the content's
+  actual dimensions) and let `Image` fill that box via `fit`/`radius`.
+  Reference: `visual-references/reference-content`, which uses `Image` in
+  place of the `cover_image()` Stack-and-background-image workaround this
+  section used to recommend before the component existed.
   A **separate, smaller gap**: a Thumbnail-sized real-image preview with a
   deliberate colour mat behind it (e.g. colour-coding a file/asset by type,
   the image shown smaller than the tile with the colour visible around it)

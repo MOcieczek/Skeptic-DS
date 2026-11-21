@@ -1,0 +1,103 @@
+import * as React from "react";
+import { Check, LogOut, NavArrowDown, Settings, User } from "iconoir-react";
+import { Button } from "../Button/Button.js";
+import { Icon } from "../Icon/Icon.js";
+import { Menu } from "./Menu.js";
+
+export function ActionList() {
+  return (
+    <Menu.Root>
+      <Menu.Trigger
+        render={
+          <Button variant="outline">
+            Account
+            <Icon size="sm">
+              <NavArrowDown />
+            </Icon>
+          </Button>
+        }
+      />
+      <Menu.Portal>
+        <Menu.Positioner sideOffset={4}>
+          <Menu.Popup>
+            <Menu.Item>
+              <Icon size="sm">
+                <User />
+              </Icon>
+              Profile
+            </Menu.Item>
+            <Menu.Item>
+              <Icon size="sm">
+                <Settings />
+              </Icon>
+              Settings
+            </Menu.Item>
+            <Menu.Separator />
+            <Menu.Item>
+              <Icon size="sm">
+                <LogOut />
+              </Icon>
+              Sign out
+            </Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+
+// Matches the account/workspace switcher measured from Figma (node 1:4598,
+// COMPOSITION.md §2): a single-select list of workspaces with a trailing
+// check on the current one, a divider, then a plain action row.
+export function WorkspaceSwitcher() {
+  const [workspace, setWorkspace] = React.useState("skeptic");
+
+  return (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger
+        render={
+          <Button variant="ghost">
+            Skeptic
+            <Icon size="sm">
+              <NavArrowDown />
+            </Icon>
+          </Button>
+        }
+      />
+      <Menu.Portal>
+        <Menu.Positioner sideOffset={4} align="start">
+          <Menu.Popup style={{ minWidth: 220 }}>
+            <Menu.RadioGroup value={workspace} onValueChange={setWorkspace}>
+              <Menu.RadioItem value="skeptic">
+                Skeptic
+                <Menu.RadioItemIndicator>
+                  <Icon size="sm">
+                    <Check />
+                  </Icon>
+                </Menu.RadioItemIndicator>
+              </Menu.RadioItem>
+              <Menu.RadioItem value="brightwell">
+                Brightwell Ltd
+                <Menu.RadioItemIndicator>
+                  <Icon size="sm">
+                    <Check />
+                  </Icon>
+                </Menu.RadioItemIndicator>
+              </Menu.RadioItem>
+              <Menu.RadioItem value="harbor">
+                Harbor &amp; Finch
+                <Menu.RadioItemIndicator>
+                  <Icon size="sm">
+                    <Check />
+                  </Icon>
+                </Menu.RadioItemIndicator>
+              </Menu.RadioItem>
+            </Menu.RadioGroup>
+            <Menu.Separator />
+            <Menu.Item>Manage workspaces</Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}

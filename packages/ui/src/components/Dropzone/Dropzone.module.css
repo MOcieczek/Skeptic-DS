@@ -138,10 +138,6 @@
 
 .Progress {
   flex-shrink: 0;
-  margin: 0;
-  font: var(--sk-typography-subhead-medium);
-  letter-spacing: var(--sk-letter-spacing-subhead-medium);
-  color: var(--sk-color-fg-muted);
 }
 
 .FileError {

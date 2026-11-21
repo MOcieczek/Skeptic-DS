@@ -1,0 +1,16 @@
+/* A flat bordered container — border only, never a shadow (COMPOSITION.md
+   §3: "a flat card resting directly on the page canvas uses a border only,
+   never a shadow" — the nested, one-radius-down use at §9 follows the same
+   flat recipe, just at --sk-radius-xl instead of --sk-radius-xxl). */
+.Card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-6);
+  padding: var(--sk-space-6);
+  border: 1px solid var(--sk-color-border-subtle);
+  background-color: var(--sk-color-surface);
+  box-sizing: border-box;
+}
+
+.Card[data-radius="xxl"] { border-radius: var(--sk-radius-xxl); }
+.Card[data-radius="xl"] { border-radius: var(--sk-radius-xl); }
