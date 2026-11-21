@@ -21,7 +21,9 @@ viewport changes — this is a desktop-first system, but every component must
 stay usable (no clipped content, no page-level horizontal scroll) as the
 viewport narrows. [`visual-references/`](./visual-references/) has
 `COMPOSITION.md`'s organisms built as real, running examples (Dashboard,
-Settings, a Drawer, a Modal, ...), viewable in the Design Canvas app.
+Settings, a Drawer, a Modal, ...), viewable in the Design Canvas app —
+**check it before composing a new screen**; it's a more reliable starting
+point than deriving one from `COMPOSITION.md`'s prose alone.
 
 ## Setup
 
@@ -105,8 +107,18 @@ Dashboard, List, Modal/Popover, Drawer) as well as general screen-composition
 rules (page shell, content width, vertical rhythm). **Next candidates**:
 Card (a flat bordered container — shows up repeatedly in Dashboard and the
 floating Drawer, composed today via a plain `Stack` + inline styles, see
-`COMPOSITION.md` §§5/9), Menu (small dropdown/account-switcher menus),
-Combobox, DataTable — only once a real product needs one. Surfaced by the
+`COMPOSITION.md` §§5/9), Image/Media (a plain content image — a cover photo,
+hero image, inline picture, arbitrary aspect ratio — distinct from
+`Thumbnail`'s fixed-size square/circle identity tile; confirmed as a real
+gap when a product needed a 672×420 cover image and had nothing that fit —
+see `Thumbnail.meta.ts`'s don't-list and `COMPOSITION.md` §10 for today's
+workaround), a colour-matted small image preview (a `Thumbnail`-sized real
+image crop with a deliberate colour behind it, e.g. file/asset-type colour
+coding — `Thumbnail.Image` is always `100%×100%` of its root, so there's no
+way to show colour behind it even intentionally; a distinct, smaller gap
+from the Image/Media one above, see `COMPOSITION.md` §10), Menu (small
+dropdown/account-switcher menus), Combobox, DataTable — only once a real
+product needs one. Surfaced by the
 fuller "Template insights" floating Drawer (Figma `103:64248`,
 `visual-references/reference-drawer-floating`), which is a DataTable sibling
 and a gap list in miniature — real gaps, not yet built because no product

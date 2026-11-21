@@ -47,8 +47,7 @@
               {
                 "component": "ThumbnailRoot",
                 "props": {
-                  "aria-label": "Skeptic",
-                  "color": "green"
+                  "aria-label": "Skeptic"
                 },
                 "children": [
                   {
@@ -150,8 +149,7 @@
                 "component": "ThumbnailRoot",
                 "props": {
                   "aria-label": "Tomasz Keaton",
-                  "shape": "circle",
-                  "color": "green"
+                  "shape": "circle"
                 },
                 "children": [
                   {
@@ -737,24 +735,28 @@
                             },
                             "children": [
                               {
-                                "component": "ThumbnailRoot",
+                                "component": "Stack",
                                 "props": {
-                                  "aria-label": "How to use templates"
+                                  "direction": "row",
+                                  "align": "center",
+                                  "justify": "center",
+                                  "style": {
+                                    "width": 40,
+                                    "height": 40,
+                                    "borderRadius": "var(--sk-radius-full)",
+                                    "background": "var(--sk-color-accent)",
+                                    "flexShrink": 0
+                                  }
                                 },
                                 "children": [
                                   {
-                                    "component": "ThumbnailFallback",
+                                    "component": "Icon",
+                                    "props": {
+                                      "size": "lg"
+                                    },
                                     "children": [
                                       {
-                                        "component": "Icon",
-                                        "props": {
-                                          "size": "md"
-                                        },
-                                        "children": [
-                                          {
-                                            "component": "icon:Archive"
-                                          }
-                                        ]
+                                        "component": "icon:Archive"
                                       }
                                     ]
                                   }
@@ -793,24 +795,28 @@
                             },
                             "children": [
                               {
-                                "component": "ThumbnailRoot",
+                                "component": "Stack",
                                 "props": {
-                                  "aria-label": "Invite your people"
+                                  "direction": "row",
+                                  "align": "center",
+                                  "justify": "center",
+                                  "style": {
+                                    "width": 40,
+                                    "height": 40,
+                                    "borderRadius": "var(--sk-radius-full)",
+                                    "background": "var(--sk-color-accent)",
+                                    "flexShrink": 0
+                                  }
                                 },
                                 "children": [
                                   {
-                                    "component": "ThumbnailFallback",
+                                    "component": "Icon",
+                                    "props": {
+                                      "size": "lg"
+                                    },
                                     "children": [
                                       {
-                                        "component": "Icon",
-                                        "props": {
-                                          "size": "md"
-                                        },
-                                        "children": [
-                                          {
-                                            "component": "icon:Archive"
-                                          }
-                                        ]
+                                        "component": "icon:Archive"
                                       }
                                     ]
                                   }

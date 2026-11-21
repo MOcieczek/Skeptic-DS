@@ -290,8 +290,10 @@ def content_page():
         ], gap="0"),
         text("Next up › Partner kickoff deck", "sm", variant="muted"),
     ], gap=S(5))
+    cover = cover_image(SKEPTIC_LOGO, "Brand guidelines review cover image", height=240)
     body = canvas([
         stack("column", children=[node("Heading", {"level": 1, "size": 1}, "Brand guidelines review"), meta], gap=S(4)),
+        cover,
         section("Attachments", [upload_grid]),
         video_block,
         footer,

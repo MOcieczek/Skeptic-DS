@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers import *  # noqa: F401,F403,E402
-from helpers import S, node, stack, text, icon, thumb, button, icon_button, list_row, muted, status, header, canvas, page, section, plan_rows, write_spec, label_color, TOMASZ_AVATAR  # noqa: E402
+from helpers import S, node, stack, text, icon, thumb, icon_tile, button, icon_button, list_row, muted, status, header, canvas, page, section, plan_rows, write_spec, label_color, TOMASZ_AVATAR  # noqa: E402
 
 # ───────────── 1. Dashboard ─────────────
 def dashboard():
@@ -27,7 +27,7 @@ def dashboard():
     cards = stack("row", "center", children=[
         *[
             stack("column", children=[
-                thumb(t, icon("Archive")),
+                icon_tile("Archive"),
                 text(t, "lg", "medium"),
                 text(d, "md", variant="muted"),
             ], border="1px solid var(--sk-color-border-subtle)", borderRadius="var(--sk-radius-xxl)", gap=S(6), flex=1, padding=S(6), boxSizing="border-box")

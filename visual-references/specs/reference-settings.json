@@ -47,8 +47,7 @@
               {
                 "component": "ThumbnailRoot",
                 "props": {
-                  "aria-label": "Skeptic",
-                  "color": "green"
+                  "aria-label": "Skeptic"
                 },
                 "children": [
                   {
@@ -150,8 +149,7 @@
                 "component": "ThumbnailRoot",
                 "props": {
                   "aria-label": "Tomasz Keaton",
-                  "shape": "circle",
-                  "color": "green"
+                  "shape": "circle"
                 },
                 "children": [
                   {
@@ -387,8 +385,7 @@
                                     "props": {
                                       "aria-label": "Tomasz Keaton",
                                       "shape": "circle",
-                                      "size": "lg",
-                                      "color": "green"
+                                      "size": "lg"
                                     },
                                     "children": [
                                       {
@@ -528,8 +525,7 @@
                                     "props": {
                                       "aria-label": "Skeptic",
                                       "shape": "square",
-                                      "size": "lg",
-                                      "color": "green"
+                                      "size": "lg"
                                     },
                                     "children": [
                                       {

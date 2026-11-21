@@ -11,6 +11,19 @@ product code (`apps/*`) when `@skeptic-ds/ui` already has one. If the system
 is missing something a product genuinely needs, add it to the system (see
 "Adding a component" below) rather than reaching around it.
 
+## Composing a screen
+
+Before assembling any page-level surface (a dashboard, a list, a settings
+panel, a modal, an app header) — in `apps/*` or in a consuming product —
+check [`visual-references/`](./visual-references/) first: real, running
+screens built from this exact system, plus the scripts that generate them,
+indexed by which organism each one demonstrates. A concrete, already-correct
+example is more reliable than deriving a composition from `COMPOSITION.md`'s
+prose alone, even when a section there already describes the pattern in
+words. Read `COMPOSITION.md` for the rules a reference doesn't cover, and
+each component's own `.meta.ts` (`do`/`dont`, `parts`, `props`) before
+treating any composition as finished.
+
 ## Tokens — which tier, when
 
 Three tiers, in `packages/tokens`. Components and product code may only
@@ -30,6 +43,15 @@ unless you're defining a new semantic token.
 
 No hardcoded colors, spacing, radii, shadows, durations, or font sizes
 anywhere in `packages/ui`. If you need a new value, add a token first.
+
+This rule is about the design system's own chrome and components. It
+doesn't apply to a specific tenant/client's own real brand colour value
+appearing as product *content* (e.g. a white-label client's logo tint on a
+`Thumbnail`'s inline `style`, sourced from that client's own brand data) —
+that's external data being displayed, not a design-system value, and
+doesn't need (or get) a token. If a value is standing in for something the
+design system itself should offer a token for, add the token; if it's
+literally a specific external client's own colour, pass it through as data.
 
 After editing any file under `packages/tokens/src` or `packages/tokens/semantic`,
 run `pnpm tokens:build` (or keep `pnpm tokens:watch` running) before the

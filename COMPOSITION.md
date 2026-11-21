@@ -7,6 +7,37 @@ component's props. Read this before assembling a page-level surface (a
 dashboard, a list, a settings panel, a share dialog, an app header), not just
 before using one control.
 
+**Before composing anything — a screen, a section, a single row — check
+[`visual-references/`](./visual-references/) first.** It holds real, running
+screens built from this exact system, plus the Python scripts that generate
+them: a closer, already-correct, already-verified starting point than
+deriving a pattern from this file's prose alone, even when a section below
+describes the pattern you need in words. Concretely:
+
+1. Open `visual-references/README.md` — it lists every reference screen with
+   the `COMPOSITION.md` section(s) it demonstrates. Find one that's the same
+   organism (List, Modal, Header, a settings page, ...) or close to it.
+2. If one exists, start from its spec (`visual-references/specs/*.json`) and
+   generator recipe (`visual-references/scripts/*.py`, especially
+   `helpers.py`'s small composable builders — `list_row()`, `thumb()`,
+   `icon_tile()`, `header()`, `canvas()`, `label_color()`, ...) rather than
+   writing the composition from scratch. Reuse its helpers directly where you
+   can; copy its *shape* where your content differs.
+3. Only fall back to this file's prose, with no concrete reference to check
+   against, when no visual reference covers the pattern you need — and even
+   then, cross-check the result against each component's own `.meta.ts`
+   (`do`/`dont` lists, `parts`, `props`) before treating it as finished.
+4. If you had to invent a pattern this way, it's worth adding as a new visual
+   reference (or flagging to the Skeptic DS maintainer to add one) — every
+   pattern invented twice from prose instead of once from a saved example is
+   a sign this file or `visual-references/` has a gap worth closing.
+
+This is the single highest-leverage habit for matching this system's real
+output: a worked example is concrete and already-correct; prose is read
+differently by every session and leaves room to improvise exactly the
+details (component choice, shape, color, width) that make the result look
+"off-brand" even when every individual rule below was followed in isolation.
+
 Sources:
 - Figma file `AJPzuCmMMjpqcGoeAmmqyT` ("Archive"), canvas `Components`
   (node `1:21543`), frames `Organisms / Header` (`1:22699`),
@@ -197,7 +228,14 @@ one of two shapes:
   §3's flat-card rule). Inside: a `40px` circular icon tile
   (`--sk-color-accent`-ish, `radius-full`) with a centered `24px` icon, then
   a title (`--sk-typography-body-lg-medium`/`--sk-color-fg`) and a
-  description (`--sk-typography-subhead`/`--sk-color-fg-muted`).
+  description (`--sk-typography-subhead`/`--sk-color-fg-muted`). **This icon
+  tile is a plain `Stack`, never a `Thumbnail`** — there's no logo/avatar/image
+  concept behind it, just a decorative icon, which is exactly the case
+  `Thumbnail.meta.ts`'s don't-list calls out by name ("don't reach for
+  Thumbnail for a decorative icon-only tile with no image concept — e.g. the
+  Dashboard's circular icon cards"). `visual-references/reference-dashboard`'s
+  `icon_tile()` helper is this recipe; don't reuse `thumb()`/`ThumbnailRoot`
+  here just because both render as a colored circle.
 - **A List** ("Recent plans", "Templates") — see §6. Dashboard doesn't
   invent its own row layout; it's the List primitive under a heading.
 
@@ -568,16 +606,40 @@ metadata, read top to bottom) adds detail the Figma frames didn't carry:
   below it, a "Files to download" list reusing the same file-row recipe as
   Popover's Files & Forms tab (§8) — leading icon, two-line filename/meta,
   trailing `Download`.
+- **Content image** (a cover photo, hero image, or any other arbitrary-aspect
+  picture that's part of the content itself, not an identity tile): **not**
+  `Thumbnail` — that component is a fixed-size, fixed-shape (square/circle)
+  avatar/logo tile and will force-crop anything else (confirmed: a 672×420
+  Brand Book cover forced through `Thumbnail` either clips to a tiny square
+  or shows its fallback `color` bleeding around the edges, since `color` is
+  documented as a fallback-only fill, not a frame for a real image —
+  `Thumbnail.meta.ts`'s don't-list). This is a real gap (README's "Next
+  candidates": Image/Media), not a styling choice — until that component
+  exists, compose a plain element sized to the content's actual dimensions
+  with `background-image`/`object-fit: cover` and `border-radius` from the
+  token scale, same as any other `Stack`-based composition in this file, and
+  never route it through `Thumbnail` just because both involve an image.
+  Reference: `visual-references/reference-content`'s `cover_image()` helper.
+  A **separate, smaller gap**: a Thumbnail-sized real-image preview with a
+  deliberate colour mat behind it (e.g. colour-coding a file/asset by type,
+  the image shown smaller than the tile with the colour visible around it)
+  isn't buildable today either — `Thumbnail.Image` is always `100% × 100%`
+  of the root (its CSS, §13), so there's no way for a colour to show behind
+  it even intentionally. This is a different shape than both "identity
+  fallback colour" and "big content image" above; flag it as its own gap
+  (README's "Next candidates") rather than forcing it through `Thumbnail`'s
+  `color` prop, which only ever works as an *absence*-of-image fallback.
 - **Footer**: an action-button row (one primary + several secondary ghost
   buttons with leading icons — the same left-aligned toolbar shape as the
   Modal checklist's footer, §7) followed by a muted "Next up › [next item]"
   navigation hint, not part of the button row.
 
-No new component needed for any of this — a future "Link card" / "Video
+No new component is needed for most of this — a future "Link card" / "Video
 embed" block would follow `Dropzone`'s dashed-outline convention rather than
 inventing a new one, and the metadata row / footer-navigation pieces above
 are both just `Stack` + `Icon` + `Text`/`Button` compositions worth reusing
-verbatim rather than re-deriving per screen.
+verbatim rather than re-deriving per screen. The content-image case above is
+the one real exception: flag it, don't approximate it with `Thumbnail`.
 
 ## 11. Settings — dedicated page shell
 
@@ -666,7 +728,12 @@ tokens** — each keeps its own component's established look:
 - `Thumbnail.Root`'s `color` prop (`ThumbnailColor`, aliased to
   `BadgeColor` for the shared name set — see its `.meta.ts`) is a fill
   only; it never substitutes for an accessible name (`aria-label` is still
-  required) and never implies status.
+  required). On an *entity-identity* tile (this section) it never implies
+  status — a person/customer's colour is pseudo-random and means nothing
+  beyond "this entity." A deliberately status-coded tile is a real,
+  separate, equally legitimate convention — see §13a immediately below —
+  not a violation of this rule, as long as the two are never mixed on one
+  tile or in one list.
 - `Badge` and `Chip` are always `align-self: flex-start` / `flex: none` in
   their own CSS — a small label must never stretch to fill a flex parent
   (e.g. a `column` stat card) just because that parent didn't set an
@@ -674,6 +741,46 @@ tokens** — each keeps its own component's established look:
 - Reference: `visual-references/reference-dashboard`,
   `-popover`, `-modal` and `-drawer-edge`'s people/customer `Thumbnail`s,
   and any plain category `Badge` tag, use this rule.
+
+## 13a. Colour — status tiles (a second, distinct `Thumbnail` convention)
+
+A real product need, confirmed directly: a list of items with a visible
+*state* (a request's Sent/In progress/Completed, a job's queued/running/done)
+sometimes reads better as a colour-coded `Thumbnail` tile + icon per row than
+as a `Badge` (§6's List recipe already allows a status `Icon` next to muted
+subtitle text, but a bigger, more scannable colour tile is a legitimate,
+different choice for a status-first list). This is **not** the same
+convention as §13's entity-identity colour, and the two must never be mixed:
+
+| | §13 Entity identity | §13a Status tile |
+| --- | --- | --- |
+| What the colour means | "this person/customer" — arbitrary, no meaning | "this item is in state X" — a real signal |
+| How it's picked | pseudo-random per entity, hashed from name/id | **fixed** per state, same colour every time that state appears |
+| Shape | `square` (brand/template) or `circle` (person) | **`square` only** — never `circle`, which this file reserves for a real person avatar; a status tile that looks like an avatar reads as "this is a person," which is wrong |
+| Icon | none, or the entity's initials | **always paired with a state-matching icon** in the fallback — colour alone isn't enough to read state |
+| Stability rule | stable per entity across a session | stable per *state* across the whole product — the same state always gets the same colour+icon everywhere it appears |
+
+A starting icon vocabulary for common states (extend deliberately, don't
+improvise a new icon per screen — a wrong metaphor, e.g. a reload/refresh
+icon for "in progress," reads as "retry this," not "this is waiting"):
+
+| State | Colour | Icon |
+| --- | --- | --- |
+| Sent / queued / not started | `gray` | `SendDiagonal` |
+| In progress / waiting | `yellow` | `Hourglass` (not `Refresh`/`RefreshDouble` — those mean "retry," not "waiting") |
+| Completed / done | `green` | `Check` |
+| Error / failed | `red` | `WarningTriangle` or `Xmark` |
+
+Pick your own product's exact mapping once (it doesn't have to be these
+literal states), write it down somewhere every session building on this
+list can find it, and then never deviate — the whole value of this
+convention is that the same colour+icon always means the same thing, unlike
+§13's pseudo-random identity colours which carry no fixed meaning at all.
+
+Reference: `visual-references/reference-status-list` builds exactly this
+pattern (`helpers.status_tile()`) — check it before inventing a status-tile
+composition from this prose alone, per the directive at the top of this
+file.
 
 ## 14. Fitting content inside a fixed-width container
 

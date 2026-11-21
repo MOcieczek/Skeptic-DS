@@ -1,6 +1,15 @@
 # Visual references
 
-Eight screens built from real, live `@skeptic-ds/ui` components — the successor
+**Check here before composing any new screen or pattern.** These are real,
+verified examples — a closer, more reliable starting point than deriving a
+composition from `COMPOSITION.md`'s prose alone, even when a section there
+already describes what you need in words. Browse the list below for the
+organism you're building (or something close to it); if one exists, start
+from its spec/script instead of writing the composition from scratch. Only
+fall back to `COMPOSITION.md`'s prose rules when nothing here covers the
+pattern.
+
+Nine screens built from real, live `@skeptic-ds/ui` components — the successor
 to this repo's old `visual-references/` folder of screenshots (removed; see
 `COMPOSITION.md`'s Sources note). Where that folder showed another product's
 UI as a layout reference, this one shows *this system's own components*,
@@ -35,13 +44,18 @@ fallback — see "Viewing them" for what a canvas needs to serve them.
     an `Export` button, a phase-duration table, two "Early momentum" stat cards using Badge
     tag-color pills, and a "Speeding up phases" comparison table with Badge change-pills
   - `reference-settings` — a dedicated Settings page shell, two-column nav + content (§11)
-  - `reference-content` — a task-detail content page: metadata row, upload grid, video
-    block, footer nav (§10)
+  - `reference-content` — a task-detail content page: metadata row, a `cover_image()`
+    content-image block, upload grid, video block, footer nav (§10)
   - `reference-modal-checklist` — a fuller plan-overview Modal with a two-level,
     phase/task checklist and a left-aligned action toolbar (§7)
+  - `reference-status-list` — a minimal status-coded list (`helpers.status_tile()`),
+    demonstrating the fixed colour-per-state convention (§13a) side by side with
+    `reference-dashboard`'s pseudo-random entity-identity colour (§13) — check this
+    before inventing a status-colored `Thumbnail` tile from §13a's prose alone
 - `scripts/` — the Python generators that built them (`helpers.py`'s builders, plus
   `reference-screens.py`, `reference-screens-2.py`, and `reference-screens-3.py`, which
-  rebuilds the edge Drawer and floating Drawer against the real Figma frames above).
+  rebuilds the edge Drawer and floating Drawer against the real Figma frames above, and
+  the standalone `reference-status-list.py`).
   Regenerate or extend from these rather than hand-editing the JSON.
 
 ## Viewing them
@@ -74,13 +88,15 @@ cd /Users/monika/skeptic-ds/visual-references
 python3 scripts/reference-screens.py      # Dashboard, Modal (Share), Popover
 python3 scripts/reference-screens-2.py    # Settings, Content, Modal (checklist) — first pass
 python3 scripts/reference-screens-3.py    # Drawer edge/floating — rebuilt against Figma, overwrites script 2's versions
+python3 scripts/reference-status-list.py  # Status list
 ```
 
-All three write via `helpers.write_spec`, which needs `CANVAS_SPECS` set to
+All write via `helpers.write_spec`, which needs `CANVAS_SPECS` set to
 this folder's `specs/` directory:
 
 ```bash
 CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs python3 scripts/reference-screens.py
 CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs python3 scripts/reference-screens-2.py
 CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs python3 scripts/reference-screens-3.py
+CANVAS_SPECS=/Users/monika/skeptic-ds/visual-references/specs python3 scripts/reference-status-list.py
 ```

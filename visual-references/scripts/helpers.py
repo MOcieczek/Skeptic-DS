@@ -85,7 +85,10 @@ def thumb(label, content, shape=None, size=None, color=None, image=None):
         props["shape"] = shape
     if size:
         props["size"] = size
-    if color:
+    # `color` is a fallback-only fill (Thumbnail.meta.ts's don't-list) — never set it
+    # alongside a real `image`, even when the image happens to be fully opaque today;
+    # a future asset with real transparency would bleed the color through it.
+    if color and not image:
         props["color"] = color
     inner = content if isinstance(content, str) else [content]
     children = []
@@ -93,6 +96,60 @@ def thumb(label, content, shape=None, size=None, color=None, image=None):
         children.append(node("ThumbnailImage", {"src": image, "alt": label}))
     children.append(node("ThumbnailFallback", None, inner))
     return node("ThumbnailRoot", props, children)
+
+
+# A fixed, documented colour-per-state mapping (COMPOSITION.md §13a) — distinct
+# from label_color()'s pseudo-random per-entity colour (§13). Never mix the two
+# conventions: a status tile's colour means "this state," always the same colour
+# for the same state, paired with a matching icon — never pseudo-random, never
+# shape="circle" (reserved for a real person avatar).
+STATUS_TILES = {
+    "sent": ("gray", "SendDiagonal"),
+    "in_progress": ("yellow", "Hourglass"),
+    "completed": ("green", "Check"),
+    "error": ("red", "WarningTriangle"),
+}
+
+
+def status_tile(status_key, label=None):
+    """A status-coded Thumbnail tile (COMPOSITION.md §13a) — always square, always
+    paired with a state-matching icon, colour fixed per state from STATUS_TILES.
+    Never use for entity identity (person/customer) — that's thumb() + label_color()."""
+    color, icon_name = STATUS_TILES[status_key]
+    return node("ThumbnailRoot", {"aria-label": label or status_key, "shape": "square", "color": color}, [
+        node("ThumbnailFallback", None, [icon(icon_name, "sm")]),
+    ])
+
+
+def cover_image(src, alt, width=None, height=320, radius="var(--sk-radius-xl)"):
+    """A content image — a cover photo/hero image/inline picture that's part of the
+    content itself, at its own real (often non-square) dimensions. Never `thumb()`/
+    `ThumbnailRoot`, which is a fixed-size square/circle identity tile and will
+    force-crop anything else (COMPOSITION.md §10, Thumbnail.meta.ts's don't-list).
+    There's no Image/Media component yet (README's "Next candidates") — this plain
+    `Stack` + `background-image`/`cover` is the sanctioned recipe until one exists."""
+    style = {
+        "backgroundImage": f"url({src})",
+        "backgroundSize": "cover",
+        "backgroundPosition": "center",
+        "borderRadius": radius,
+        "height": height,
+        "flexShrink": 0,
+    }
+    if width:
+        style["width"] = width
+    else:
+        style["alignSelf"] = "stretch"
+    return node("Stack", {"aria-label": alt, "role": "img", "style": style}, None)
+
+
+def icon_tile(icon_name, size=40):
+    """A decorative circular icon tile with no image/logo/avatar concept behind it
+    (COMPOSITION.md §5, e.g. the Dashboard's knowledge-base cards) — a plain Stack,
+    never `thumb()`/`ThumbnailRoot`, which Thumbnail.meta.ts's don't-list reserves
+    for a real client/brand logo or person avatar slot."""
+    return stack("row", "center", "center", children=[icon(icon_name, "lg")], width=size, height=size,
+                 borderRadius="var(--sk-radius-full)", background="var(--sk-color-accent)", flexShrink=0)
 
 
 def button(label, variant="ghost", size="md", leading=None, trailing=None, **extra):

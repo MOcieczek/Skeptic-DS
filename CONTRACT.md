@@ -159,6 +159,17 @@ top of the structural `parts`/`props`/`componentTokens` each component's own
 `.meta.ts` already states. Add this file to a Brand Canvas integration's
 reading list alongside this one.
 
+**Before building any screen, check `visual-references/` first** — real,
+running example screens (plus the Python specs/scripts that generate them)
+built from this exact system, indexed in `visual-references/README.md` by
+which `COMPOSITION.md` organism each one demonstrates. A concrete, verified
+example is a far more reliable starting point than deriving a composition
+from `COMPOSITION.md`'s prose alone, even when a section there already
+describes the pattern in words — prose leaves room to improvise exactly the
+details (which component, what shape/color, what width) that make generated
+output drift from this system's real look. Only fall back to the prose rules
+when no reference covers what you're building.
+
 ## Versioning
 
 Skeptic DS follows semver with Conventional Commits. A change to any section

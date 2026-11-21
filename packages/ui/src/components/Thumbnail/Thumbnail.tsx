@@ -20,12 +20,20 @@ export type ThumbnailRootProps = React.ComponentProps<typeof BaseAvatar.Root> & 
   /** @default "square" */
   shape?: ThumbnailShape;
   /**
-   * Fill colour for a fallback (initials/icon) tile that stands for a person,
-   * company or other entity with no inherent brand colour of its own — never
-   * for a thumbnail showing a real image, and never implying status. Omit it
-   * for the neutral default; when set, pick one of the 8 tag colours (not
-   * `gray`) pseudo-randomly per entity, kept stable per entity (e.g. hashed
-   * from its name/id) rather than reassigned on every render.
+   * Fill colour for a fallback (initials/icon) tile — never for a thumbnail
+   * showing a real image (COMPOSITION.md §13). Two distinct, legitimate uses,
+   * never mixed on the same tile:
+   * (1) Entity identity — a person/company/other entity with no inherent
+   *     brand colour of its own: pick one of the 8 tag colours (not `gray`)
+   *     pseudo-randomly per entity, kept stable (e.g. hashed from its
+   *     name/id) rather than reassigned on every render. Never implies
+   *     status here.
+   * (2) A status tile — a deliberate, fixed colour-to-state mapping (e.g.
+   *     gray=Sent, yellow=In progress, green=Completed) paired with a
+   *     matching icon, `shape="square"` only (never `circle`, reserved for
+   *     a real person avatar) — see COMPOSITION.md §13a for the convention
+   *     and icon vocabulary.
+   * Omit `color` for the neutral default.
    */
   color?: ThumbnailColor;
 };
