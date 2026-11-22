@@ -578,6 +578,33 @@ confirmed directly against the fuller `182:47482`/`103:64248` frames:
 | Width cap | 480px | 608px |
 | Title token | `body-lg-medium` | `headline-medium` |
 
+### `Panel` — persistent, non-Dialog chrome
+
+`Drawer variant="floating"` and `Panel` share a visual weight — `radius-xl`,
+`shadow-level-2`, no backdrop — but answer different questions. `Drawer` is
+still a Dialog underneath: it has a trigger, real open/close state, and
+(even with no backdrop) Escape/focus-trap semantics that follow from being
+a Dialog. `Panel` has none of that — it's a plain styled container, the
+same architectural tier as `Card`, that renders for as long as its parent
+renders it. Reach for it for chrome meant to persist alongside the content
+it floats over rather than appear and disappear like an overlay: an
+inspector, a layers list, a component picker on a canvas-style tool. It has
+no opinion on its own position — inset it from a positioned wrapper the
+consumer controls, the same way `Drawer`'s floating variant is inset
+`--sk-space-6` from the viewport, or anchor it inside a canvas's own
+coordinate space.
+
+### `Toolbar` — a floating pill of actions
+
+A compact companion to `Panel` for the same canvas-chrome use case: a pill
+(`radius-full`, `shadow-level-2`) holding icon-only `Button`s in a row.
+Group related actions together and separate unrelated groups with the
+existing `Separator orientation="vertical"` — it already renders correctly
+as a divider inside a flex row (`align-self: stretch` fills the row's
+height) with no changes needed, so `Toolbar` doesn't invent its own
+separator part. Like `Panel`, it has no position of its own; a consumer
+typically fixes it to the bottom-center of a canvas.
+
 ## 10. Content
 
 `Organisms / Content. Edit mode` / `. View mode` aren't overlays — they're

@@ -100,12 +100,14 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Image`                              | plain `<img>` (`useRender`)        | A content image at its own real, often non-square dimensions — a cover photo, hero image, inline picture. `alt` is required. `fit`: `cover` (default) \| `contain`. `radius`: `none` \| `md` \| `lg` \| `xl` (default) \| `xxl` \| `full`. Size it through its parent (a wrapping `Stack`/`div` with a fixed height/width); distinct from `Thumbnail`'s fixed-size square/circle identity tile — see `COMPOSITION.md` §10. |
 | `Progress`                           | Base UI `Progress`                 | `.Root/.Track/.Indicator/.Label/.Value`. `variant`: `linear` (default, compose `Track`>`Indicator` like Base UI's own anatomy) \| `circular` (a self-contained percentage ring — pass just `value`). `size`: `sm` \| `md` \| `lg` \| `xl`. `value={null}` for indeterminate. Closes the gap where `Dropzone`'s uploading state was documented (`COMPOSITION.md` §10) as "a circular percentage ring" but only ever rendered plain text — `Dropzone.FileItem` now uses `Progress variant="circular"`. |
 | `Menu`                               | Base UI `Menu`                     | `.Root/.Trigger/.Portal/.Positioner/.Popup/.Item/.Separator/.RadioGroup/.RadioItem/.RadioItemIndicator`. A small dropdown of actions or a single-select list (account/workspace switcher) anchored to its trigger. Compose `Trigger` with a real `Button` via `render`, same as `Popover.Trigger`. Closes the gap COMPOSITION.md §2 flagged from Figma node `1:4598`. |
+| `Panel`                              | plain element (`useRender`)        | A floating surface with `Drawer`'s `floating` variant's exact visual weight (`radius-xl`, `shadow-level-2`) but none of Dialog's machinery — no trigger, no open/close state, no backdrop. For chrome that stays open alongside a canvas (an inspector, a layers list) rather than appearing/disappearing like an overlay. Positioning is the consumer's job, same as `Card`. |
+| `Toolbar`                            | plain element (`useRender`)        | A floating pill (`radius-full`, `shadow-level-2`) of icon-only `Button`s; separate unrelated groups with the existing `Separator orientation="vertical"` rather than a new part. Positioning is the consumer's job, same as `Panel`. |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
 Checkbox, Select, Toast, etc.) land in Phase 2/3; `Tabs`,
 `Chip`, `Search`, `TextField`, `RichTextarea`, `DatePicker`, `Dropzone`,
 `Toast`, `Modal`, `Popover`, `Drawer`, `Thumbnail`, `Card`, `Image`,
-`Progress` and `Menu` have already landed,
+`Progress`, `Menu`, `Panel` and `Toolbar` have already landed,
 built to match the Figma source file atom-for-atom. See `COMPOSITION.md` for how the
 overlay components assemble into the Figma `Organisms` patterns (Header,
 Dashboard, List, Modal/Popover, Drawer) as well as general screen-composition

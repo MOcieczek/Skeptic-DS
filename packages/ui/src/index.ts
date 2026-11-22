@@ -211,6 +211,12 @@ export type {
   MenuRadioItemIndicatorProps,
 } from "./components/Menu/Menu.js";
 
+export { Panel } from "./components/Panel/Panel.js";
+export type { PanelProps } from "./components/Panel/Panel.js";
+
+export { Toolbar } from "./components/Toolbar/Toolbar.js";
+export type { ToolbarProps } from "./components/Toolbar/Toolbar.js";
+
 export { Toast, useToastManager, createToastManager } from "./components/Toast/Toast.js";
 export type {
   ToastProviderProps,
