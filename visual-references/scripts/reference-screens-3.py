@@ -145,7 +145,7 @@ def drawer_edge():
         "frame": {"width": 1280, "height": 800},
         "root": node("DrawerRoot", {"defaultOpen": True, "modal": False, "disablePointerDismissal": True}, [
             behind_dashboard(),
-            node("DrawerPortal", {"container": {"$frame": True}}, [node("DrawerBackdrop"), popup]),
+            node("DrawerPortal", {"container": {"$frame": True}}, [popup]),
         ]),
     }
 

@@ -8,7 +8,7 @@
   border: 1px solid var(--sk-color-border-subtle);
   border-radius: var(--sk-radius-full);
   background-color: transparent;
-  color: var(--sk-color-fg-muted);
+  color: var(--sk-color-fg-secondary);
   font-size: var(--sk-font-size-md);
   line-height: var(--sk-line-height-relaxed);
   cursor: default;

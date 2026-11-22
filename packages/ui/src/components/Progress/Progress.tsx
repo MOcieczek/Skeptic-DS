@@ -7,6 +7,13 @@ export type ProgressVariant = "linear" | "circular";
 /** Ring diameter for `variant="circular"`; track thickness for `variant="linear"`. Same four steps as `Thumbnail`'s size scale (24/32/40/56px). */
 export type ProgressSize = "sm" | "md" | "lg" | "xl";
 
+/** Ring diameter in px — mirrors `--sk-space-8/9/10/(10+6)` (24/32/40/56),
+ * same as `.Ring`'s CSS sizing. SVG geometry (the circle's `r`, `viewBox`)
+ * needs real numbers, same reasoning as Button.module.css's per-size px. */
+const RING_PX: Record<ProgressSize, number> = { sm: 24, md: 32, lg: 40, xl: 56 };
+/** Ring stroke thickness in px — mirrors `--sk-space-1/2/2/3` (2/4/4/6). */
+const RING_STROKE_PX: Record<ProgressSize, number> = { sm: 2, md: 4, lg: 4, xl: 6 };
+
 export type ProgressRootProps = Omit<React.ComponentProps<typeof BaseProgress.Root>, "children"> & {
   /** @default "linear" */
   variant?: ProgressVariant;
@@ -43,6 +50,11 @@ const ProgressRoot = React.forwardRef<React.ElementRef<typeof BaseProgress.Root>
 
     if (variant === "circular") {
       const pct = toPercent(value, min, max);
+      const box = RING_PX[size];
+      const stroke = RING_STROKE_PX[size];
+      const radius = (box - stroke) / 2;
+      const circumference = 2 * Math.PI * radius;
+      const dashOffset = circumference * (1 - (pct ?? 25) / 100);
       return (
         <BaseProgress.Root
           ref={ref}
@@ -51,11 +63,33 @@ const ProgressRoot = React.forwardRef<React.ElementRef<typeof BaseProgress.Root>
           max={max}
           {...mergeProps(defaultProps, otherProps)}
         >
-          <div
-            className={styles.Ring}
-            data-slot="progress-ring"
-            style={{ "--sk-progress-pct": pct ?? 25 } as React.CSSProperties}
-          >
+          <div className={styles.Ring} data-slot="progress-ring">
+            <svg
+              className={styles.RingSvg}
+              width="100%"
+              height="100%"
+              viewBox={`0 0 ${box} ${box}`}
+              aria-hidden="true"
+            >
+              <circle
+                className={styles.RingTrack}
+                cx={box / 2}
+                cy={box / 2}
+                r={radius}
+                strokeWidth={stroke}
+              />
+              <circle
+                className={styles.RingIndicator}
+                cx={box / 2}
+                cy={box / 2}
+                r={radius}
+                strokeWidth={stroke}
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={dashOffset}
+                transform={`rotate(-90 ${box / 2} ${box / 2})`}
+              />
+            </svg>
             <div className={styles.Center} data-slot="progress-center">
               {children ?? <BaseProgress.Value className={styles.Value} data-slot="progress-value" />}
             </div>

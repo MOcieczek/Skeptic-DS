@@ -735,28 +735,25 @@
                             },
                             "children": [
                               {
-                                "component": "Stack",
+                                "component": "ThumbnailRoot",
                                 "props": {
-                                  "direction": "row",
-                                  "align": "center",
-                                  "justify": "center",
-                                  "style": {
-                                    "width": 40,
-                                    "height": 40,
-                                    "borderRadius": "var(--sk-radius-full)",
-                                    "background": "var(--sk-color-accent)",
-                                    "flexShrink": 0
-                                  }
+                                  "aria-label": "Archive",
+                                  "color": "blue"
                                 },
                                 "children": [
                                   {
-                                    "component": "Icon",
-                                    "props": {
-                                      "size": "lg"
-                                    },
+                                    "component": "ThumbnailFallback",
                                     "children": [
                                       {
-                                        "component": "icon:Archive"
+                                        "component": "Icon",
+                                        "props": {
+                                          "size": "md"
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "icon:Archive"
+                                          }
+                                        ]
                                       }
                                     ]
                                   }
@@ -795,28 +792,25 @@
                             },
                             "children": [
                               {
-                                "component": "Stack",
+                                "component": "ThumbnailRoot",
                                 "props": {
-                                  "direction": "row",
-                                  "align": "center",
-                                  "justify": "center",
-                                  "style": {
-                                    "width": 40,
-                                    "height": 40,
-                                    "borderRadius": "var(--sk-radius-full)",
-                                    "background": "var(--sk-color-accent)",
-                                    "flexShrink": 0
-                                  }
+                                  "aria-label": "Archive",
+                                  "color": "blue"
                                 },
                                 "children": [
                                   {
-                                    "component": "Icon",
-                                    "props": {
-                                      "size": "lg"
-                                    },
+                                    "component": "ThumbnailFallback",
                                     "children": [
                                       {
-                                        "component": "icon:Archive"
+                                        "component": "Icon",
+                                        "props": {
+                                          "size": "md"
+                                        },
+                                        "children": [
+                                          {
+                                            "component": "icon:Archive"
+                                          }
+                                        ]
                                       }
                                     ]
                                   }

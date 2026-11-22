@@ -138,13 +138,12 @@ def cover_image(src, alt, width=None, height=320, radius="xl"):
     ])
 
 
-def icon_tile(icon_name, size=40):
-    """A decorative circular icon tile with no image/logo/avatar concept behind it
-    (COMPOSITION.md §5, e.g. the Dashboard's knowledge-base cards) — a plain Stack,
-    never `thumb()`/`ThumbnailRoot`, which Thumbnail.meta.ts's don't-list reserves
-    for a real client/brand logo or person avatar slot."""
-    return stack("row", "center", "center", children=[icon(icon_name, "lg")], width=size, height=size,
-                 borderRadius="var(--sk-radius-full)", background="var(--sk-color-accent)", flexShrink=0)
+def icon_tile(icon_name, label="", color="blue"):
+    """A decorative icon tile with no image/logo/avatar concept behind it
+    (COMPOSITION.md §5, e.g. the Dashboard's knowledge-base cards) — `thumb()`/
+    `ThumbnailRoot`, default `shape="square"` (never circle, reserved for a
+    person avatar) with a fallback `color` since there's no real image."""
+    return thumb(label or icon_name, icon(icon_name, "md"), color=color)
 
 
 def button(label, variant="ghost", size="md", leading=None, trailing=None, **extra):

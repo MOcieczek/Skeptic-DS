@@ -38,19 +38,29 @@
   color: var(--sk-color-fg-muted);
 }
 
-/* Circular — a ring drawn with a conic-gradient, punched into a donut with a
-   radial-gradient mask (COMPOSITION.md §10 Dropzone gap: "a circular
-   percentage ring"). */
+/* Circular — an SVG ring (stroke-dasharray/-offset), rounded line cap on the
+   filled arc so it matches the linear indicator's rounded ends (COMPOSITION.md
+   §10 Dropzone gap: "a circular percentage ring"). */
 .Ring {
   position: relative;
-  border-radius: var(--sk-radius-full);
-  background-image: conic-gradient(
-    var(--sk-color-fg) calc(var(--sk-progress-pct) * 3.6deg),
-    var(--sk-color-border-subtle) 0deg
-  );
 }
 .Progress[data-indeterminate] .Ring {
   animation: sk-progress-spin 1s linear infinite;
+}
+
+.RingSvg {
+  display: block;
+}
+
+.RingTrack {
+  fill: none;
+  stroke: var(--sk-color-border-subtle);
+}
+
+.RingIndicator {
+  fill: none;
+  stroke: var(--sk-color-fg);
+  transition: stroke-dashoffset var(--sk-motion-duration-moderate) var(--sk-motion-easing-standard);
 }
 
 .Center {
@@ -68,20 +78,9 @@
 }
 
 .Progress[data-variant="circular"][data-size="sm"] .Ring { width: var(--sk-space-8); height: var(--sk-space-8); }
-.Progress[data-variant="circular"][data-size="sm"] .Ring::after { inset: var(--sk-space-1); }
 .Progress[data-variant="circular"][data-size="md"] .Ring { width: var(--sk-space-9); height: var(--sk-space-9); }
-.Progress[data-variant="circular"][data-size="md"] .Ring::after { inset: var(--sk-space-2); }
 .Progress[data-variant="circular"][data-size="lg"] .Ring { width: var(--sk-space-10); height: var(--sk-space-10); }
-.Progress[data-variant="circular"][data-size="lg"] .Ring::after { inset: var(--sk-space-2); }
 .Progress[data-variant="circular"][data-size="xl"] .Ring { width: calc(var(--sk-space-10) + var(--sk-space-6)); height: calc(var(--sk-space-10) + var(--sk-space-6)); }
-.Progress[data-variant="circular"][data-size="xl"] .Ring::after { inset: var(--sk-space-3); }
-
-.Ring::after {
-  content: "";
-  position: absolute;
-  border-radius: inherit;
-  background-color: var(--sk-color-surface);
-}
 
 @keyframes sk-progress-spin {
   to { transform: rotate(360deg); }

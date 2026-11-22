@@ -5,8 +5,8 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--sk-space-2);
-  padding: var(--sk-space-2);
+  gap: var(--sk-space-3);
+  padding: var(--sk-space-4);
   background-color: var(--sk-color-surface);
   border-radius: var(--sk-radius-full);
   box-shadow: var(--sk-shadow-level-2);

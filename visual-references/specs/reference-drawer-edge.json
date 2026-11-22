@@ -566,9 +566,6 @@
         },
         "children": [
           {
-            "component": "DrawerBackdrop"
-          },
-          {
             "component": "DrawerPopup",
             "props": {
               "aria-labelledby": "settings-title"

@@ -8,9 +8,6 @@ export function Default() {
         <Tabs.Tab value="projects">Projects</Tabs.Tab>
         <Tabs.Tab value="account">Account</Tabs.Tab>
       </Tabs.List>
-      <Tabs.Panel value="overview">Workspace stats and activity.</Tabs.Panel>
-      <Tabs.Panel value="projects">Milestones and deadlines.</Tabs.Panel>
-      <Tabs.Panel value="account">Profile and preferences.</Tabs.Panel>
     </Tabs.Root>
   );
 }
@@ -25,9 +22,6 @@ export function WithDisabledTab() {
         </Tabs.Tab>
         <Tabs.Tab value="account">Account</Tabs.Tab>
       </Tabs.List>
-      <Tabs.Panel value="overview">Workspace stats and activity.</Tabs.Panel>
-      <Tabs.Panel value="projects">Milestones and deadlines.</Tabs.Panel>
-      <Tabs.Panel value="account">Profile and preferences.</Tabs.Panel>
     </Tabs.Root>
   );
 }

@@ -3,28 +3,23 @@ import { Archive } from "iconoir-react";
 import { Card } from "./Card.js";
 import { Stack } from "../Stack/Stack.js";
 import { Icon } from "../Icon/Icon.js";
+import { Thumbnail } from "../Thumbnail/Thumbnail.js";
 import { Heading } from "../Heading/Heading.js";
 import { Text } from "../Text/Text.js";
 
 export function Default() {
   return (
     <Card style={{ width: 280 }}>
-      <Stack
-        direction="row"
-        align="center"
-        justify="center"
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: "var(--sk-radius-full)",
-          background: "var(--sk-color-accent)",
-          flexShrink: 0,
-        }}
-      >
-        <Icon size="lg">
-          <Archive />
-        </Icon>
-      </Stack>
+      {/* An icon tile is never `shape="circle"` — that's reserved for a real
+          person avatar (see Thumbnail.meta.ts) — so this stays the default
+          `square`, coloured since it's a fallback tile, not a real image. */}
+      <Thumbnail.Root color="blue" aria-label="Knowledge base">
+        <Thumbnail.Fallback>
+          <Icon size="md">
+            <Archive />
+          </Icon>
+        </Thumbnail.Fallback>
+      </Thumbnail.Root>
       <Stack gap="1">
         <Heading level={3} size={4}>
           Knowledge base

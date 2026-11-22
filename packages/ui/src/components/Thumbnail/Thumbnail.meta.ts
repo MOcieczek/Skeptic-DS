@@ -38,7 +38,7 @@ export const meta: ComponentMeta = {
     ],
     dont: [
       "Don't use a raw Base UI Avatar.Root in product code — this already provides sizing, shape and token-based styling.",
-      "Don't reach for Thumbnail for a decorative icon-only tile with no image concept (e.g. the Dashboard's circular icon cards, §5) — that's a plain Stack with a centered Icon.",
+      "Don't hand-roll a Stack + centered Icon for a decorative icon tile (e.g. a Card's leading icon, §5/§9) — that's exactly Thumbnail's fallback-tile case: shape=\"square\" (never circle, reserved for a person avatar), with color set since there's no real image.",
       "Don't set color on a Thumbnail that's actually showing an uploaded/real image — it's purely a fallback-tile fill.",
       "Don't let an entity-identity colour (pseudo-random per person/customer) double as a status signal, and don't make a status tile's colour pseudo-random — the two colour conventions (§13 identity vs §13a status) must stay visually and semantically distinct; never mix them on the same tile or in the same list.",
       "Don't reach for Thumbnail for a plain content image (a cover photo, hero image, inline picture) just because it has a real src — Thumbnail.Image is a fixed-size, fixed-shape (square/circle, sm/md/lg/xl) identity tile, not a generic image slot, and will force-crop anything with a different aspect ratio. Use Image instead — size it through its parent and let it fill that box via fit/radius (COMPOSITION.md §10).",

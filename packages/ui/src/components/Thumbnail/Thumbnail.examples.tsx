@@ -2,33 +2,35 @@ import { Building } from "iconoir-react";
 import { Thumbnail } from "./Thumbnail.js";
 import type { ThumbnailColor } from "./Thumbnail.js";
 
-// A tiny inline data URI so the image loads deterministically with no network access.
+// A tiny inline data URI so the image loads deterministically with no network
+// access — a two-tone pattern (not a flat swatch) so a loaded photo reads as
+// an actual picture rather than a blank color block.
 const LOGO =
-  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRkZDQzAwIi8+PC9zdmc+";
+  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRkZDQzAwIi8+PGNpcmNsZSBjeD0iMjgiIGN5PSIxMiIgcj0iMTAiIGZpbGw9IiNGRjk5MDAiLz48L3N2Zz4=";
 
+// Demonstrates the size scale against the fallback icon — no Image here, so
+// the icon itself stays visible at every size rather than being hidden by a
+// successfully-loaded photo (Base UI Avatar shows Image over Fallback once
+// it loads, same as a real client with no logo yet would look).
 export function Sizes() {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 16 }}>
       <Thumbnail.Root size="sm" aria-label="Skeptic">
-        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
       <Thumbnail.Root size="md" aria-label="Skeptic">
-        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
       <Thumbnail.Root size="lg" aria-label="Skeptic">
-        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
       <Thumbnail.Root size="xl" aria-label="Skeptic">
-        <Thumbnail.Image src={LOGO} alt="Skeptic" />
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
