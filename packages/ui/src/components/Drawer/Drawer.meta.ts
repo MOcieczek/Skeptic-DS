@@ -44,7 +44,6 @@ export const meta: ComponentMeta = {
   defaultSpec: {
     part: "Drawer.Root",
     children: [
-      { part: "Drawer.Trigger" },
       {
         part: "Drawer.Portal",
         children: [
