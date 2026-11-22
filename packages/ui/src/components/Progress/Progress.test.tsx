@@ -28,6 +28,22 @@ describe("Progress", () => {
     expect(el).toHaveAttribute("data-size", "md");
   });
 
+  it("omits the default percentage on the two smallest circular sizes (it doesn't fit)", () => {
+    render(<Progress.Root variant="circular" size="sm" value={48} aria-label="sm" />);
+    expect(screen.queryByText("48%")).not.toBeInTheDocument();
+    render(<Progress.Root variant="circular" size="md" value={48} aria-label="md" />);
+    expect(screen.queryByText("48%")).not.toBeInTheDocument();
+  });
+
+  it("still shows a custom center icon on the two smallest circular sizes", () => {
+    render(
+      <Progress.Root variant="circular" size="sm" value={100} aria-label="Done">
+        <span data-testid="done-icon">✓</span>
+      </Progress.Root>,
+    );
+    expect(screen.getByTestId("done-icon")).toBeInTheDocument();
+  });
+
   it("renders custom center content for a circular ring instead of the default percentage", () => {
     render(
       <Progress.Root variant="circular" value={100} aria-label="Done">

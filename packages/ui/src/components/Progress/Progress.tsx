@@ -91,7 +91,10 @@ const ProgressRoot = React.forwardRef<React.ElementRef<typeof BaseProgress.Root>
               />
             </svg>
             <div className={styles.Center} data-slot="progress-center">
-              {children ?? <BaseProgress.Value className={styles.Value} data-slot="progress-value" />}
+              {children ??
+                (size !== "sm" && size !== "md" ? (
+                  <BaseProgress.Value className={styles.Value} data-slot="progress-value" />
+                ) : null)}
             </div>
           </div>
         </BaseProgress.Root>
