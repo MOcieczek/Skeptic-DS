@@ -269,35 +269,44 @@ of many.
 Source: `96:19236` (a standalone templates list), reused verbatim inside the
 Dashboard (`96:16930`) and the Settings `edge` Drawer's team-members list
 (`166:46735`). This is the single most-reused composition in the whole
-system — don't invent a bespoke row layout per screen; compose this one from
-`Stack` + existing atoms. There's no dedicated `ListItem` component yet (see
-README's "Next candidates") — this is the recipe until one exists:
+system — don't invent a bespoke row layout per screen. A dedicated
+`ListItem` component now implements it (`ListItem.Root/.Content/.Title/
+.Subtitle/.Actions`) — reach for that instead of hand-composing `Stack` +
+atoms per screen:
 
-```
-List item (Stack, direction="row", align="center", gap="6")
-├─ Thumbnail.Root size="lg" (40px — the component's default)
-│  shape="square" (default) for a brand/template/logo tile
-│  shape="circle" for a person avatar — never mix the two for the same kind of entity
-├─ Text column (flex: 1 0 0)
-│  title   — body-lg-medium / fg
-│  subtitle — subhead / fg-muted
-│  (a status subtitle like "Active" pairs a small colored status icon with
-│   this same muted subhead text — color lives on the icon, never the text)
-└─ Actions (flush together, no gap — each ghost button already has its own
-    padding): secondary Button(s), a ghost icon Button, a trailing "···"
-    overflow Button
+```tsx
+<ListItem.Root>
+  <Thumbnail.Root size="lg" shape="square" aria-label="…" /* "circle" for a person avatar — never mix the two for the same kind of entity */>
+    <Thumbnail.Fallback>…</Thumbnail.Fallback>
+  </Thumbnail.Root>
+  <ListItem.Content>
+    <ListItem.Title>…</ListItem.Title>
+    <ListItem.Subtitle>
+      {/* plain muted Text, or an Icon + muted Text pair for a status line like
+          "Active" — color lives on the icon, never the text */}
+    </ListItem.Subtitle>
+  </ListItem.Content>
+  <ListItem.Actions>
+    {/* flush together, no gap — each ghost Button already has its own padding */}
+  </ListItem.Actions>
+</ListItem.Root>
 ```
 
-- Row padding: `--sk-space-5 --sk-space-6` (12px block / 16px inline).
-  `border-radius: --sk-radius-xl` — rows are individually rounded even
-  though they sit flush against their neighbors with no gap, so the radius
-  only shows once a background is applied.
+- `ListItem.Root`'s padding (`--sk-space-5 --sk-space-6`, 12px block / 16px
+  inline) and `border-radius: --sk-radius-xl` are baked in — rows are
+  individually rounded even though they sit flush against their neighbors
+  with no gap, so the radius only shows once the hover/selected background
+  is applied.
 - **No gap between stacked rows.** A row's own block padding is the only
-  vertical rhythm; this keeps a hover/selected fill flush against its
-  neighbors with no visible seam between rows.
-- Row background is transparent at rest, `--sk-color-bg-subtle` on hover —
-  and that's also when the trailing `Actions` cluster fades in (hidden until
-  hover in the source, to keep a resting row text-only).
+  vertical rhythm; render consecutive `ListItem.Root`s directly after each
+  other (no wrapping `Stack` gap) so a hover/selected fill stays flush
+  against its neighbors with no visible seam between rows.
+- `ListItem.Root`'s background is transparent at rest, `--sk-color-bg-subtle`
+  on hover/focus-within — and that's also when `ListItem.Actions` fades in
+  (hidden at rest, to keep a resting row text-only); this is built into the
+  component's own CSS, not something a caller sets up.
+- `ListItem.Title` always truncates to one line (ellipsis, never wrap) —
+  also built in (COMPOSITION.md §14).
 
 ## 7. Modal — internal layout
 
@@ -348,10 +357,10 @@ Phase row   (Stack, row, align="center", gap="3")
       └─ assignee Thumbnail (circle, sm)
 ```
 
-There's no dedicated tree/checklist component yet (same gap as `ListItem`,
-README's "Next candidates") — compose it from `Stack` rows, reusing the List
-recipe (§6) for each row and just indenting + reducing weight for the nested
-level, rather than inventing a second row shape.
+There's no dedicated tree/checklist component yet (README's "Next
+candidates") — compose it from `ListItem` rows (§6) for each row and just
+indenting + reducing weight for the nested level, rather than inventing a
+second row shape.
 
 A Modal footer doesn't have to be the right-aligned Cancel/Confirm pair the
 code sample above shows — this Modal's footer is a left-aligned action

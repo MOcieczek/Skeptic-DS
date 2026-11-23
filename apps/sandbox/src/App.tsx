@@ -8,7 +8,9 @@ import {
   Calendar,
   Check,
   InfoCircle,
+  MoreVert,
   NavArrowDown,
+  PlaySolid,
   User,
   Xmark,
 } from "iconoir-react";
@@ -25,6 +27,7 @@ import {
   Form,
   Heading,
   Icon,
+  ListItem,
   Modal,
   Popover,
   Radio,
@@ -175,6 +178,54 @@ export function App() {
               </Icon>
             </Thumbnail.Fallback>
           </Thumbnail.Root>
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          List item
+        </Heading>
+
+        <Stack gap="0" style={{ maxWidth: 420 }}>
+          <ListItem.Root>
+            <Thumbnail.Root shape="square" color="blue" aria-label="Passport Ltd">
+              <Thumbnail.Fallback>P</Thumbnail.Fallback>
+            </Thumbnail.Root>
+            <ListItem.Content>
+              <ListItem.Title>Onboarding plan for Passport Ltd</ListItem.Title>
+              <ListItem.Subtitle>
+                <Icon size="sm" style={{ color: "var(--sk-color-fg)" }}>
+                  <PlaySolid />
+                </Icon>
+                <Text size="md" variant="muted">
+                  Active
+                </Text>
+              </ListItem.Subtitle>
+            </ListItem.Content>
+            <ListItem.Actions>
+              <Button variant="ghost" size="sm">
+                Open in Hubspot
+              </Button>
+              <Button icon label="More actions" variant="ghost" size="sm">
+                <Icon size="sm">
+                  <MoreVert />
+                </Icon>
+              </Button>
+            </ListItem.Actions>
+          </ListItem.Root>
+          <ListItem.Root>
+            <Thumbnail.Root shape="square" color="teal" aria-label="Harbor & Finch">
+              <Thumbnail.Fallback>H</Thumbnail.Fallback>
+            </Thumbnail.Root>
+            <ListItem.Content>
+              <ListItem.Title>Renewal plan for Harbor &amp; Finch</ListItem.Title>
+              <ListItem.Subtitle>
+                <Text size="md" variant="muted">
+                  Last used: Yesterday
+                </Text>
+              </ListItem.Subtitle>
+            </ListItem.Content>
+          </ListItem.Root>
         </Stack>
 
         <Separator orientation="horizontal" />

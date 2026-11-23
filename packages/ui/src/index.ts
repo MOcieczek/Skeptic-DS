@@ -180,6 +180,15 @@ export type {
   ThumbnailColor,
 } from "./components/Thumbnail/Thumbnail.js";
 
+export { ListItem } from "./components/ListItem/ListItem.js";
+export type {
+  ListItemRootProps,
+  ListItemContentProps,
+  ListItemTitleProps,
+  ListItemSubtitleProps,
+  ListItemActionsProps,
+} from "./components/ListItem/ListItem.js";
+
 export { Card } from "./components/Card/Card.js";
 export type { CardProps, CardRadius } from "./components/Card/Card.js";
 

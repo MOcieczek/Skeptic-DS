@@ -102,12 +102,13 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Menu`                               | Base UI `Menu`                     | `.Root/.Trigger/.Portal/.Positioner/.Popup/.Item/.Separator/.RadioGroup/.RadioItem/.RadioItemIndicator`. A small dropdown of actions or a single-select list (account/workspace switcher) anchored to its trigger. Compose `Trigger` with a real `Button` via `render`, same as `Popover.Trigger`. Closes the gap COMPOSITION.md §2 flagged from Figma node `1:4598`. |
 | `Panel`                              | plain element (`useRender`)        | A floating surface with `Drawer`'s `floating` variant's exact visual weight (`radius-xl`, `shadow-level-2`) but none of Dialog's machinery — no trigger, no open/close state, no backdrop. For chrome that stays open alongside a canvas (an inspector, a layers list) rather than appearing/disappearing like an overlay. Positioning is the consumer's job, same as `Card`. |
 | `Toolbar`                            | plain element (`useRender`)        | A floating pill (`radius-full`, `shadow-level-2`) of icon-only `Button`s; separate unrelated groups with the existing `Separator orientation="vertical"` rather than a new part. Positioning is the consumer's job, same as `Panel`. |
+| `ListItem`                           | plain element (`useRender`)        | `.Root/.Content/.Title/.Subtitle/.Actions`. The system's most-reused row layout (`COMPOSITION.md` §6): a leading `Thumbnail` (not wrapped — drop one in directly), a truncated one-line title + muted subtitle column, and a trailing `Actions` cluster hidden until the row is hovered/focused. Promotes what was previously a hand-composed `Stack` recipe into a real component. |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
 Checkbox, Select, Toast, etc.) land in Phase 2/3; `Tabs`,
 `Chip`, `Search`, `TextField`, `RichTextarea`, `DatePicker`, `Dropzone`,
 `Toast`, `Modal`, `Popover`, `Drawer`, `Thumbnail`, `Card`, `Image`,
-`Progress`, `Menu`, `Panel` and `Toolbar` have already landed,
+`Progress`, `Menu`, `Panel`, `Toolbar` and `ListItem` have already landed,
 built to match the Figma source file atom-for-atom. See `COMPOSITION.md` for how the
 overlay components assemble into the Figma `Organisms` patterns (Header,
 Dashboard, List, Modal/Popover, Drawer) as well as general screen-composition
