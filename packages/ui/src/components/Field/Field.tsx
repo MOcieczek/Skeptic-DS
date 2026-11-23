@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Field as BaseField } from "@base-ui/react/field";
 import { mergeProps } from "@base-ui/react/merge-props";

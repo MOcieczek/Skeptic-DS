@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Bold, Code, Italic, Link, List, NumberedListLeft, Quote, Strikethrough, Underline } from "iconoir-react";
 import { Button } from "../Button/Button.js";

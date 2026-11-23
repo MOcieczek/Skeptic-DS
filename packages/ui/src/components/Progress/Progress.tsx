@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { mergeProps } from "@base-ui/react/merge-props";

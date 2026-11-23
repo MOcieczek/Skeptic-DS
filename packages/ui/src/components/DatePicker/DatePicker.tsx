@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { NavArrowLeft, NavArrowRight } from "iconoir-react";
 import { Button } from "../Button/Button.js";

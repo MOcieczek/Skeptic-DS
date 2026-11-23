@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { mergeProps } from "@base-ui/react/merge-props";

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Form as BaseForm } from "@base-ui/react/form";
 import { mergeProps } from "@base-ui/react/merge-props";

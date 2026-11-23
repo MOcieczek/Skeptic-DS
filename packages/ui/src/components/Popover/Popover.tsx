@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { mergeProps } from "@base-ui/react/merge-props";

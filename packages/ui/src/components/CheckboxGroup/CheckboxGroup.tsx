@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
 import { mergeProps } from "@base-ui/react/merge-props";
