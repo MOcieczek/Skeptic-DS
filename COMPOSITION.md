@@ -282,10 +282,16 @@ atoms per screen:
   <ListItem.Content>
     <ListItem.Title>…</ListItem.Title>
     <ListItem.Subtitle>
-      {/* plain muted Text, or an Icon + muted Text pair for a status line like
-          "Active" — color lives on the icon, never the text */}
+      {/* plain muted Text, an Icon + muted Text pair for a status line like
+          "Active" (color lives on the icon, never the text), or
+          ListItem.Details for more than one fact on the line — see below */}
     </ListItem.Subtitle>
   </ListItem.Content>
+  <ListItem.Trailing>
+    {/* optional — persistent content, visible at rest: a thumbnail or two, a
+        Badge, a count, a plain Button. Not for a hover-only action; that's
+        ListItem.Actions below */}
+  </ListItem.Trailing>
   <ListItem.Actions>
     {/* flush together, no gap — each ghost Button already has its own padding */}
   </ListItem.Actions>
@@ -297,6 +303,18 @@ atoms per screen:
   individually rounded even though they sit flush against their neighbors
   with no gap, so the radius only shows once the hover/selected background
   is applied.
+- **Row content aligns with the surrounding page at rest; only the hover
+  fill is wider.** `ListItem.Root` cancels its own inline padding with an
+  equal negative margin (`margin: 0 calc(-1 * --sk-space-6)`), so a list's
+  title/trailing text lines up with a heading or field above/below it — the
+  row's padded box only becomes visible again as the hover/focus-within
+  fill, which then runs `--sk-space-6` past the surrounding content on each
+  side. This needs the parent to provide at least `--sk-space-6` of real
+  inline room around the list (every page/Modal/Drawer content area in this
+  system already does); a tighter container — `Popover.Popup`'s own
+  `--sk-space-2` padding (§8) — will clip the fill or cause horizontal
+  scroll, so don't drop a bare `ListItem` straight into one of those; keep
+  using §8's own smaller, non-bleeding nested-row padding there instead.
 - **No gap between stacked rows.** A row's own block padding is the only
   vertical rhythm; render consecutive `ListItem.Root`s directly after each
   other (no wrapping `Stack` gap) so a hover/selected fill stays flush
@@ -307,6 +325,33 @@ atoms per screen:
   component's own CSS, not something a caller sets up.
 - `ListItem.Title` always truncates to one line (ellipsis, never wrap) —
   also built in (COMPOSITION.md §14).
+- **More than one small grey fact on the line** — a client name, a
+  timestamp, a count — goes inside `ListItem.Details`, one child per fact:
+  ```tsx
+  <ListItem.Subtitle>
+    <ListItem.Details>
+      <Text size="md" variant="muted">Acme Corp</Text>
+      <Text size="md" variant="muted">2 hours ago</Text>
+    </ListItem.Details>
+  </ListItem.Subtitle>
+  ```
+  `ListItem.Details` inserts a muted middle dot between its children
+  automatically ("Acme Corp · 2 hours ago") — the same join the
+  reference-screens generator already does with its own `muted()` helper
+  (`visual-references/scripts/helpers.py`). Give each fact its own element;
+  two bare strings side by side in JSX collapse into a single child before
+  React sees them, so there'd be nothing to put a dot between.
+- **The grey detail line can sit above the title instead of below it** —
+  render `ListItem.Subtitle` before `ListItem.Title` inside
+  `ListItem.Content`; nothing else about either part changes, since
+  `ListItem.Content` is a plain flex column with no fixed child order.
+- **`ListItem.Trailing` holds anything that should stay visible at rest** —
+  a thumbnail or two, a `Badge`, a count, a plain `Button` — as opposed to
+  `ListItem.Actions`, which is always hover/focus-only. It's a sibling of
+  `ListItem.Content`, after it; when a row has both, put `Trailing` before
+  `Actions` so the hover-reveal actions stay the rightmost thing. A row
+  doesn't need a leading `Thumbnail` to use it — `ListItem.Root`'s children
+  are all optional except `ListItem.Content`.
 
 ## 7. Modal — internal layout
 

@@ -226,6 +226,42 @@ export function App() {
               </ListItem.Subtitle>
             </ListItem.Content>
           </ListItem.Root>
+          <ListItem.Root>
+            <Thumbnail.Root shape="square" color="purple" aria-label="Acme Corp">
+              <Thumbnail.Fallback>A</Thumbnail.Fallback>
+            </Thumbnail.Root>
+            <ListItem.Content>
+              <ListItem.Subtitle>
+                <ListItem.Details>
+                  <Text size="md" variant="muted">
+                    Acme Corp
+                  </Text>
+                  <Text size="md" variant="muted">
+                    2 hours ago
+                  </Text>
+                </ListItem.Details>
+              </ListItem.Subtitle>
+              <ListItem.Title>Brief title</ListItem.Title>
+            </ListItem.Content>
+          </ListItem.Root>
+          <ListItem.Root>
+            <ListItem.Content>
+              <ListItem.Title>A hiring post</ListItem.Title>
+              <ListItem.Subtitle>
+                <Text size="md" variant="muted">
+                  Approved
+                </Text>
+              </ListItem.Subtitle>
+            </ListItem.Content>
+            <ListItem.Trailing>
+              <Thumbnail.Root shape="square" color="teal" aria-label="Brand A">
+                <Thumbnail.Fallback>A</Thumbnail.Fallback>
+              </Thumbnail.Root>
+              <Thumbnail.Root shape="square" color="blue" aria-label="Brand B">
+                <Thumbnail.Fallback>B</Thumbnail.Fallback>
+              </Thumbnail.Root>
+            </ListItem.Trailing>
+          </ListItem.Root>
         </Stack>
 
         <Separator orientation="horizontal" />

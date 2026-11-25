@@ -186,6 +186,8 @@ export type {
   ListItemContentProps,
   ListItemTitleProps,
   ListItemSubtitleProps,
+  ListItemDetailsProps,
+  ListItemTrailingProps,
   ListItemActionsProps,
 } from "./components/ListItem/ListItem.js";
 

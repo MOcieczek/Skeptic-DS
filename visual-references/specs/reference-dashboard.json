@@ -236,6 +236,7 @@
                           "style": {
                             "gap": "var(--sk-space-6)",
                             "padding": "var(--sk-space-5) var(--sk-space-6)",
+                            "margin": "0 calc(-1 * var(--sk-space-6))",
                             "boxSizing": "border-box"
                           }
                         },
@@ -385,6 +386,7 @@
                               "style": {
                                 "gap": "var(--sk-space-6)",
                                 "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                "margin": "0 calc(-1 * var(--sk-space-6))",
                                 "boxSizing": "border-box",
                                 "background": "var(--sk-color-bg-subtle)",
                                 "borderRadius": "var(--sk-radius-xl)"
@@ -515,6 +517,7 @@
                               "style": {
                                 "gap": "var(--sk-space-6)",
                                 "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                "margin": "0 calc(-1 * var(--sk-space-6))",
                                 "boxSizing": "border-box"
                               }
                             },
@@ -600,6 +603,7 @@
                               "style": {
                                 "gap": "var(--sk-space-6)",
                                 "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                "margin": "0 calc(-1 * var(--sk-space-6))",
                                 "boxSizing": "border-box"
                               }
                             },
@@ -936,6 +940,7 @@
                               "style": {
                                 "gap": "var(--sk-space-6)",
                                 "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                "margin": "0 calc(-1 * var(--sk-space-6))",
                                 "boxSizing": "border-box"
                               }
                             },
@@ -1037,6 +1042,7 @@
                               "style": {
                                 "gap": "var(--sk-space-6)",
                                 "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                "margin": "0 calc(-1 * var(--sk-space-6))",
                                 "boxSizing": "border-box",
                                 "background": "var(--sk-color-bg-subtle)",
                                 "borderRadius": "var(--sk-radius-xl)"
@@ -1205,6 +1211,7 @@
                               "style": {
                                 "gap": "var(--sk-space-6)",
                                 "padding": "var(--sk-space-5) var(--sk-space-6)",
+                                "margin": "0 calc(-1 * var(--sk-space-6))",
                                 "boxSizing": "border-box"
                               }
                             },

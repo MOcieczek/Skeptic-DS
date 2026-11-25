@@ -12,6 +12,7 @@ describe("ListItem", () => {
           <ListItem.Title data-testid="title">Onboarding plan for Passport Ltd</ListItem.Title>
           <ListItem.Subtitle data-testid="subtitle">Active</ListItem.Subtitle>
         </ListItem.Content>
+        <ListItem.Trailing data-testid="trailing">Trailing</ListItem.Trailing>
         <ListItem.Actions data-testid="actions">Actions</ListItem.Actions>
       </ListItem.Root>,
     );
@@ -19,7 +20,20 @@ describe("ListItem", () => {
     expect(screen.getByTestId("content")).toHaveAttribute("data-slot", "list-item-content");
     expect(screen.getByTestId("title")).toHaveAttribute("data-slot", "list-item-title");
     expect(screen.getByTestId("subtitle")).toHaveAttribute("data-slot", "list-item-subtitle");
+    expect(screen.getByTestId("trailing")).toHaveAttribute("data-slot", "list-item-trailing");
     expect(screen.getByTestId("actions")).toHaveAttribute("data-slot", "list-item-actions");
+  });
+
+  it("joins ListItem.Details children with a middle dot", () => {
+    render(
+      <ListItem.Details data-testid="details">
+        <span>Acme Corp</span>
+        <span>2 hours ago</span>
+      </ListItem.Details>,
+    );
+    const details = screen.getByTestId("details");
+    expect(details).toHaveAttribute("data-slot", "list-item-details");
+    expect(details).toHaveTextContent("Acme Corp·2 hours ago");
   });
 
   it("forwards a ref on Root", () => {

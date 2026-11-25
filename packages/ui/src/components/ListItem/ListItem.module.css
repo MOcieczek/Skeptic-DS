@@ -1,8 +1,18 @@
+/* The negative inline margin exactly cancels the inline padding, so the
+   row's own text/content lines up with whatever sits above/below it (a
+   heading, a field) at rest, and only the hover/focus fill — which spans
+   the full padded box — runs past that content on each side. Needs at
+   least --sk-space-6 of real inline room in the parent (the page/Modal/
+   Drawer content padding already provides this everywhere this component
+   is used today); a container with less (e.g. Popover.Popup's tight
+   --sk-space-2 padding) will clip the fill or scroll sideways — don't use
+   ListItem as-is there (see ListItem.meta.ts). */
 .Root {
   display: flex;
   align-items: center;
   gap: var(--sk-space-6);
   padding: var(--sk-space-5) var(--sk-space-6);
+  margin: 0 calc(-1 * var(--sk-space-6));
   box-sizing: border-box;
   border-radius: var(--sk-radius-xl);
   background-color: transparent;
@@ -38,6 +48,24 @@
   align-items: center;
   gap: var(--sk-space-3);
   color: var(--sk-color-fg-muted);
+}
+
+/* Lives inside .Subtitle — joins multiple facts with a muted dot, reusing
+   .Subtitle's own flex row and gap for the spacing around each dot. */
+.Details {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-3);
+  min-width: 0;
+}
+
+/* Unlike .Actions below, always visible — a thumbnail, a Badge, a count, a
+   plain Button that isn't a hover-reveal action. */
+.Trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-3);
+  flex-shrink: 0;
 }
 
 /* Flush together — each ghost Button already carries its own padding

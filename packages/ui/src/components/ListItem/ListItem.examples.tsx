@@ -58,6 +58,89 @@ export function Hover() {
   );
 }
 
+/** More than one small grey fact on the same line — ListItem.Details joins
+ * them with a muted middle dot automatically. */
+export function MultipleDetails() {
+  return (
+    <div style={{ width: 420 }}>
+      <ListItem.Root>
+        <Thumbnail.Root shape="square" color="purple" aria-label="Acme Corp">
+          <Thumbnail.Fallback>A</Thumbnail.Fallback>
+        </Thumbnail.Root>
+        <ListItem.Content>
+          <ListItem.Title>Brief title</ListItem.Title>
+          <ListItem.Subtitle>
+            <ListItem.Details>
+              <Text size="md" variant="muted">
+                Acme Corp
+              </Text>
+              <Text size="md" variant="muted">
+                2 hours ago
+              </Text>
+            </ListItem.Details>
+          </ListItem.Subtitle>
+        </ListItem.Content>
+      </ListItem.Root>
+    </div>
+  );
+}
+
+/** The same multi-fact details line, rendered above the title instead of
+ * below it — just ListItem.Subtitle before ListItem.Title inside
+ * ListItem.Content, no other change. */
+export function DetailsAboveTitle() {
+  return (
+    <div style={{ width: 420 }}>
+      <ListItem.Root>
+        <Thumbnail.Root shape="square" color="purple" aria-label="Acme Corp">
+          <Thumbnail.Fallback>A</Thumbnail.Fallback>
+        </Thumbnail.Root>
+        <ListItem.Content>
+          <ListItem.Subtitle>
+            <ListItem.Details>
+              <Text size="md" variant="muted">
+                Acme Corp
+              </Text>
+              <Text size="md" variant="muted">
+                2 hours ago
+              </Text>
+            </ListItem.Details>
+          </ListItem.Subtitle>
+          <ListItem.Title>Brief title</ListItem.Title>
+        </ListItem.Content>
+      </ListItem.Root>
+    </div>
+  );
+}
+
+/** Persistent trailing content — here, two reference thumbnails — that stays
+ * visible at rest, unlike the hover-only ListItem.Actions. No leading
+ * Thumbnail on this row; that part is always optional. */
+export function TrailingContent() {
+  return (
+    <div style={{ width: 420 }}>
+      <ListItem.Root>
+        <ListItem.Content>
+          <ListItem.Title>A hiring post</ListItem.Title>
+          <ListItem.Subtitle>
+            <Text size="md" variant="muted">
+              Approved
+            </Text>
+          </ListItem.Subtitle>
+        </ListItem.Content>
+        <ListItem.Trailing>
+          <Thumbnail.Root shape="square" color="teal" aria-label="Brand A">
+            <Thumbnail.Fallback>A</Thumbnail.Fallback>
+          </Thumbnail.Root>
+          <Thumbnail.Root shape="square" color="blue" aria-label="Brand B">
+            <Thumbnail.Fallback>B</Thumbnail.Fallback>
+          </Thumbnail.Root>
+        </ListItem.Trailing>
+      </ListItem.Root>
+    </div>
+  );
+}
+
 /** Rows stack directly against each other with no gap — a row's own block
  * padding is the only vertical rhythm (COMPOSITION.md §6). */
 export function StackedRows() {

@@ -172,7 +172,13 @@ def truncated(text_node):
 
 
 def list_row(thumbnail, title, subtitle, actions=None, selected=False):
-    style = {"gap": S(6), "padding": f"{S(5)} {S(6)}", "boxSizing": "border-box"}
+    # The negative inline margin cancels the row's own inline padding, so its text
+    # lines up with a heading/field above it at rest, and only the hover/selected
+    # fill (background, set below) runs past the content on each side
+    # (COMPOSITION.md §6). Needs >= S(6) of real inline room in the parent — true
+    # of every page/Modal/Drawer content area these reference screens use; don't
+    # reuse this helper inside Popover.Popup's own tighter padding (§8).
+    style = {"gap": S(6), "padding": f"{S(5)} {S(6)}", "margin": f"0 calc(-1 * {S(6)})", "boxSizing": "border-box"}
     if selected:
         style.update({"background": "var(--sk-color-bg-subtle)", "borderRadius": "var(--sk-radius-xl)"})
     title_node = truncated(text(title, "lg", "medium")) if isinstance(title, str) else title
