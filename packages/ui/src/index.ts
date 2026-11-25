@@ -5,7 +5,7 @@ export { Badge } from "./components/Badge.js";
 export type { BadgeProps, BadgeVariant, BadgeColor } from "./components/Badge.js";
 
 export { Chip } from "./components/Chip/Chip.js";
-export type { ChipProps } from "./components/Chip/Chip.js";
+export type { ChipProps, ChipStatusColor } from "./components/Chip/Chip.js";
 
 export { Input } from "./components/Input/Input.js";
 export type { InputProps } from "./components/Input/Input.js";

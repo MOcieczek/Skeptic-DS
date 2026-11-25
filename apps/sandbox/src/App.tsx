@@ -450,6 +450,8 @@ export function App() {
           <Chip leadingIcon={<User />} trailingIcon={<NavArrowDown />}>
             Item
           </Chip>
+          <Chip statusColor="green">Active</Chip>
+          <Chip statusColor="gray">Paused</Chip>
         </Stack>
 
         <Separator orientation="horizontal" />

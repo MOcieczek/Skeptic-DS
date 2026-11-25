@@ -32,3 +32,15 @@ export function Dropdown() {
 export function TextOnly() {
   return <Chip>Item</Chip>;
 }
+
+/** A status dot in place of the leading icon — the same saturated
+ * `--sk-color-swatch-*` fill `Thumbnail`'s `color` prop uses, not Badge's
+ * pale tag tint. */
+export function Status() {
+  return (
+    <div style={{ display: "flex", gap: "var(--sk-space-4)" }}>
+      <Chip statusColor="green">Active</Chip>
+      <Chip statusColor="gray">Paused</Chip>
+    </div>
+  );
+}

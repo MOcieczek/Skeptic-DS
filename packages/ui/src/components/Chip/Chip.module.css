@@ -31,6 +31,44 @@
   flex-shrink: 0;
 }
 
+/* A status dot in place of .Icon — same saturated --sk-color-swatch-* fill
+   Thumbnail's color prop uses (COMPOSITION.md §13), not Badge's pale
+   --sk-color-label-* tag tint; a small solid circle needs to read as real
+   colour, not a pastel wash. */
+.Status {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--sk-radius-full);
+  flex-shrink: 0;
+}
+.Status[data-color="gray"] {
+  background-color: var(--sk-color-swatch-gray-bg);
+}
+.Status[data-color="red"] {
+  background-color: var(--sk-color-swatch-red-bg);
+}
+.Status[data-color="green"] {
+  background-color: var(--sk-color-swatch-green-bg);
+}
+.Status[data-color="yellow"] {
+  background-color: var(--sk-color-swatch-yellow-bg);
+}
+.Status[data-color="blue"] {
+  background-color: var(--sk-color-swatch-blue-bg);
+}
+.Status[data-color="purple"] {
+  background-color: var(--sk-color-swatch-purple-bg);
+}
+.Status[data-color="pink"] {
+  background-color: var(--sk-color-swatch-pink-bg);
+}
+.Status[data-color="teal"] {
+  background-color: var(--sk-color-swatch-teal-bg);
+}
+.Status[data-color="orange"] {
+  background-color: var(--sk-color-swatch-orange-bg);
+}
+
 .Label {
   white-space: nowrap;
 }

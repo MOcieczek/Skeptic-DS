@@ -48,6 +48,17 @@ describe("Chip", () => {
     expect(container.querySelector("[data-testid='chevron']")).not.toBeInTheDocument();
   });
 
+  it("renders a status dot instead of leadingIcon when statusColor is set", () => {
+    const { container } = render(
+      <Chip statusColor="green" leadingIcon={<svg data-testid="icon" />}>
+        Active
+      </Chip>,
+    );
+    const dot = container.querySelector("[data-slot='chip-status']");
+    expect(dot).toHaveAttribute("data-color", "green");
+    expect(container.querySelector("[data-testid='icon']")).not.toBeInTheDocument();
+  });
+
   for (const [name, Example] of Object.entries(examples)) {
     it(`example "${name}" has no axe violations`, async () => {
       const { container } = render(<Example />);

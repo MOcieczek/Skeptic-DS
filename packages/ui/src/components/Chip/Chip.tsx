@@ -4,12 +4,17 @@ import * as React from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Xmark } from "iconoir-react";
+import type { BadgeColor } from "../Badge.js";
 import { Icon } from "../Icon/Icon.js";
 import styles from "./Chip.module.css";
 
+export type ChipStatusColor = BadgeColor;
+
 export interface ChipProps extends useRender.ComponentProps<"span"> {
-  /** A leading glyph, e.g. a person or file icon. */
+  /** A leading glyph, e.g. a person or file icon. Ignored when `statusColor` is set. */
   leadingIcon?: React.ReactNode;
+  /** A small coloured circle in place of `leadingIcon` — e.g. a status like "Active"/"Paused". Takes the same saturated `--sk-color-swatch-*` fill as `Thumbnail`'s `color` prop (COMPOSITION.md §13), not Badge's pale tag tint. Takes precedence over `leadingIcon` if both are set. */
+  statusColor?: ChipStatusColor;
   /** A trailing glyph (e.g. a chevron for a dropdown-opening chip). Ignored when `onRemove` is set. */
   trailingIcon?: React.ReactNode;
   /** Darker, filled appearance — e.g. once a filter chip is applied. @default false */
@@ -24,6 +29,7 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(function Chip(
   {
     render,
     leadingIcon,
+    statusColor,
     trailingIcon,
     selected = false,
     onRemove,
@@ -49,7 +55,9 @@ export const Chip = React.forwardRef<HTMLElement, ChipProps>(function Chip(
       ...otherProps,
       children: (
         <>
-          {leadingIcon ? (
+          {statusColor ? (
+            <span className={styles.Status} data-slot="chip-status" data-color={statusColor} />
+          ) : leadingIcon ? (
             <Icon size="sm" className={styles.Icon}>
               {leadingIcon}
             </Icon>
