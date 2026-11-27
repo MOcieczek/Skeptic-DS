@@ -190,16 +190,15 @@ one with its own internal padding and rounded corners — stays flat.
 
 ## 4. Header
 
-`Organisms / Header` is the app's top bar — not a component in this system
-(no current product need for a configurable one), but the layout rule
-matters if you build a product header with `Stack` + existing atoms. Confirmed
-identically on the Dashboard and Settings screens in the newer file, so this
-is a stable, reusable top-bar pattern across the whole product, not specific
-to one screen:
+`Organisms / Header` is the app's top bar — built as the `TopBar` component
+(`TopBar.Root/.Leading/.Center/.Trailing`; `TopBar.Center` is a generic slot,
+not locked to either Tabs or Search). Confirmed identically on the Dashboard
+and Settings screens in the newer file, so this is a stable, reusable top-bar
+pattern across the whole product, not specific to one screen:
 
-- Height `64px`, horizontal page padding `16px` (`--sk-space-6`), content
-  top offset `12px`.
-- Left cluster: a `Thumbnail.Root` (default `size="lg"`/`shape="square"`) +
+- `TopBar.Root`: height `64px`, horizontal page padding `16px`
+  (`--sk-space-6`), content top offset `12px`.
+- `TopBar.Leading`: a `Thumbnail.Root` (default `size="lg"`, always square) +
   name/subtitle column
   (name: `--sk-typography-body-lg-medium`, `--sk-color-fg`; subtitle:
   `--sk-typography-caption`, `--sk-color-fg-muted`), gap `16px`
@@ -207,17 +206,19 @@ to one screen:
 - A status chip next to the name is a full pill (`radius-full`), height
   `32px`, border `--sk-color-border-subtle`, text
   `--sk-typography-subhead`/`--sk-color-fg-muted`.
-- Center: on the Header organism, a segmented `Tabs`-like control (not
-  Skeptic DS's underline-style `Tabs` — a pill-track with the active segment
-  lifted on a separate, much softer shadow than `shadow-level-3`; no token
-  exists for this yet, add one if a product needs it). On the Dashboard/
-  Settings screens, the same center slot instead holds the existing `Search`
-  component at `672px` wide — both are valid center-slot occupants depending
-  on the screen.
-- Right cluster: secondary `Button`s (`variant="outline"`), a `1px` divider
-  between the button group and a final primary `Button`
+- `TopBar.Center`: on the Header organism, a segmented `Tabs`-like control
+  (not Skeptic DS's underline-style `Tabs` — a pill-track with the active
+  segment lifted on a separate, much softer shadow than `shadow-level-3`; no
+  token exists for this yet, add one if a product needs it). On the
+  Dashboard/Settings screens, the same center slot instead holds the
+  existing `Search` component at `672px` wide — both are valid center-slot
+  occupants depending on the screen, and `TopBar.Center` doesn't lock to
+  either, so any other content (e.g. a different filter/action row) works
+  too.
+- `TopBar.Trailing`: secondary `Button`s (`variant="outline"`), a `1px`
+  divider between the button group and a final primary `Button`
   (`variant="default"`), gap `8px` throughout — or, on Dashboard/Settings, a
-  single `Thumbnail.Root shape="circle"` profile avatar.
+  single `Avatar.Root` profile avatar.
 
 ## 5. Dashboard
 
@@ -276,7 +277,7 @@ atoms per screen:
 
 ```tsx
 <ListItem.Root>
-  <Thumbnail.Root size="lg" shape="square" aria-label="…" /* "circle" for a person avatar — never mix the two for the same kind of entity */>
+  <Thumbnail.Root size="lg" aria-label="…" /* Avatar.Root instead for a person — never mix the two for the same kind of entity */>
     <Thumbnail.Fallback>…</Thumbnail.Fallback>
   </Thumbnail.Root>
   <ListItem.Content>
@@ -399,7 +400,7 @@ Phase row   (Stack, row, align="center", gap="3")
       ├─ status icon (smaller)
       ├─ task name
       ├─ due date (muted, right-aligned)
-      └─ assignee Thumbnail (circle, sm)
+      └─ assignee Avatar (sm)
 ```
 
 There's no dedicated tree/checklist component yet (README's "Next
@@ -554,9 +555,9 @@ Drawer.Popup[variant=floating]
                  the same way the edge variant's example already composes
                  its header row, not baked into Drawer.Title itself)
 └─ Body, padding --sk-space-6 --sk-space-8, gap --sk-space-6, scrolls as one column:
-   └─ a flat bordered `Card radius="xl"` per metric/chart/table —
+   └─ a flat bordered `Card.Root radius="xl"` per metric/chart/table —
       border-subtle, radius-xl, padding --sk-space-6: one radius weight
-      down from a Dashboard flat card (§5, `Card radius="xxl"`), since it's
+      down from a Dashboard flat card (§5, `Card.Root radius="xxl"`), since it's
       nested one level inside an already-xl surface rather than sitting on
       the page canvas directly.
 ```
@@ -691,8 +692,9 @@ metadata, read top to bottom) adds detail the Figma frames didn't carry:
   trailing `Download`.
 - **Content image** (a cover photo, hero image, or any other arbitrary-aspect
   picture that's part of the content itself, not an identity tile): **not**
-  `Thumbnail` — that component is a fixed-size, fixed-shape (square/circle)
-  avatar/logo tile and will force-crop anything else (confirmed: a 672×420
+  `Thumbnail` — that component is a fixed-size, always-square logo/icon tile
+  (a person's avatar is the circular `Avatar` instead) and will force-crop
+  anything else (confirmed: a 672×420
   Brand Book cover forced through `Thumbnail` either clips to a tiny square
   or shows its fallback `color` bleeding around the edges, since `color` is
   documented as a fallback-only fill, not a frame for a real image —
@@ -739,11 +741,10 @@ layered over a page) — this is a dedicated page shell for a settings
   primary submit `Button` right-aligned under that *section's* fields — not
   a single global save button for the whole page (e.g. "Update profile"
   under a Profile tab, "Update settings" under an Organization tab).
-- An image/logo upload row pairs a small preview (`Thumbnail.Root` —
-  `shape="circle"` for a person's profile picture, `shape="square"` for a
-  company logo, exactly the distinction `Thumbnail.meta.ts` already
-  documents) with an "Upload new picture" `Button` and a secondary "Remove"
-  `Button`.
+- An image/logo upload row pairs a small preview — `Avatar.Root` for a
+  person's profile picture, `Thumbnail.Root` for a company logo, exactly the
+  distinction `Avatar.meta.ts`/`Thumbnail.meta.ts` already document — with an
+  "Upload new picture" `Button` and a secondary "Remove" `Button`.
 - An inline notice box (an icon + explanatory text in a bordered container,
   used e.g. to explain that a logo auto-fills from a lookup service unless
   overridden) is a pattern this system doesn't have a component for yet —

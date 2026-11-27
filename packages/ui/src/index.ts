@@ -176,9 +176,17 @@ export type {
   ThumbnailImageProps,
   ThumbnailFallbackProps,
   ThumbnailSize,
-  ThumbnailShape,
   ThumbnailColor,
 } from "./components/Thumbnail/Thumbnail.js";
+
+export { Avatar } from "./components/Avatar/Avatar.js";
+export type {
+  AvatarRootProps,
+  AvatarImageProps,
+  AvatarFallbackProps,
+  AvatarSize,
+  AvatarColor,
+} from "./components/Avatar/Avatar.js";
 
 export { ListItem } from "./components/ListItem/ListItem.js";
 export type {
@@ -192,7 +200,15 @@ export type {
 } from "./components/ListItem/ListItem.js";
 
 export { Card } from "./components/Card/Card.js";
-export type { CardProps, CardRadius } from "./components/Card/Card.js";
+export type { CardRootProps, CardMediaProps, CardRadius } from "./components/Card/Card.js";
+
+export { TopBar } from "./components/TopBar/TopBar.js";
+export type {
+  TopBarRootProps,
+  TopBarLeadingProps,
+  TopBarCenterProps,
+  TopBarTrailingProps,
+} from "./components/TopBar/TopBar.js";
 
 export { Image } from "./components/Image/Image.js";
 export type { ImageProps, ImageFit, ImageRadius } from "./components/Image/Image.js";

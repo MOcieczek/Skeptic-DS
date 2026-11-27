@@ -4,19 +4,24 @@ import {
   AlignJustify,
   AlignLeft,
   AlignRight,
+  Archive,
   Building,
   Calendar,
   Check,
+  Heart,
   InfoCircle,
   MoreVert,
   NavArrowDown,
   PlaySolid,
+  ShareAndroid,
   User,
   Xmark,
 } from "iconoir-react";
 import {
+  Avatar,
   Badge,
   Button,
+  Card,
   Checkbox,
   CheckboxGroup,
   Chip,
@@ -27,6 +32,7 @@ import {
   Form,
   Heading,
   Icon,
+  Image,
   ListItem,
   Modal,
   Popover,
@@ -47,6 +53,7 @@ import {
   Toggle,
   ToggleGroup,
   Tooltip,
+  TopBar,
   useToastManager,
 } from "@skeptic-ds/ui";
 
@@ -85,6 +92,10 @@ const apples = [
   { label: "Fuji", value: "fuji" },
   { label: "Granny Smith", value: "granny-smith" },
 ];
+
+// A self-contained placeholder — no dependency on a /public asset.
+const COVER_PHOTO =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='280'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23f0a93f'/%3E%3Cstop offset='0.55' stop-color='%23f0a93f'/%3E%3Cstop offset='0.56' stop-color='%23b9dcef'/%3E%3Cstop offset='1' stop-color='%23b9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='560' height='280' fill='url(%23g)'/%3E%3Cpath d='M0 90 L260 280 L0 280 Z' fill='%23111'/%3E%3C/svg%3E";
 
 export function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -170,14 +181,14 @@ export function App() {
               </Icon>
             </Thumbnail.Fallback>
           </Thumbnail.Root>
-          <Thumbnail.Root shape="circle" size="lg" aria-label="Priya Nakamura">
-            <Thumbnail.Image src="/demo/avatar.webp" alt="Priya Nakamura" />
-            <Thumbnail.Fallback>
+          <Avatar.Root size="lg" aria-label="User avatar">
+            <Avatar.Image src="/demo/avatar.webp" alt="User avatar" />
+            <Avatar.Fallback>
               <Icon>
                 <User />
               </Icon>
-            </Thumbnail.Fallback>
-          </Thumbnail.Root>
+            </Avatar.Fallback>
+          </Avatar.Root>
         </Stack>
 
         <Separator orientation="horizontal" />
@@ -188,11 +199,11 @@ export function App() {
 
         <Stack gap="0" style={{ maxWidth: 420 }}>
           <ListItem.Root>
-            <Thumbnail.Root shape="square" color="blue" aria-label="Passport Ltd">
-              <Thumbnail.Fallback>P</Thumbnail.Fallback>
+            <Thumbnail.Root color="blue" aria-label="Thumbnail">
+              <Thumbnail.Fallback>A</Thumbnail.Fallback>
             </Thumbnail.Root>
             <ListItem.Content>
-              <ListItem.Title>Onboarding plan for Passport Ltd</ListItem.Title>
+              <ListItem.Title>List item title 1</ListItem.Title>
               <ListItem.Subtitle>
                 <Icon size="sm" style={{ color: "var(--sk-color-fg)" }}>
                   <PlaySolid />
@@ -204,7 +215,7 @@ export function App() {
             </ListItem.Content>
             <ListItem.Actions>
               <Button variant="ghost" size="sm">
-                Open in Hubspot
+                Open
               </Button>
               <Button icon label="More actions" variant="ghost" size="sm">
                 <Icon size="sm">
@@ -214,11 +225,11 @@ export function App() {
             </ListItem.Actions>
           </ListItem.Root>
           <ListItem.Root>
-            <Thumbnail.Root shape="square" color="teal" aria-label="Harbor & Finch">
-              <Thumbnail.Fallback>H</Thumbnail.Fallback>
+            <Thumbnail.Root color="teal" aria-label="Thumbnail">
+              <Thumbnail.Fallback>B</Thumbnail.Fallback>
             </Thumbnail.Root>
             <ListItem.Content>
-              <ListItem.Title>Renewal plan for Harbor &amp; Finch</ListItem.Title>
+              <ListItem.Title>List item title 2</ListItem.Title>
               <ListItem.Subtitle>
                 <Text size="md" variant="muted">
                   Last used: Yesterday
@@ -227,26 +238,26 @@ export function App() {
             </ListItem.Content>
           </ListItem.Root>
           <ListItem.Root>
-            <Thumbnail.Root shape="square" color="purple" aria-label="Acme Corp">
+            <Thumbnail.Root color="purple" aria-label="Thumbnail">
               <Thumbnail.Fallback>A</Thumbnail.Fallback>
             </Thumbnail.Root>
             <ListItem.Content>
               <ListItem.Subtitle>
                 <ListItem.Details>
                   <Text size="md" variant="muted">
-                    Acme Corp
+                    List item detail 1
                   </Text>
                   <Text size="md" variant="muted">
-                    2 hours ago
+                    List item detail 2
                   </Text>
                 </ListItem.Details>
               </ListItem.Subtitle>
-              <ListItem.Title>Brief title</ListItem.Title>
+              <ListItem.Title>List item title</ListItem.Title>
             </ListItem.Content>
           </ListItem.Root>
           <ListItem.Root>
             <ListItem.Content>
-              <ListItem.Title>A hiring post</ListItem.Title>
+              <ListItem.Title>List item title</ListItem.Title>
               <ListItem.Subtitle>
                 <Text size="md" variant="muted">
                   Approved
@@ -254,10 +265,10 @@ export function App() {
               </ListItem.Subtitle>
             </ListItem.Content>
             <ListItem.Trailing>
-              <Thumbnail.Root shape="square" color="teal" aria-label="Brand A">
+              <Thumbnail.Root color="teal" aria-label="Thumbnail A">
                 <Thumbnail.Fallback>A</Thumbnail.Fallback>
               </Thumbnail.Root>
-              <Thumbnail.Root shape="square" color="blue" aria-label="Brand B">
+              <Thumbnail.Root color="blue" aria-label="Thumbnail B">
                 <Thumbnail.Fallback>B</Thumbnail.Fallback>
               </Thumbnail.Root>
             </ListItem.Trailing>
@@ -466,9 +477,9 @@ export function App() {
             <Tabs.Tab value="projects">Projects</Tabs.Tab>
             <Tabs.Tab value="account">Account</Tabs.Tab>
           </Tabs.List>
-          <Tabs.Panel value="overview">Workspace stats and activity.</Tabs.Panel>
-          <Tabs.Panel value="projects">Milestones and deadlines.</Tabs.Panel>
-          <Tabs.Panel value="account">Profile and preferences.</Tabs.Panel>
+          <Tabs.Panel value="overview">Tab panel content</Tabs.Panel>
+          <Tabs.Panel value="projects">Tab panel content</Tabs.Panel>
+          <Tabs.Panel value="account">Tab panel content</Tabs.Panel>
         </Tabs.Root>
 
         <Separator orientation="horizontal" />
@@ -508,7 +519,174 @@ export function App() {
         </Heading>
 
         <Stack direction="column" gap="4" style={{ maxWidth: 420 }}>
-          <Search label="Search" placeholder="Search plan, customers, templates" />
+          <Search label="Search" placeholder="Search" />
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Card
+        </Heading>
+
+        <Stack direction="row" gap="6" wrap align="start">
+          <Card.Root style={{ width: 240 }}>
+            <Thumbnail.Root color="blue" aria-label="Card icon">
+              <Thumbnail.Fallback>
+                <Icon size="md">
+                  <Archive />
+                </Icon>
+              </Thumbnail.Fallback>
+            </Thumbnail.Root>
+            <Stack gap="1">
+              <Heading level={3} size={4}>
+                Card title
+              </Heading>
+              <Text variant="muted" size="sm">
+                Card description
+              </Text>
+            </Stack>
+          </Card.Root>
+
+          <Card.Root style={{ width: 280 }}>
+            <Card.Media style={{ height: 160 }}>
+              <Image src={COVER_PHOTO} alt="" radius="none" />
+            </Card.Media>
+            <Stack gap="1">
+              <Heading level={3} size={4}>
+                Our Changing Planet
+              </Heading>
+              <Text variant="muted" size="sm">
+                by Kurt Wagner
+              </Text>
+            </Stack>
+            <Text size="sm">Card description text goes here, up to a couple of lines long.</Text>
+            <Stack direction="row" align="center" justify="between">
+              <Stack direction="row" gap="1">
+                <Button variant="ghost" size="sm">
+                  Read
+                </Button>
+                <Button variant="ghost" size="sm">
+                  Bookmark
+                </Button>
+              </Stack>
+              <Stack direction="row" gap="1">
+                <Button icon label="Like" variant="ghost" size="sm">
+                  <Icon size="sm">
+                    <Heart />
+                  </Icon>
+                </Button>
+                <Button icon label="Share" variant="ghost" size="sm">
+                  <Icon size="sm">
+                    <ShareAndroid />
+                  </Icon>
+                </Button>
+              </Stack>
+            </Stack>
+          </Card.Root>
+
+          <Card.Root style={{ width: 280 }}>
+            <Card.Media style={{ height: 160 }}>
+              <Image src={COVER_PHOTO} alt="" radius="none" />
+            </Card.Media>
+            <Stack gap="1">
+              <Heading level={3} size={4}>
+                Our Changing Planet
+              </Heading>
+              <Text variant="muted" size="sm">
+                by Kurt Wagner
+              </Text>
+            </Stack>
+            <Text size="sm">Card description text goes here, up to a couple of lines long.</Text>
+            <Stack direction="row" gap="2" wrap>
+              <Badge variant="tag" color="blue">
+                Climate
+              </Badge>
+              <Badge variant="tag" color="green">
+                Science
+              </Badge>
+              <Badge variant="tag" color="gray">
+                Feature
+              </Badge>
+            </Stack>
+          </Card.Root>
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Top Bar
+        </Heading>
+
+        <Stack direction="column" gap="6">
+          <Stack
+            style={{ border: "1px solid var(--sk-color-border-subtle)", borderRadius: "var(--sk-radius-xl)" }}
+          >
+            <TopBar.Root>
+              <TopBar.Leading>
+                <Thumbnail.Root color="blue" aria-label="Skeptic">
+                  <Thumbnail.Fallback>
+                    <Icon size="md">
+                      <Building />
+                    </Icon>
+                  </Thumbnail.Fallback>
+                </Thumbnail.Root>
+                <Stack gap="0">
+                  <Text weight="medium">Skeptic</Text>
+                  <Text variant="muted" size="sm">
+                    Onboarding
+                  </Text>
+                </Stack>
+              </TopBar.Leading>
+              <TopBar.Center>
+                <Search
+                  label="Search plans, customers, templates"
+                  placeholder="Search plans, customers, templates"
+                  style={{ width: 480, maxWidth: "100%" }}
+                />
+              </TopBar.Center>
+              <TopBar.Trailing>
+                <Avatar.Root size="md" aria-label="Tomasz Keaton">
+                  <Avatar.Fallback>TK</Avatar.Fallback>
+                </Avatar.Root>
+              </TopBar.Trailing>
+            </TopBar.Root>
+          </Stack>
+
+          <Stack
+            style={{ border: "1px solid var(--sk-color-border-subtle)", borderRadius: "var(--sk-radius-xl)" }}
+          >
+            <TopBar.Root>
+              <TopBar.Leading>
+                <Thumbnail.Root color="blue" aria-label="Skeptic">
+                  <Thumbnail.Fallback>
+                    <Icon size="md">
+                      <Building />
+                    </Icon>
+                  </Thumbnail.Fallback>
+                </Thumbnail.Root>
+                <Stack gap="0">
+                  <Text weight="medium">Skeptic</Text>
+                  <Text variant="muted" size="sm">
+                    Onboarding
+                  </Text>
+                </Stack>
+              </TopBar.Leading>
+              <TopBar.Center>
+                <Tabs.Root defaultValue="overview">
+                  <Tabs.List>
+                    <Tabs.Tab value="overview">Overview</Tabs.Tab>
+                    <Tabs.Tab value="projects">Projects</Tabs.Tab>
+                    <Tabs.Tab value="account">Account</Tabs.Tab>
+                  </Tabs.List>
+                </Tabs.Root>
+              </TopBar.Center>
+              <TopBar.Trailing>
+                <Button variant="outline">Import</Button>
+                <Separator orientation="vertical" />
+                <Button variant="default">New plan</Button>
+              </TopBar.Trailing>
+            </TopBar.Root>
+          </Stack>
         </Stack>
 
         <Separator orientation="horizontal" />
@@ -524,7 +702,7 @@ export function App() {
               <Modal.Backdrop />
               <Modal.Popup aria-labelledby="share-modal-title">
                 <Stack direction="row" justify="between" align="center">
-                  <Modal.Title id="share-modal-title">Share the plan</Modal.Title>
+                  <Modal.Title id="share-modal-title">Modal title</Modal.Title>
                   <Modal.Close
                     render={
                       <Button icon label="Close" variant="ghost" size="sm">
@@ -549,11 +727,11 @@ export function App() {
                 <Popover.Popup aria-label="Assign to">
                   <Stack direction="column" gap="0">
                     {[
-                      { name: "Tomasz Keaton", email: "tomasz@skeptic.com" },
-                      { name: "Aiko Devereux", email: "aiko@skeptic.com" },
-                    ].map((person) => (
+                      { name: "Person name", email: "person@example.com" },
+                      { name: "Person name", email: "person@example.com" },
+                    ].map((person, index) => (
                       <Stack
-                        key={person.email}
+                        key={index}
                         direction="row"
                         gap="3"
                         align="center"
@@ -574,7 +752,7 @@ export function App() {
           </Popover.Root>
 
           <Drawer.Root>
-            <Drawer.Trigger render={<Button variant="outline">Plan settings</Button>} />
+            <Drawer.Trigger render={<Button variant="outline">Open drawer</Button>} />
             <Drawer.Portal>
               <Drawer.Backdrop />
               <Drawer.Popup aria-labelledby="plan-settings-title">
@@ -592,7 +770,7 @@ export function App() {
                   }}
                 >
                   <Drawer.Title id="plan-settings-title" style={{ padding: 0 }}>
-                    Plan settings
+                    Drawer title
                   </Drawer.Title>
                   <Drawer.Close
                     render={
@@ -612,18 +790,18 @@ export function App() {
                   </Tabs.List>
                   <Tabs.Panel value="general">
                     <Stack direction="column" gap="6" style={{ paddingTop: "var(--sk-space-6)" }}>
-                      <TextField label="Plan name" defaultValue="Onboarding for Skeptic" />
-                      <TextField label="Customer" defaultValue="Skeptic" />
+                      <TextField label="Name" defaultValue="Text field value" />
+                      <TextField label="Customer" defaultValue="Text field value" />
                     </Stack>
                   </Tabs.Panel>
-                  <Tabs.Panel value="access">Who can see and edit this plan.</Tabs.Panel>
+                  <Tabs.Panel value="access">Tab panel content</Tabs.Panel>
                 </Tabs.Root>
               </Drawer.Popup>
             </Drawer.Portal>
           </Drawer.Root>
 
           <Drawer.Root modal={false}>
-            <Drawer.Trigger render={<Button variant="outline">Template insights</Button>} />
+            <Drawer.Trigger render={<Button variant="outline">Open drawer</Button>} />
             <Drawer.Portal>
               {/* No Drawer.Backdrop — the floating variant is non-blocking. */}
               <Drawer.Popup variant="floating" aria-labelledby="insights-title">
@@ -641,7 +819,7 @@ export function App() {
                   }}
                 >
                   <Drawer.Title id="insights-title" style={{ padding: 0 }}>
-                    Template insights
+                    Drawer title
                   </Drawer.Title>
                   <Drawer.Close
                     render={
@@ -663,18 +841,18 @@ export function App() {
                   >
                     <Stack direction="column" gap="2">
                       <Text variant="muted" size="sm">
-                        Plans created
+                        Stat label
                       </Text>
                       <Text size="xl" weight="semibold">
-                        21
+                        Stat value
                       </Text>
                     </Stack>
                     <Stack direction="column" gap="2">
                       <Text variant="muted" size="sm">
-                        Avg. completion
+                        Stat label
                       </Text>
                       <Text size="xl" weight="semibold">
-                        ~20 days
+                        Stat value
                       </Text>
                     </Stack>
                   </Stack>
