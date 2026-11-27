@@ -1,0 +1,33 @@
+/* COMPOSITION.md §4: 64px tall, 16px horizontal page padding, 16px gap
+   between the three clusters. No background of its own — it sits directly
+   on the page's own background (--sk-color-bg-subtle). */
+.Root {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding: 0 var(--sk-space-6);
+  gap: var(--sk-space-6);
+}
+
+.Leading {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-6);
+  flex-shrink: 0;
+}
+
+.Center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.Trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-4);
+  flex-shrink: 0;
+}
