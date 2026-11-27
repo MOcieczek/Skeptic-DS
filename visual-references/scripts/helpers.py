@@ -98,6 +98,23 @@ def thumb(label, content, shape=None, size=None, color=None, image=None):
     return node("ThumbnailRoot", props, children)
 
 
+def avatar(label, content, size=None, color=None, image=None):
+    """The circular counterpart to thumb() — for a real person's profile photo
+    (COMPOSITION.md §13a), never an entity/logo (use thumb() for those). Same
+    fallback-color-vs-real-image rule as thumb()."""
+    props = {"aria-label": label}
+    if size:
+        props["size"] = size
+    if color and not image:
+        props["color"] = color
+    inner = content if isinstance(content, str) else [content]
+    children = []
+    if image:
+        children.append(node("AvatarImage", {"src": image, "alt": label}))
+    children.append(node("AvatarFallback", None, inner))
+    return node("AvatarRoot", props, children)
+
+
 # A fixed, documented colour-per-state mapping (COMPOSITION.md §13a) — distinct
 # from label_color()'s pseudo-random per-entity colour (§13). Never mix the two
 # conventions: a status tile's colour means "this state," always the same colour
@@ -207,30 +224,32 @@ def status(label):
 
 # ───────────── The shell (COMPOSITION.md §1, §4) ─────────────
 def header():
-    """The one page header, identical on every page (COMPOSITION.md §1) — never parametrize
-    its width per page; a page with wider content should narrow its content to 672px
-    (canvas()'s single-column width) instead of widening the header to match it."""
-    return stack(
-        "row", "center", "between",
-        children=[
-            stack("row", "center", children=[
-                thumb("Skeptic", icon("Building"), color=label_color("Skeptic"), image=SKEPTIC_LOGO),
-                button("Skeptic", "ghost", "md", trailing="NavArrowDown"),
-            ], gap=S(4), width=260, flexShrink=0),
-            stack("row", None, "center", children=[
-                # A `column` wrapper so Search's outer box (not just its <input>, which is
-                # the only part a `style` prop on the Search node itself would reach) stretches
-                # to the full 672px via the default cross-axis stretch, instead of guessing a
-                # pixel width for the input that happens to add up to 672 once its icon/padding
-                # are included.
-                stack("column", children=[
-                    node("Search", {"label": "Search plans, customers, templates", "placeholder": "Search plans, customers, templates"}),
-                ], width=672, flexShrink=0, maxWidth="100%"),
-            ], gap=S(4), flex=1, minWidth=0),
-            stack("row", "center", "end", children=[thumb("Tomasz Keaton", "T", "circle", color=label_color("Tomasz Keaton"), image=TOMASZ_AVATAR)], gap=S(4), width=260, flexShrink=0),
-        ],
-        gap=S(6), height=64, padding=f"0 {S(6)}", boxSizing="border-box", flexShrink=0,
-    )
+    """The one page header, identical on every page (COMPOSITION.md §1, §4) — built from
+    the real TopBar component (TopBarRoot/Leading/Center/Trailing) instead of a hand-rolled
+    Stack. Leading/Trailing get a matching 260px width here so Center lands exactly centered
+    regardless of its own content's width — this screen's own balancing choice, not a TopBar
+    contract. Never parametrize the header's own width per page; a page with wider content
+    should narrow its content to 672px (canvas()'s single-column width) instead of widening
+    the header to match it."""
+    return node("TopBarRoot", {"style": {"flexShrink": 0}}, [
+        node("TopBarLeading", {"style": {"width": 260, "gap": S(4)}}, [
+            thumb("Skeptic", icon("Building"), color=label_color("Skeptic"), image=SKEPTIC_LOGO),
+            button("Skeptic", "ghost", "md", trailing="NavArrowDown"),
+        ]),
+        node("TopBarCenter", None, [
+            # A `column` wrapper so Search's outer box (not just its <input>, which is
+            # the only part a `style` prop on the Search node itself would reach) stretches
+            # to the full 672px via the default cross-axis stretch, instead of guessing a
+            # pixel width for the input that happens to add up to 672 once its icon/padding
+            # are included.
+            stack("column", children=[
+                node("Search", {"label": "Search plans, customers, templates", "placeholder": "Search plans, customers, templates"}),
+            ], width=672, flexShrink=0, maxWidth="100%"),
+        ]),
+        node("TopBarTrailing", {"style": {"width": 260}}, [
+            avatar("Tomasz Keaton", "T", color=label_color("Tomasz Keaton"), image=TOMASZ_AVATAR),
+        ]),
+    ])
 
 
 def canvas(children, align="center"):
