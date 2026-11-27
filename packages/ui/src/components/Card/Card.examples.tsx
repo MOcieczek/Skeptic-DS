@@ -8,7 +8,7 @@ import { Thumbnail } from "../Thumbnail/Thumbnail.js";
 import { Heading } from "../Heading/Heading.js";
 import { Text } from "../Text/Text.js";
 import { Button } from "../Button/Button.js";
-import { Badge } from "../Badge.js";
+import { Badge } from "../Badge/Badge.js";
 
 // A self-contained placeholder — these examples must render standalone, with
 // no dependency on an app's own /public assets (same recipe as Image's own

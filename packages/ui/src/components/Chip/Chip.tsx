@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { Xmark } from "iconoir-react";
-import type { BadgeColor } from "../Badge.js";
+import type { BadgeColor } from "../Badge/Badge.js";
 import { Icon } from "../Icon/Icon.js";
 import styles from "./Chip.module.css";
 

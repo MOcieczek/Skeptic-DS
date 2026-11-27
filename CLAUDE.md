@@ -92,10 +92,11 @@ A component isn't "added" until all of these are done, same commit:
    do/don't, which Base UI component it wraps), `<Name>.examples.tsx`
    (named exports covering every variant/size/state — these must render
    standalone, no app context beyond the token CSS).
-   (Note: the components carried over in Phase 1 — Button, Badge, Field,
-   Input, Separator, Text, Toggle, ToggleGroup, ScrollArea, Tooltip — are
-   still flat files pending this treatment in Phase 2/3. Follow the full
-   folder convention for anything new or touched from Phase 2 onward.)
+   (Note: of the components carried over in Phase 1, Separator, ScrollArea,
+   and Tooltip are still flat files pending this treatment in Phase 2/3 —
+   Button, Badge, Field, Input, Text, Toggle, and ToggleGroup have already
+   been migrated. Follow the full folder convention for anything new or
+   touched from Phase 2 onward.)
 2. Build on the matching Base UI primitive where one exists; for a plain
    element (`Button`, `Badge`) use Base UI's `useRender`/`render` prop
    pattern so the API stays consistent with the rest of the system. Forward

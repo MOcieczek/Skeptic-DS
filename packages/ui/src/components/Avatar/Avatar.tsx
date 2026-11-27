@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { mergeProps } from "@base-ui/react/merge-props";
-import type { BadgeColor } from "../Badge.js";
+import type { BadgeColor } from "../Badge/Badge.js";
 import styles from "./Avatar.module.css";
 
 export type AvatarSize = "sm" | "md" | "lg" | "xl";

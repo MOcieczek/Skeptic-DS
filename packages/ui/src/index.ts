@@ -1,8 +1,8 @@
 export { Button } from "./components/Button/Button.js";
 export type { ButtonProps, ButtonVariant, ButtonSize } from "./components/Button/Button.js";
 
-export { Badge } from "./components/Badge.js";
-export type { BadgeProps, BadgeVariant, BadgeColor } from "./components/Badge.js";
+export { Badge } from "./components/Badge/Badge.js";
+export type { BadgeProps, BadgeVariant, BadgeColor } from "./components/Badge/Badge.js";
 
 export { Chip } from "./components/Chip/Chip.js";
 export type { ChipProps, ChipStatusColor } from "./components/Chip/Chip.js";

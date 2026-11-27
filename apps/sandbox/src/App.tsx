@@ -159,6 +159,12 @@ export function App() {
           <Badge variant="tag" color="purple">
             Purple
           </Badge>
+          <Badge variant="status" color="green">
+            Active
+          </Badge>
+          <Badge variant="status" color="gray">
+            Paused
+          </Badge>
           <Button icon label="Close" variant="outline">
             <Xmark />
           </Button>

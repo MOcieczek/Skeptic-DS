@@ -119,13 +119,18 @@ notification count on an avatar or icon — is closer to what Skeptic DS's
 `Chip` with `statusColor` does, or to `Toast`, depending on whether the
 signal is persistent or transient. Concretely, in this system:
 
-- **Badge** (`variant="tag"` and friends) — a small pill for labeling or
-  categorizing content (e.g. a category label on a list row).
-- **Chip** — a richer pill composing an icon/status dot, a label, and an
+- **Badge** — non-interactive. `variant="tag"` is a small pill for labeling
+  or categorizing content (e.g. a category label on a list row), using the
+  pale `--sk-color-label-*` wash. `variant="status"` instead shows a small
+  solid `--sk-color-swatch-*` dot next to a plain-toned label, for a fixed
+  state ("Active"/"Paused") that should read as real colour — the same
+  status-dot treatment as Chip's `statusColor`, just in a static pill.
+- **Chip** — interactive (or at least composes with `render`/`onRemove`/
+  `selected`). A richer pill composing an icon/status dot, a label, and an
   optional trailing remove button or disclosure glyph — for filters and
   removable/selectable tags, and (`Chip.meta.ts`) for a fixed, real-state
-  status indicator via `statusColor`, which deliberately reads as a
-  saturated color rather than Badge's pale tag tint.
+  status indicator via `statusColor`. Reach for Badge's `status` variant
+  instead when the pill itself isn't clickable or removable.
 
 Skeptic DS doesn't have a numeric notification-count badge (the thing
 Material/Ant Design call "Badge" proper, e.g. an unread-count dot on an
@@ -197,9 +202,8 @@ each component's own `.meta.ts`.
 
 - **Avatar**, **Thumbnail**, **Image**, **ImagePlaceholder** — see
   "Identity and media" above.
-- **Badge**, **Chip** — see "Labels and status" above. (`Badge` is still a
-  flat Phase-1 component with no `.meta.ts` yet; its variants are
-  `default`/`secondary`/`outline`/`destructive`/`tag`.)
+- **Badge**, **Chip** — see "Labels and status" above. (`Badge`'s variants
+  are `default`/`secondary`/`outline`/`destructive`/`tag`/`status`.)
 - **Heading** — document structure (`level`) is independent of visual size
   (`size`) specifically so hierarchy and appearance can diverge without
   skipping heading levels for looks (`Heading.meta.ts`).
@@ -261,12 +265,11 @@ each component's own `.meta.ts`.
 A few places where this pass found genuine ambiguity rather than a settled
 answer — flagged here instead of resolved by guessing:
 
-- **Badge, Separator, ScrollArea, Tooltip** have no `.meta.ts` yet (they're
-  still flat Phase-1 files per `CLAUDE.md`'s migration note). Their usage
-  guidance above comes from reading their source directly, not from an
-  existing `do`/`dont` list — worth promoting to full folder convention
-  (which would include writing their `.meta.ts`) before leaning on them
-  much further.
+- **Separator, ScrollArea, Tooltip** have no `.meta.ts` yet (they're still
+  flat Phase-1 files per `CLAUDE.md`'s migration note). Their usage guidance
+  above comes from reading their source directly, not from an existing
+  `do`/`dont` list — worth promoting to full folder convention (which would
+  include writing their `.meta.ts`) before leaning on them much further.
 - **Material Design's current (M3) documentation doesn't spell out the
   switch-vs-checkbox "immediate effect" rule in the pages this research
   could reach** — that rule is well attested across Ant Design, Apple's
