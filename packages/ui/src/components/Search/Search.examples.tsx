@@ -1,19 +1,13 @@
 import { Search } from "./Search.js";
 
 export function Default() {
-  return <Search label="Search" placeholder="Search plan, customers, templates" />;
+  return <Search label="Search" placeholder="Search" />;
 }
 
 export function WithValue() {
-  return (
-    <Search
-      label="Search"
-      placeholder="Search plan, customers, templates"
-      defaultValue="Passport"
-    />
-  );
+  return <Search label="Search" placeholder="Search" defaultValue="Search query" />;
 }
 
 export function Disabled() {
-  return <Search label="Search" placeholder="Search plan, customers, templates" disabled />;
+  return <Search label="Search" placeholder="Search" disabled />;
 }

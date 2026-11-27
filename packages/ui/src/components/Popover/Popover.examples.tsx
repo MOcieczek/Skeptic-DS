@@ -4,8 +4,8 @@ import { Text } from "../Text/Text.js";
 import { Popover } from "./Popover.js";
 
 const people = [
-  { name: "Tomasz Keaton", email: "tomasz@skeptic.com" },
-  { name: "Aiko Devereux", email: "aiko@skeptic.com" },
+  { name: "Person name", email: "person@example.com" },
+  { name: "Person name", email: "person@example.com" },
 ];
 
 export function Standalone() {
@@ -16,9 +16,9 @@ export function Standalone() {
         <Popover.Positioner sideOffset={4}>
           <Popover.Popup aria-label="Assign to">
             <Stack direction="column" gap="0">
-              {people.map((person) => (
+              {people.map((person, index) => (
                 <Stack
-                  key={person.email}
+                  key={index}
                   direction="row"
                   gap="3"
                   align="center"

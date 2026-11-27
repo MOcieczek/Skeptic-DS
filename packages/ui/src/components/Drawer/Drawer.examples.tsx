@@ -9,7 +9,7 @@ import { Drawer } from "./Drawer.js";
 export function Standalone() {
   return (
     <Drawer.Root defaultOpen>
-      <Drawer.Trigger render={<Button>Open plan settings</Button>} />
+      <Drawer.Trigger render={<Button>Open drawer</Button>} />
       <Drawer.Portal>
         <Drawer.Backdrop />
         <Drawer.Popup aria-labelledby="plan-settings-title">
@@ -27,7 +27,7 @@ export function Standalone() {
             }}
           >
             <Drawer.Title id="plan-settings-title" style={{ padding: 0 }}>
-              Plan settings
+              Drawer title
             </Drawer.Title>
             <Drawer.Close
               render={
@@ -45,11 +45,11 @@ export function Standalone() {
             </Tabs.List>
             <Tabs.Panel value="general">
               <Stack direction="column" gap="6" style={{ paddingTop: "var(--sk-space-6)" }}>
-                <TextField label="Plan name" defaultValue="Onboarding for Skeptic" />
-                <TextField label="Customer" defaultValue="Skeptic" />
+                <TextField label="Name" defaultValue="Text field value" />
+                <TextField label="Customer" defaultValue="Text field value" />
               </Stack>
             </Tabs.Panel>
-            <Tabs.Panel value="access">Who can see and edit this plan.</Tabs.Panel>
+            <Tabs.Panel value="access">Tab panel content</Tabs.Panel>
           </Tabs.Root>
         </Drawer.Popup>
       </Drawer.Portal>
@@ -60,7 +60,7 @@ export function Standalone() {
 export function Floating() {
   return (
     <Drawer.Root defaultOpen modal={false}>
-      <Drawer.Trigger render={<Button>Open template insights</Button>} />
+      <Drawer.Trigger render={<Button>Open drawer</Button>} />
       <Drawer.Portal>
         {/* No Drawer.Backdrop — the floating variant is non-blocking. */}
         <Drawer.Popup variant="floating" aria-labelledby="insights-title">
@@ -78,7 +78,7 @@ export function Floating() {
             }}
           >
             <Drawer.Title id="insights-title" style={{ padding: 0 }}>
-              Template insights
+              Drawer title
             </Drawer.Title>
             <Drawer.Close
               render={
@@ -101,18 +101,18 @@ export function Floating() {
             >
               <Stack direction="column" gap="2">
                 <Text variant="muted" size="sm">
-                  Plans created
+                  Stat label
                 </Text>
                 <Text size="xl" weight="semibold">
-                  21
+                  Stat value
                 </Text>
               </Stack>
               <Stack direction="column" gap="2">
                 <Text variant="muted" size="sm">
-                  Avg. completion
+                  Stat label
                 </Text>
                 <Text size="xl" weight="semibold">
-                  ~20 days
+                  Stat value
                 </Text>
               </Stack>
             </Stack>
@@ -127,10 +127,10 @@ export function Floating() {
               }}
             >
               <Text size="md" weight="semibold">
-                Phase duration
+                Section title
               </Text>
               <Text variant="muted" size="sm">
-                These phases took outliers longer than average to complete.
+                Section description
               </Text>
             </Stack>
           </Stack>

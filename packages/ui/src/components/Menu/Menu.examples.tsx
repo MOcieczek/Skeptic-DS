@@ -50,14 +50,14 @@ export function ActionList() {
 // COMPOSITION.md §2): a single-select list of workspaces with a trailing
 // check on the current one, a divider, then a plain action row.
 export function WorkspaceSwitcher() {
-  const [workspace, setWorkspace] = React.useState("skeptic");
+  const [workspace, setWorkspace] = React.useState("workspace-1");
 
   return (
     <Menu.Root defaultOpen>
       <Menu.Trigger
         render={
           <Button variant="ghost">
-            Skeptic
+            Workspace 1
             <Icon size="sm">
               <NavArrowDown />
             </Icon>
@@ -68,24 +68,24 @@ export function WorkspaceSwitcher() {
         <Menu.Positioner sideOffset={4} align="start">
           <Menu.Popup style={{ minWidth: 220 }}>
             <Menu.RadioGroup value={workspace} onValueChange={setWorkspace}>
-              <Menu.RadioItem value="skeptic">
-                Skeptic
+              <Menu.RadioItem value="workspace-1">
+                Workspace 1
                 <Menu.RadioItemIndicator>
                   <Icon size="sm">
                     <Check />
                   </Icon>
                 </Menu.RadioItemIndicator>
               </Menu.RadioItem>
-              <Menu.RadioItem value="brightwell">
-                Brightwell Ltd
+              <Menu.RadioItem value="workspace-2">
+                Workspace 2
                 <Menu.RadioItemIndicator>
                   <Icon size="sm">
                     <Check />
                   </Icon>
                 </Menu.RadioItemIndicator>
               </Menu.RadioItem>
-              <Menu.RadioItem value="harbor">
-                Harbor &amp; Finch
+              <Menu.RadioItem value="workspace-3">
+                Workspace 3
                 <Menu.RadioItemIndicator>
                   <Icon size="sm">
                     <Check />

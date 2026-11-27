@@ -9,7 +9,7 @@ describe("Drawer", () => {
     render(<examples.Standalone />);
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveAttribute("data-slot", "drawer-popup");
-    expect(screen.getByText("Plan settings")).toBeInTheDocument();
+    expect(screen.getByText("Drawer title")).toBeInTheDocument();
   });
 
   it("closes when Drawer.Close is activated", async () => {

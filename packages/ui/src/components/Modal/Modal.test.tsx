@@ -9,7 +9,7 @@ describe("Modal", () => {
     render(<examples.Standalone />);
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveAttribute("data-slot", "modal-popup");
-    expect(screen.getByText("Share the plan")).toBeInTheDocument();
+    expect(screen.getByText("Modal title")).toBeInTheDocument();
   });
 
   it("closes when Modal.Close is activated", async () => {
