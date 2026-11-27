@@ -14,3 +14,21 @@
 
 .Card[data-radius="xxl"] { border-radius: var(--sk-radius-xxl); }
 .Card[data-radius="xl"] { border-radius: var(--sk-radius-xl); }
+
+/* Bleeds out through the Card's own padding (negative margin equal to it on
+   three sides) so the media fills edge-to-edge, then clips to only the
+   card's top corners — the bottom stays square against the content below. */
+.Media {
+  display: block;
+  overflow: hidden;
+  margin: calc(var(--sk-space-6) * -1) calc(var(--sk-space-6) * -1) 0;
+}
+
+.Card[data-radius="xxl"] > .Media {
+  border-top-left-radius: var(--sk-radius-xxl);
+  border-top-right-radius: var(--sk-radius-xxl);
+}
+.Card[data-radius="xl"] > .Media {
+  border-top-left-radius: var(--sk-radius-xl);
+  border-top-right-radius: var(--sk-radius-xl);
+}

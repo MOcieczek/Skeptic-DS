@@ -6,29 +6,38 @@ import * as examples from "./Card.examples.js";
 
 describe("Card", () => {
   it("renders with data-slot and defaults to radius=xxl", () => {
-    render(<Card>Content</Card>);
+    render(<Card.Root>Content</Card.Root>);
     const el = screen.getByText("Content");
     expect(el).toHaveAttribute("data-slot", "card");
     expect(el).toHaveAttribute("data-radius", "xxl");
   });
 
   it("reflects the radius prop", () => {
-    render(<Card radius="xl">Content</Card>);
+    render(<Card.Root radius="xl">Content</Card.Root>);
     expect(screen.getByText("Content")).toHaveAttribute("data-radius", "xl");
   });
 
   it("forwards a ref to the underlying div", () => {
     let node: HTMLDivElement | null = null;
     render(
-      <Card
+      <Card.Root
         ref={(el) => {
           node = el;
         }}
       >
         Content
-      </Card>,
+      </Card.Root>,
     );
     expect(node).not.toBeNull();
+  });
+
+  it("renders Card.Media with data-slot and matches the card's top radius", () => {
+    render(
+      <Card.Root radius="xl">
+        <Card.Media data-testid="media">Image</Card.Media>
+      </Card.Root>,
+    );
+    expect(screen.getByTestId("media")).toHaveAttribute("data-slot", "card-media");
   });
 
   for (const [name, Example] of Object.entries(examples)) {

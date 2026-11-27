@@ -7,7 +7,7 @@ import styles from "./Card.module.css";
 
 export type CardRadius = "xl" | "xxl";
 
-export interface CardProps extends useRender.ComponentProps<"div"> {
+export interface CardRootProps extends useRender.ComponentProps<"div"> {
   /**
    * `"xxl"` (default) for a card resting directly on the page canvas
    * (Dashboard's flat card grid, COMPOSITION.md §5); `"xl"` for a card
@@ -18,7 +18,9 @@ export interface CardProps extends useRender.ComponentProps<"div"> {
   radius?: CardRadius;
 }
 
-export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card(
+export type CardMediaProps = useRender.ComponentProps<"div">;
+
+const CardRoot = React.forwardRef<HTMLDivElement, CardRootProps>(function CardRoot(
   { render, radius = "xxl", ...otherProps },
   forwardedRef,
 ) {
@@ -37,3 +39,34 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card(
     props: mergeProps<"div">(defaultProps, otherProps),
   });
 });
+
+/**
+ * A full-bleed media slot for the first child of `Card.Root` — negative-
+ * margins itself out to the card's own edges (undoing `Card.Root`'s padding)
+ * and rounds only its top corners to match the card's `radius`. Put an
+ * `Image` inside, sized through this slot (a fixed `height` via `style`),
+ * same as `Image` is sized anywhere else (COMPOSITION.md §10).
+ */
+const CardMedia = React.forwardRef<HTMLDivElement, CardMediaProps>(function CardMedia(
+  { render, ...otherProps },
+  forwardedRef,
+) {
+  const internalRef = React.useRef<HTMLDivElement | null>(null);
+
+  const defaultProps = {
+    className: styles.Media,
+    "data-slot": "card-media",
+  };
+
+  return useRender({
+    defaultTagName: "div",
+    render,
+    ref: [forwardedRef, internalRef],
+    props: mergeProps<"div">(defaultProps, otherProps),
+  });
+});
+
+export const Card = {
+  Root: CardRoot,
+  Media: CardMedia,
+};
