@@ -53,7 +53,7 @@
 .Tab[data-active] {
   background-color: var(--sk-color-surface);
   color: var(--sk-color-fg);
-  box-shadow: var(--sk-shadow-xs);
+  box-shadow: var(--sk-shadow-sm);
 }
 
 .Tab[data-disabled] {

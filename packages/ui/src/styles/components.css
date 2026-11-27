@@ -202,7 +202,7 @@
 [data-slot="toggle"][data-pressed] {
   color: var(--sk-color-fg);
   background-color: var(--sk-color-surface);
-  box-shadow: var(--sk-shadow-xs);
+  box-shadow: var(--sk-shadow-sm);
 }
 [data-slot="toggle"]:focus-visible {
   outline: var(--sk-ring-width) solid var(--sk-color-ring);
