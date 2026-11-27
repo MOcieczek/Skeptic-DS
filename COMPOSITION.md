@@ -211,10 +211,17 @@ pattern across the whole product, not specific to one screen:
   segment lifted on a separate, much softer shadow than `shadow-level-3`; no
   token exists for this yet, add one if a product needs it). On the
   Dashboard/Settings screens, the same center slot instead holds the
-  existing `Search` component at `672px` wide — both are valid center-slot
-  occupants depending on the screen, and `TopBar.Center` doesn't lock to
-  either, so any other content (e.g. a different filter/action row) works
-  too.
+  existing `Search` component, given `style={{ width: "100%" }}` to fill the
+  slot — both are valid center-slot occupants depending on the screen, and
+  `TopBar.Center` doesn't lock to either, so any other content (e.g. a
+  different filter/action row) works too. The slot itself is centered on
+  `TopBar.Root`'s full width (not the space left between `Leading`/
+  `Trailing`) and capped to `--sk-layout-content-max-width` (`672px`, the
+  same token `Canvas`'s content column uses — see §1) — the component does
+  this automatically now, so a consumer no longer needs to size `Search` by
+  hand or pin `Leading`/`Trailing` to a fixed width to keep it aligned with
+  the page content below (contrast §14's note on the Python reference
+  generator, which still does its own arithmetic for this).
 - `TopBar.Trailing`: secondary `Button`s (`variant="outline"`), a `1px`
   divider between the button group and a final primary `Button`
   (`variant="default"`), gap `8px` throughout — or, on Dashboard/Settings, a
@@ -921,7 +928,15 @@ screenshot shows it.
   field to a second row) — never to widen the header to match a one-off
   page.
 - **Sizing `Search` to match that column: style the wrapper, not the
-  input.** `Search`'s (and `TextField`'s) `style`/other DOM props land on
+  input.** This bullet describes `visual-references/scripts/helpers.py`'s
+  own `header()`/`canvas()` builders, which replicate the Header/Canvas
+  look in Python rather than rendering the real `TopBar`/`Canvas` React
+  components — so they have to do this arithmetic by hand. The real
+  components don't: `TopBar.Center` centers and caps itself to
+  `--sk-layout-content-max-width` automatically (§4), so in actual product
+  code just give `Search` `style={{ width: "100%" }}` and move on. The rest
+  of this bullet still applies as-is to `helpers.py`. `Search`'s (and
+  `TextField`'s) `style`/other DOM props land on
   the inner `<input>` via `useRender` — never on the outer box that actually
   draws the border/background/icon padding a reader sees as "the search
   field." Giving the input itself `width: 672` doesn't make that visible box
@@ -939,8 +954,9 @@ screenshot shows it.
   prevent overflow on a narrow viewport) silently shrinks the search box
   below `672px` — still centered, so the mismatch is easy to miss in a quick
   look, but its edges end up inset further than the content column's. The
-  side clusters have no pinned width of their own (§4 pins `672px` for
-  `Search`, nothing for the side slots), so narrow them, not the search.
+  side clusters have no pinned width of their own (§4 caps the center slot —
+  and so `Search` — at `672px`, nothing for the side slots), so narrow them,
+  not the search.
 - Reference: `visual-references/reference-drawer-edge`'s "Your team" panel,
   `-modal-checklist`'s action toolbar, `-popover`'s filter tabs,
   `-drawer-floating`'s "Speeding up phases" table, `-content`'s attachments

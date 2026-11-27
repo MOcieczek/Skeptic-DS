@@ -14,10 +14,11 @@ apps/sandbox/      the internal project (in client forks: the client product)
 
 See [`CLAUDE.md`](./CLAUDE.md) for the full operating rules,
 [`CONTRACT.md`](./CONTRACT.md) for the public contract other tools (Brand
-Canvas) can rely on, [`COMPOSITION.md`](./COMPOSITION.md) for assembling
-components into page-level organisms, and
-[`RESPONSIVE.md`](./RESPONSIVE.md) for how components behave as the
-viewport changes — this is a desktop-first system, but every component must
+Canvas) can rely on, [`USAGE.md`](./USAGE.md) for which component to reach
+for and why (Modal vs. Drawer vs. Popover, Switch vs. Checkbox, Badge vs.
+Chip, ...), [`COMPOSITION.md`](./COMPOSITION.md) for assembling components
+into page-level organisms, and [`RESPONSIVE.md`](./RESPONSIVE.md) for how
+components behave as the viewport changes — this is a desktop-first system, but every component must
 stay usable (no clipped content, no page-level horizontal scroll) as the
 viewport narrows. [`visual-references/`](./visual-references/) has
 `COMPOSITION.md`'s organisms built as real, running examples (Dashboard,
@@ -89,7 +90,7 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Field.Root/Label/Control/Description/Error` | Base UI `Field` (`@base-ui/react/field`) | `Field.Control` renders the `<input>` and carries `data-slot="input"`, so it's styled identically to a standalone `Input`. |
 | `Separator`                         | Base UI `Separator` (`@base-ui/react/separator`) | `orientation` prop passes straight through and sets `data-orientation`. |
 | `Text`                              | plain element (`as` prop, default `<span>`)       | `variant`: `body` \| `muted` \| `subtle` \| `danger` (default `"body"`). `size`: `xs` \| `sm` \| `md` \| `lg` \| `xl` (default `"md"`). `weight`: `normal` \| `medium` \| `semibold` (default `"normal"`). |
-| `Toggle` / `ToggleGroup`            | Base UI `Toggle`/`ToggleGroup`      | Single or grouped pressed-state buttons. |
+| `Toggle` / `ToggleGroup`            | Base UI `Toggle`/`ToggleGroup`      | A toggle is always a group of at least 2 pressed-state buttons — never a single one. `ToggleGroup`'s `items` prop (`{ value, label, "aria-label"?, disabled? }[]`) renders one `Toggle` per entry, so the number of buttons is just the length of that list; pass `children` instead to compose `Toggle`s by hand (e.g. icon-only items). `multiple` allows more than one pressed at once. |
 | `ScrollArea`                        | Base UI `ScrollArea`                | `.Root/.Viewport/.Scrollbar/.Thumb`. |
 | `Tooltip`                           | Base UI `Tooltip`                   | `.Root/.Trigger/.Portal/.Positioner/.Popup`. |
 | `Modal`                              | Base UI `Dialog`                    | `.Root/.Trigger/.Portal/.Backdrop/.Popup/.Title/.Description/.Close`. Centered, page-blocking. See `COMPOSITION.md` for layout and for choosing Modal vs Popover vs Drawer. |
@@ -105,8 +106,8 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Panel`                              | plain element (`useRender`)        | A floating surface with `Drawer`'s `floating` variant's exact visual weight (`radius-xl`, `shadow-level-2`) but none of Dialog's machinery — no trigger, no open/close state, no backdrop. For chrome that stays open alongside a canvas (an inspector, a layers list) rather than appearing/disappearing like an overlay. Positioning is the consumer's job, same as `Card`. |
 | `Toolbar`                            | plain element (`useRender`)        | A floating pill (`radius-full`, `shadow-level-2`) of icon-only `Button`s; separate unrelated groups with the existing `Separator orientation="vertical"` rather than a new part. Positioning is the consumer's job, same as `Panel`. |
 | `ListItem`                           | plain element (`useRender`)        | `.Root/.Content/.Title/.Subtitle/.Actions`. The system's most-reused row layout (`COMPOSITION.md` §6): a leading `Thumbnail` (not wrapped — drop one in directly), a truncated one-line title + muted subtitle column, and a trailing `Actions` cluster hidden until the row is hovered/focused. Promotes what was previously a hand-composed `Stack` recipe into a real component. |
-| `TopBar`                             | plain element (`useRender`)        | `.Root/.Leading/.Center/.Trailing`. The app's top bar — promotes `COMPOSITION.md` §4's "Header" organism into a real component. Fixed `64px` height; `.Leading`/`.Trailing` size to their own content, `.Center` is a flexible slot that centers whatever it's given (a segmented Tabs-like control, `Search`, or anything else). No background of its own — sits on the page's own `--sk-color-bg-subtle`. |
-| `Canvas`                             | plain element (`useRender`)        | The white surface a page's content sits on — promotes `COMPOSITION.md` §1's shell into a real component. Inset from the page's `--sk-color-bg-subtle` background — only a free corner (visible gap before the real screen edge) is rounded, a flush one is square — scrolls its own content, and holds it to the system's fixed `672px` reading column. `align`: `center` (default) \| `start`. `attach`: `top` (default, flush+rounded under a `TopBar`, inset+rounded at the bottom) \| `both` (also flush+square at the bottom) \| `none` (inset+rounded on every edge, floating). |
+| `TopBar`                             | plain element (`useRender`)        | `.Root/.Leading/.Center/.Trailing`. The app's top bar — promotes `COMPOSITION.md` §4's "Header" organism into a real component. Fixed `64px` height; `.Leading`/`.Trailing` size to their own content, `.Center` is a flexible slot that centers whatever it's given (a segmented Tabs-like control, `Search`, or anything else) — centered on the bar's own full width and capped to `--sk-layout-content-max-width` (the same `672px` `Canvas` uses), so it lines up with the page content below it regardless of `.Leading`/`.Trailing`'s own widths. No background of its own — sits on the page's own `--sk-color-bg-subtle`. |
+| `Canvas`                             | plain element (`useRender`)        | The white surface a page's content sits on — promotes `COMPOSITION.md` §1's shell into a real component. Inset from the page's `--sk-color-bg-subtle` background — only a free corner (visible gap before the real screen edge) is rounded, a flush one is square — scrolls its own content, and holds it to the system's fixed reading column (`--sk-layout-content-max-width`, `672px` — shared with `TopBar.Center`). `align`: `center` (default) \| `start`. `attach`: `top` (default, flush+rounded under a `TopBar`, inset+rounded at the bottom) \| `both` (also flush+square at the bottom) \| `none` (inset+rounded on every edge, floating). |
 
 Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
 Checkbox, Select, Toast, etc.) land in Phase 2/3; `Tabs`,

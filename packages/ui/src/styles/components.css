@@ -142,73 +142,9 @@
 
 /* Text moved to components/Text/Text.module.css (Phase 2). */
 
-/* -----------------------------------------------------------------------------
-   8. TOGGLE / TOGGLE GROUP  (Base UI Toggle + Toggle Group primitives)
-   <ToggleGroup data-slot="toggle-group">
-     <Toggle data-slot="toggle" value="…">
-   -------------------------------------------------------------------------- */
-[data-slot="toggle-group"] {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--sk-space-1);
-  border-radius: var(--sk-radius-full);
-  background-color: var(--sk-color-accent);
-  /* Hug its content rather than stretching full-width when it's a flex
-     item in a container that stretches children on the cross axis (e.g. a
-     column Stack). */
-  align-self: flex-start;
-  /* Scrolls rather than overflowing the page when the group is wider than
-     its container (narrow viewport, more items than fit). */
-  max-width: 100%;
-  overflow-x: auto;
-}
-[data-slot="toggle"] {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sk-space-3);
-  height: 36px;
-  padding-inline: var(--sk-space-5);
-  font-family: var(--sk-font-family-sans);
-  font-size: var(--sk-font-size-md);
-  font-weight: var(--sk-font-weight-medium);
-  color: var(--sk-color-fg-muted);
-  background: none;
-  border: none;
-  border-radius: var(--sk-radius-full);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
-              color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
-              box-shadow var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
-}
-/* A discreet divider between adjacent items — hidden next to whichever item is pressed,
-   since that item's own pill background already reads as the separation there. */
-[data-slot="toggle"]:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 25%;
-  bottom: 25%;
-  width: 1px;
-  background-color: var(--sk-color-border);
-}
-[data-slot="toggle"][data-pressed]::after,
-[data-slot="toggle"]:has(+ [data-pressed])::after {
-  background-color: transparent;
-}
-[data-slot="toggle"]:hover:not([data-pressed]) { color: var(--sk-color-fg); }
-[data-slot="toggle"][data-pressed] {
-  color: var(--sk-color-fg);
-  background-color: var(--sk-color-surface);
-  box-shadow: var(--sk-shadow-sm);
-}
-[data-slot="toggle"]:focus-visible {
-  outline: var(--sk-ring-width) solid var(--sk-color-ring);
-  outline-offset: var(--sk-ring-offset);
-}
-[data-slot="toggle"][data-disabled] { color: var(--sk-color-fg-disabled); cursor: not-allowed; pointer-events: none; }
+/* Toggle moved to components/Toggle/Toggle.module.css (Phase 2). */
+
+/* ToggleGroup moved to components/ToggleGroup/ToggleGroup.module.css (Phase 2). */
 
 /* -----------------------------------------------------------------------------
    9. SCROLL AREA  (Base UI Scroll Area primitive)

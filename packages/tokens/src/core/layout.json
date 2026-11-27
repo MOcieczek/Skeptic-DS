@@ -1,0 +1,5 @@
+{
+  "layout": {
+    "content-max-width": { "$type": "dimension", "$value": "672px" }
+  }
+}

@@ -1,0 +1,15 @@
+.Root {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sk-space-1);
+  border-radius: var(--sk-radius-full);
+  background-color: var(--sk-color-accent);
+  /* Hug its content rather than stretching full-width when it's a flex
+     item in a container that stretches children on the cross axis (e.g. a
+     column Stack). */
+  align-self: flex-start;
+  /* Scrolls rather than overflowing the page when the group is wider than
+     its container (narrow viewport, more items than fit). */
+  max-width: 100%;
+  overflow-x: auto;
+}

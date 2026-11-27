@@ -1,0 +1,49 @@
+.Toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sk-space-3);
+  height: 36px;
+  padding-inline: var(--sk-space-5);
+  font-family: var(--sk-font-family-sans);
+  font-size: var(--sk-font-size-md);
+  font-weight: var(--sk-font-weight-medium);
+  color: var(--sk-color-fg-muted);
+  background: none;
+  border: none;
+  border-radius: var(--sk-radius-full);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
+              color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
+              box-shadow var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
+}
+
+/* A discreet divider between adjacent items — hidden next to whichever item is pressed,
+   since that item's own pill background already reads as the separation there. */
+.Toggle:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background-color: var(--sk-color-border);
+}
+.Toggle[data-pressed]::after,
+.Toggle:has(+ [data-pressed])::after {
+  background-color: transparent;
+}
+
+.Toggle:hover:not([data-pressed]) { color: var(--sk-color-fg); }
+.Toggle[data-pressed] {
+  color: var(--sk-color-fg);
+  background-color: var(--sk-color-surface);
+  box-shadow: var(--sk-shadow-sm);
+}
+.Toggle:focus-visible {
+  outline: var(--sk-ring-width) solid var(--sk-color-ring);
+  outline-offset: var(--sk-ring-offset);
+}
+.Toggle[data-disabled] { color: var(--sk-color-fg-disabled); cursor: not-allowed; pointer-events: none; }

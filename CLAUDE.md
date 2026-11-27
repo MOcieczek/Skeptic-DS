@@ -13,6 +13,12 @@ is missing something a product genuinely needs, add it to the system (see
 
 ## Composing a screen
 
+Not sure which component fits a given need (Modal vs. Drawer vs. Popover,
+Switch vs. Checkbox, Badge vs. Chip, ...)? Check
+[`USAGE.md`](./USAGE.md) first — it documents when to reach for each
+component, grounded in this system's own `.meta.ts` files and in published
+guidance from established component libraries, not invented.
+
 Before assembling any page-level surface (a dashboard, a list, a settings
 panel, a modal, an app header) — in `apps/*` or in a consuming product —
 check [`visual-references/`](./visual-references/) first: real, running

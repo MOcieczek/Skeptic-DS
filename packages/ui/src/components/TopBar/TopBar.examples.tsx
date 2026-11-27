@@ -40,7 +40,7 @@ export function Default() {
     <TopBar.Root>
       <Leading />
       <TopBar.Center>
-        <Search label="Search plans, customers, templates" placeholder="Search plans, customers, templates" style={{ width: 672, maxWidth: "100%" }} />
+        <Search label="Search plans, customers, templates" placeholder="Search plans, customers, templates" style={{ width: "100%" }} />
       </TopBar.Center>
       <TopBar.Trailing>
         <Avatar.Root size="md" aria-label="Tomasz Keaton">
@@ -58,7 +58,7 @@ export function WithActionButtons() {
     <TopBar.Root>
       <Leading />
       <TopBar.Center>
-        <Search label="Search plans, customers, templates" placeholder="Search plans, customers, templates" style={{ width: 672, maxWidth: "100%" }} />
+        <Search label="Search plans, customers, templates" placeholder="Search plans, customers, templates" style={{ width: "100%" }} />
       </TopBar.Center>
       <TopBar.Trailing>
         <Button variant="outline">Import</Button>

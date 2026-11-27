@@ -101,11 +101,11 @@ export type {
 export { Search } from "./components/Search/Search.js";
 export type { SearchProps } from "./components/Search/Search.js";
 
-export { Toggle } from "./components/Toggle.js";
-export type { ToggleProps } from "./components/Toggle.js";
+export { Toggle } from "./components/Toggle/Toggle.js";
+export type { ToggleProps } from "./components/Toggle/Toggle.js";
 
-export { ToggleGroup } from "./components/ToggleGroup.js";
-export type { ToggleGroupProps } from "./components/ToggleGroup.js";
+export { ToggleGroup } from "./components/ToggleGroup/ToggleGroup.js";
+export type { ToggleGroupProps, ToggleGroupItem } from "./components/ToggleGroup/ToggleGroup.js";
 
 export { ScrollArea } from "./components/ScrollArea.js";
 export type {

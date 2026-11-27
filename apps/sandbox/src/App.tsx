@@ -491,14 +491,27 @@ export function App() {
         </Heading>
 
         <Stack direction="row" gap="6" align="center" wrap>
-          <ToggleGroup defaultValue={["general"]}>
-            <Toggle value="general">General</Toggle>
-            <Toggle value="attributes">Attributes</Toggle>
-            <Toggle value="activity">Activity</Toggle>
-            <Toggle value="other">Other</Toggle>
-          </ToggleGroup>
+          <ToggleGroup
+            aria-label="Section"
+            defaultValue={["general"]}
+            items={[
+              { value: "general", label: "General" },
+              { value: "attributes", label: "Attributes" },
+              { value: "activity", label: "Activity" },
+              { value: "other", label: "Other" },
+            ]}
+          />
 
-          <ToggleGroup defaultValue={["center"]}>
+          <ToggleGroup
+            aria-label="View"
+            defaultValue={["list"]}
+            items={[
+              { value: "list", label: "List" },
+              { value: "grid", label: "Grid" },
+            ]}
+          />
+
+          <ToggleGroup aria-label="Text alignment" defaultValue={["center"]}>
             <Toggle value="left" aria-label="Align left">
               <Icon size="sm"><AlignLeft /></Icon>
             </Toggle>
@@ -735,7 +748,7 @@ export function App() {
               </Thumbnail.Root>
             </TopBar.Leading>
             <TopBar.Center>
-              <Search label="Search" placeholder="Search" style={{ width: 200 }} />
+              <Search label="Search" placeholder="Search" style={{ width: "100%" }} />
             </TopBar.Center>
             <TopBar.Trailing>
               <Avatar.Root size="md" aria-label="Tomasz Keaton">
@@ -743,14 +756,7 @@ export function App() {
               </Avatar.Root>
             </TopBar.Trailing>
           </TopBar.Root>
-          <Canvas>
-            <Heading level={2} size={3}>
-              Recent plans
-            </Heading>
-            <Text variant="muted" size="sm">
-              Your onboarding plans will appear here.
-            </Text>
-          </Canvas>
+          <Canvas />
         </Stack>
 
         <Stack direction="row" gap="6" wrap>

@@ -2,30 +2,47 @@
    between the three clusters. No background of its own — it sits directly
    on the page's own background (--sk-color-bg-subtle). */
 .Root {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   height: 64px;
   padding: 0 var(--sk-space-6);
   gap: var(--sk-space-6);
 }
 
 .Leading {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: var(--sk-space-6);
   flex-shrink: 0;
 }
 
+/* Centered on the bar's own full width, not on the space left between
+   .Leading/.Trailing — those two can be different widths, which would
+   otherwise skew a flex-centered .Center off the page's true horizontal
+   center. Capped to the same --sk-layout-content-max-width Canvas's content
+   column uses, so whatever sits here (typically Search) lines up with the
+   page content below it. */
 .Center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1;
-  min-width: 0;
+  width: var(--sk-layout-content-max-width);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .Trailing {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: var(--sk-space-4);

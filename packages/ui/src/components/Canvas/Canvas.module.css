@@ -52,11 +52,13 @@
 .Root[data-align="start"] .Scroll { align-items: flex-start; }
 
 /* The system's one reading/list column width (COMPOSITION.md §1) — fixed,
-   never widened to match a wider canvas. */
+   never widened to match a wider canvas. Shares --sk-layout-content-max-width
+   with TopBar.Center so a page's search/filter row lines up with its own
+   content below. */
 .Content {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   gap: var(--sk-space-10);
-  width: 672px;
+  width: var(--sk-layout-content-max-width);
 }

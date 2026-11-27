@@ -27,11 +27,14 @@ const TopBarLeading = React.forwardRef<HTMLElement, TopBarLeadingProps>(function
   });
 });
 
-/** The flexible middle slot — centers whatever it's given in the space left
- * between `.Leading` and `.Trailing`. COMPOSITION.md §4 documents a
- * segmented Tabs-like control and the existing `Search` component as valid
- * occupants depending on the screen; this slot doesn't lock to either, so
- * any other content works too. */
+/** The flexible middle slot — centered on the bar's own full width (not the
+ * space left between `.Leading`/`.Trailing`, which skews off-center when
+ * those two differ in width) and capped to the same
+ * `--sk-layout-content-max-width` `Canvas`'s content column uses, so
+ * whatever sits here lines up with the page content below it. COMPOSITION.md
+ * §4 documents a segmented Tabs-like control and the existing `Search`
+ * component as valid occupants depending on the screen; this slot doesn't
+ * lock to either, so any other content works too. */
 const TopBarCenter = React.forwardRef<HTMLElement, TopBarCenterProps>(function TopBarCenter(
   { render, ...otherProps },
   forwardedRef,
