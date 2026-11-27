@@ -9,7 +9,7 @@ export const meta: ComponentMeta = {
   parts: ["Chip"],
   props: {
     leadingIcon: "ReactNode",
-    statusColor: "ChipStatusColor",
+    statusColor: ["gray", "red", "green", "yellow", "blue", "purple", "pink", "teal", "orange"],
     trailingIcon: "ReactNode",
     selected: "boolean",
     onRemove: "() => void",
