@@ -820,16 +820,15 @@
                                         "children": "Nov 3"
                                       },
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "T",
-                                          "shape": "circle",
                                           "size": "sm",
                                           "color": "blue"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "T"
                                           }
                                         ]
@@ -881,16 +880,15 @@
                                         "children": "Nov 5"
                                       },
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "A",
-                                          "shape": "circle",
                                           "size": "sm",
                                           "color": "pink"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "A"
                                           }
                                         ]
@@ -942,16 +940,15 @@
                                         "children": "Nov 6"
                                       },
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "P",
-                                          "shape": "circle",
                                           "size": "sm",
                                           "color": "yellow"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "P"
                                           }
                                         ]
@@ -1079,16 +1076,15 @@
                                         "children": "Nov 20"
                                       },
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "T",
-                                          "shape": "circle",
                                           "size": "sm",
                                           "color": "blue"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "T"
                                           }
                                         ]
@@ -1139,16 +1135,15 @@
                                         "children": "Nov 28"
                                       },
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "A",
-                                          "shape": "circle",
                                           "size": "sm",
                                           "color": "pink"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "A"
                                           }
                                         ]
@@ -1199,16 +1194,15 @@
                                         "children": "Dec 2"
                                       },
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "P",
-                                          "shape": "circle",
                                           "size": "sm",
                                           "color": "yellow"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "P"
                                           }
                                         ]
@@ -1259,16 +1253,15 @@
                                         "children": "Dec 10"
                                       },
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "T",
-                                          "shape": "circle",
                                           "size": "sm",
                                           "color": "blue"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "T"
                                           }
                                         ]

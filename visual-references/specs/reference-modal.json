@@ -672,21 +672,20 @@
                         },
                         "children": [
                           {
-                            "component": "ThumbnailRoot",
+                            "component": "AvatarRoot",
                             "props": {
-                              "aria-label": "Tomasz Keaton",
-                              "shape": "circle"
+                              "aria-label": "Tomasz Keaton"
                             },
                             "children": [
                               {
-                                "component": "ThumbnailImage",
+                                "component": "AvatarImage",
                                 "props": {
                                   "src": "/demo/avatar.webp",
                                   "alt": "Tomasz Keaton"
                                 }
                               },
                               {
-                                "component": "ThumbnailFallback",
+                                "component": "AvatarFallback",
                                 "children": "T"
                               }
                             ]
@@ -776,15 +775,14 @@
                         },
                         "children": [
                           {
-                            "component": "ThumbnailRoot",
+                            "component": "AvatarRoot",
                             "props": {
                               "aria-label": "Aiko Devereux",
-                              "shape": "circle",
                               "color": "purple"
                             },
                             "children": [
                               {
-                                "component": "ThumbnailFallback",
+                                "component": "AvatarFallback",
                                 "children": "A"
                               }
                             ]
@@ -874,15 +872,14 @@
                         },
                         "children": [
                           {
-                            "component": "ThumbnailRoot",
+                            "component": "AvatarRoot",
                             "props": {
                               "aria-label": "Priya Nakamura",
-                              "shape": "circle",
                               "color": "orange"
                             },
                             "children": [
                               {
-                                "component": "ThumbnailFallback",
+                                "component": "AvatarFallback",
                                 "children": "P"
                               }
                             ]

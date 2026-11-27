@@ -13,14 +13,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers import *  # noqa: F401,F403,E402
 from helpers import (  # noqa: E402
-    S, node, stack, text, icon, thumb, button, icon_button, list_row, muted,
+    S, node, stack, text, icon, thumb, avatar, button, icon_button, list_row, muted,
     status, header, canvas, page, section, plan_rows, write_spec,
 )
 
 
 def person_row(name, email, initials, role, image=None):
     return list_row(
-        thumb(name, initials, "circle", color=label_color(name), image=image),
+        avatar(name, initials, color=label_color(name), image=image),
         name,
         text(email, "md", variant="muted"),
         [button(role, "ghost", "md", trailing="NavArrowDown")],
@@ -183,8 +183,15 @@ def nav_item(label, active=False):
 
 
 def upload_row(label, content, shape, button_label, color=None, image=None):
+    # "circle" is a person's own profile photo (Avatar); anything else (a company
+    # logo) is still Thumbnail's always-square icon tile.
+    tile = (
+        avatar(label, content, "lg", color=color, image=image)
+        if shape == "circle"
+        else thumb(label, content, shape, "lg", color=color, image=image)
+    )
     return stack("row", "center", children=[
-        thumb(label, content, shape, "lg", color=color, image=image),
+        tile,
         stack("row", children=[button(button_label, "outline", "md"), button("Remove", "ghost", "md")], gap=S(3)),
     ], gap=S(6))
 
@@ -312,7 +319,7 @@ def task_row(name, done, due, assignee_initials):
         node("Checkbox", {"aria-label": name, "defaultChecked": done}),
         text(name, "sm", variant="muted" if done else None, flex=1, minWidth=0, textDecoration="line-through" if done else "none"),
         text(due, "sm", variant="muted", width=72, textAlign="right"),
-        thumb(assignee_initials, assignee_initials, "circle", "sm", color=label_color(assignee_initials)),
+        avatar(assignee_initials, assignee_initials, "sm", color=label_color(assignee_initials)),
     ], gap=S(3), padding=f"{S(2)} 0 {S(2)} {S(8)}", boxSizing="border-box")
 
 

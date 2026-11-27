@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers import *  # noqa: F401,F403,E402
-from helpers import S, node, stack, text, icon, thumb, icon_tile, button, icon_button, list_row, muted, status, header, canvas, page, section, plan_rows, write_spec, label_color, TOMASZ_AVATAR  # noqa: E402
+from helpers import S, node, stack, text, icon, thumb, avatar, icon_tile, button, icon_button, list_row, muted, status, header, canvas, page, section, plan_rows, write_spec, label_color, TOMASZ_AVATAR  # noqa: E402
 
 # ───────────── 1. Dashboard ─────────────
 def dashboard():
@@ -68,7 +68,7 @@ def dashboard():
 # ───────────── 2. Modal: Share (COMPOSITION.md §7) ─────────────
 def person_row(name, email, initials, role, image=None):
     return list_row(
-        thumb(name, initials, "circle", color=label_color(name), image=image),
+        avatar(name, initials, color=label_color(name), image=image),
         name,
         text(email, "md", variant="muted"),
         [button(role, "ghost", "md", trailing="NavArrowDown")],

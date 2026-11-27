@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers import *  # noqa: F401,F403,E402
 from helpers import (  # noqa: E402
-    S, node, stack, text, icon, thumb, button, icon_button, list_row, muted,
+    S, node, stack, text, icon, thumb, avatar, button, icon_button, list_row, muted,
     status, header, canvas, page, section, plan_rows, write_spec,
 )
 
@@ -76,7 +76,7 @@ def team_row(name, initials, joined, email, role):
         text(joined, "md", color="var(--sk-color-fg-success)", flexShrink=0, whiteSpace="nowrap"),
     ], gap=S(2), minWidth=0)
     return list_row(
-        thumb(name, initials, "circle", color=label_color(name)),
+        avatar(name, initials, color=label_color(name)),
         title_row,
         truncated(text(email, "md", variant="muted")),
         [button(role, "ghost", "md", trailing="NavArrowDown"), icon_button("More", "MoreVert", "ghost", "sm")],

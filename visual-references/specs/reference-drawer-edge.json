@@ -873,15 +873,14 @@
                                     },
                                     "children": [
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "Aiko Devereux",
-                                          "shape": "circle",
                                           "color": "purple"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "A"
                                           }
                                         ]
@@ -1035,15 +1034,14 @@
                                     },
                                     "children": [
                                       {
-                                        "component": "ThumbnailRoot",
+                                        "component": "AvatarRoot",
                                         "props": {
                                           "aria-label": "Priya Nakamura",
-                                          "shape": "circle",
                                           "color": "orange"
                                         },
                                         "children": [
                                           {
-                                            "component": "ThumbnailFallback",
+                                            "component": "AvatarFallback",
                                             "children": "P"
                                           }
                                         ]

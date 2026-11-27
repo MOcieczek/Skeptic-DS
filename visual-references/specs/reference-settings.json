@@ -356,22 +356,21 @@
                                 },
                                 "children": [
                                   {
-                                    "component": "ThumbnailRoot",
+                                    "component": "AvatarRoot",
                                     "props": {
                                       "aria-label": "Tomasz Keaton",
-                                      "shape": "circle",
                                       "size": "lg"
                                     },
                                     "children": [
                                       {
-                                        "component": "ThumbnailImage",
+                                        "component": "AvatarImage",
                                         "props": {
                                           "src": "/demo/avatar.webp",
                                           "alt": "Tomasz Keaton"
                                         }
                                       },
                                       {
-                                        "component": "ThumbnailFallback",
+                                        "component": "AvatarFallback",
                                         "children": "T"
                                       }
                                     ]
