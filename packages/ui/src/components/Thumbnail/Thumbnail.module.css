@@ -69,19 +69,16 @@
   color: var(--sk-color-swatch-orange-fg);
 }
 
-.Thumbnail[data-shape="circle"] {
-  border-radius: var(--sk-radius-full);
-}
-.Thumbnail[data-shape="square"][data-size="sm"] {
+.Thumbnail[data-size="sm"] {
   border-radius: var(--sk-radius-sm);
 }
-.Thumbnail[data-shape="square"][data-size="md"] {
+.Thumbnail[data-size="md"] {
   border-radius: var(--sk-radius-md);
 }
-.Thumbnail[data-shape="square"][data-size="lg"] {
+.Thumbnail[data-size="lg"] {
   border-radius: var(--sk-radius-lg);
 }
-.Thumbnail[data-shape="square"][data-size="xl"] {
+.Thumbnail[data-size="xl"] {
   border-radius: var(--sk-radius-xl);
 }
 

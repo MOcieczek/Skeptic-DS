@@ -5,7 +5,7 @@ import { Thumbnail } from "./Thumbnail.js";
 import * as examples from "./Thumbnail.examples.js";
 
 describe("Thumbnail", () => {
-  it("renders with data-slot and defaults to size=lg, shape=square", () => {
+  it("renders with data-slot and defaults to size=lg", () => {
     render(
       <Thumbnail.Root aria-label="Skeptic">
         <Thumbnail.Fallback>OP</Thumbnail.Fallback>
@@ -13,7 +13,6 @@ describe("Thumbnail", () => {
     );
     const el = screen.getByText("OP").closest('[data-slot="thumbnail"]');
     expect(el).toHaveAttribute("data-size", "lg");
-    expect(el).toHaveAttribute("data-shape", "square");
   });
 
   it("reflects the size prop", () => {
@@ -23,15 +22,6 @@ describe("Thumbnail", () => {
       </Thumbnail.Root>,
     );
     expect(screen.getByText("OP").closest('[data-slot="thumbnail"]')).toHaveAttribute("data-size", "xl");
-  });
-
-  it("reflects the shape prop", () => {
-    render(
-      <Thumbnail.Root aria-label="Priya Nakamura" shape="circle">
-        <Thumbnail.Fallback>PN</Thumbnail.Fallback>
-      </Thumbnail.Root>,
-    );
-    expect(screen.getByText("PN").closest('[data-slot="thumbnail"]')).toHaveAttribute("data-shape", "circle");
   });
 
   it("renders the fallback's data-slot when there's no image", () => {

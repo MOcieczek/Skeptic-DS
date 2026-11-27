@@ -10,11 +10,11 @@ import { ListItem } from "./ListItem.js";
 function PlanRow({ forceHover }: { forceHover?: boolean }) {
   return (
     <ListItem.Root style={forceHover ? { backgroundColor: "var(--sk-color-bg-subtle)" } : undefined}>
-      <Thumbnail.Root shape="square" color="blue" aria-label="Passport Ltd">
+      <Thumbnail.Root color="blue" aria-label="Thumbnail">
         <Thumbnail.Fallback>P</Thumbnail.Fallback>
       </Thumbnail.Root>
       <ListItem.Content>
-        <ListItem.Title>Onboarding plan for Passport Ltd</ListItem.Title>
+        <ListItem.Title>List item title</ListItem.Title>
         <ListItem.Subtitle>
           <Icon size="sm" style={{ color: "var(--sk-color-fg)" }}>
             <PlaySolid />
@@ -26,7 +26,7 @@ function PlanRow({ forceHover }: { forceHover?: boolean }) {
       </ListItem.Content>
       <ListItem.Actions style={forceHover ? { opacity: 1, pointerEvents: "auto" } : undefined}>
         <Button variant="ghost" size="sm">
-          Open in Hubspot
+          Open
         </Button>
         <Button icon label="More actions" variant="ghost" size="sm">
           <Icon size="sm">
@@ -39,7 +39,7 @@ function PlanRow({ forceHover }: { forceHover?: boolean }) {
 }
 
 /** At rest the row is text-only — hover it (or tab to an action inside it)
- * to reveal "Open in Hubspot" and the overflow menu. */
+ * to reveal "Open" and the overflow menu. */
 export function Default() {
   return (
     <div style={{ width: 420 }}>
@@ -64,18 +64,18 @@ export function MultipleDetails() {
   return (
     <div style={{ width: 420 }}>
       <ListItem.Root>
-        <Thumbnail.Root shape="square" color="purple" aria-label="Acme Corp">
+        <Thumbnail.Root color="purple" aria-label="Thumbnail">
           <Thumbnail.Fallback>A</Thumbnail.Fallback>
         </Thumbnail.Root>
         <ListItem.Content>
-          <ListItem.Title>Brief title</ListItem.Title>
+          <ListItem.Title>List item title</ListItem.Title>
           <ListItem.Subtitle>
             <ListItem.Details>
               <Text size="md" variant="muted">
-                Acme Corp
+                List item detail 1
               </Text>
               <Text size="md" variant="muted">
-                2 hours ago
+                List item detail 2
               </Text>
             </ListItem.Details>
           </ListItem.Subtitle>
@@ -92,21 +92,21 @@ export function DetailsAboveTitle() {
   return (
     <div style={{ width: 420 }}>
       <ListItem.Root>
-        <Thumbnail.Root shape="square" color="purple" aria-label="Acme Corp">
+        <Thumbnail.Root color="purple" aria-label="Thumbnail">
           <Thumbnail.Fallback>A</Thumbnail.Fallback>
         </Thumbnail.Root>
         <ListItem.Content>
           <ListItem.Subtitle>
             <ListItem.Details>
               <Text size="md" variant="muted">
-                Acme Corp
+                List item detail 1
               </Text>
               <Text size="md" variant="muted">
-                2 hours ago
+                List item detail 2
               </Text>
             </ListItem.Details>
           </ListItem.Subtitle>
-          <ListItem.Title>Brief title</ListItem.Title>
+          <ListItem.Title>List item title</ListItem.Title>
         </ListItem.Content>
       </ListItem.Root>
     </div>
@@ -121,7 +121,7 @@ export function TrailingContent() {
     <div style={{ width: 420 }}>
       <ListItem.Root>
         <ListItem.Content>
-          <ListItem.Title>A hiring post</ListItem.Title>
+          <ListItem.Title>List item title</ListItem.Title>
           <ListItem.Subtitle>
             <Text size="md" variant="muted">
               Approved
@@ -129,10 +129,10 @@ export function TrailingContent() {
           </ListItem.Subtitle>
         </ListItem.Content>
         <ListItem.Trailing>
-          <Thumbnail.Root shape="square" color="teal" aria-label="Brand A">
+          <Thumbnail.Root color="teal" aria-label="Thumbnail A">
             <Thumbnail.Fallback>A</Thumbnail.Fallback>
           </Thumbnail.Root>
-          <Thumbnail.Root shape="square" color="blue" aria-label="Brand B">
+          <Thumbnail.Root color="blue" aria-label="Thumbnail B">
             <Thumbnail.Fallback>B</Thumbnail.Fallback>
           </Thumbnail.Root>
         </ListItem.Trailing>
@@ -147,11 +147,11 @@ export function StackedRows() {
   return (
     <div style={{ width: 420, display: "flex", flexDirection: "column" }}>
       <ListItem.Root>
-        <Thumbnail.Root shape="square" color="blue" aria-label="Passport Ltd">
-          <Thumbnail.Fallback>P</Thumbnail.Fallback>
+        <Thumbnail.Root color="blue" aria-label="Thumbnail">
+          <Thumbnail.Fallback>A</Thumbnail.Fallback>
         </Thumbnail.Root>
         <ListItem.Content>
-          <ListItem.Title>Onboarding plan for Passport Ltd</ListItem.Title>
+          <ListItem.Title>List item title 1</ListItem.Title>
           <ListItem.Subtitle>
             <Icon size="sm" style={{ color: "var(--sk-color-fg)" }}>
               <PlaySolid />
@@ -163,11 +163,11 @@ export function StackedRows() {
         </ListItem.Content>
       </ListItem.Root>
       <ListItem.Root>
-        <Thumbnail.Root shape="square" color="teal" aria-label="Harbor & Finch">
-          <Thumbnail.Fallback>H</Thumbnail.Fallback>
+        <Thumbnail.Root color="teal" aria-label="Thumbnail">
+          <Thumbnail.Fallback>B</Thumbnail.Fallback>
         </Thumbnail.Root>
         <ListItem.Content>
-          <ListItem.Title>Renewal plan for Harbor &amp; Finch</ListItem.Title>
+          <ListItem.Title>List item title 2</ListItem.Title>
           <ListItem.Subtitle>
             <Text size="md" variant="muted">
               Last used: Yesterday

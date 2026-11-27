@@ -1,0 +1,85 @@
+.Avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  vertical-align: middle;
+  background-color: var(--sk-color-surface-subtle);
+  color: var(--sk-color-fg-muted);
+  user-select: none;
+  border-radius: var(--sk-radius-full);
+}
+
+.Avatar[data-size="sm"] {
+  width: var(--sk-space-8);
+  height: var(--sk-space-8);
+}
+.Avatar[data-size="md"] {
+  width: var(--sk-space-9);
+  height: var(--sk-space-9);
+}
+.Avatar[data-size="lg"] {
+  width: var(--sk-space-10);
+  height: var(--sk-space-10);
+}
+.Avatar[data-size="xl"] {
+  width: calc(var(--sk-space-10) + var(--sk-space-6));
+  height: calc(var(--sk-space-10) + var(--sk-space-6));
+}
+
+/* Avatar's color uses the "swatch" tokens — a separate, deliberately more
+   saturated palette than Badge's "label" tag tokens, even though they share
+   the same 8 color names (COMPOSITION.md §13). An avatar is a bigger,
+   identity-carrying shape that should read as real color; a tag is a small
+   typographic label that stays soft by this system's convention. */
+.Avatar[data-color="gray"] {
+  background-color: var(--sk-color-swatch-gray-bg);
+  color: var(--sk-color-swatch-gray-fg);
+}
+.Avatar[data-color="red"] {
+  background-color: var(--sk-color-swatch-red-bg);
+  color: var(--sk-color-swatch-red-fg);
+}
+.Avatar[data-color="green"] {
+  background-color: var(--sk-color-swatch-green-bg);
+  color: var(--sk-color-swatch-green-fg);
+}
+.Avatar[data-color="yellow"] {
+  background-color: var(--sk-color-swatch-yellow-bg);
+  color: var(--sk-color-swatch-yellow-fg);
+}
+.Avatar[data-color="blue"] {
+  background-color: var(--sk-color-swatch-blue-bg);
+  color: var(--sk-color-swatch-blue-fg);
+}
+.Avatar[data-color="purple"] {
+  background-color: var(--sk-color-swatch-purple-bg);
+  color: var(--sk-color-swatch-purple-fg);
+}
+.Avatar[data-color="pink"] {
+  background-color: var(--sk-color-swatch-pink-bg);
+  color: var(--sk-color-swatch-pink-fg);
+}
+.Avatar[data-color="teal"] {
+  background-color: var(--sk-color-swatch-teal-bg);
+  color: var(--sk-color-swatch-teal-fg);
+}
+.Avatar[data-color="orange"] {
+  background-color: var(--sk-color-swatch-orange-bg);
+  color: var(--sk-color-swatch-orange-fg);
+}
+
+.Image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Fallback {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
