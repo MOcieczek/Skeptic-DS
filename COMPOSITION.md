@@ -198,11 +198,18 @@ pattern across the whole product, not specific to one screen:
 
 - `TopBar.Root`: height `64px`, horizontal page padding `16px`
   (`--sk-space-6`), content top offset `12px`.
-- `TopBar.Leading`: a `Thumbnail.Root` (default `size="lg"`, always square) +
-  name/subtitle column
+- `TopBar.Leading`: a `Thumbnail.Root` (default `size="lg"`, always square,
+  showing the brand's icon/logo tile, not a photo) + name/subtitle column
   (name: `--sk-typography-body-lg-medium`, `--sk-color-fg`; subtitle:
   `--sk-typography-caption`, `--sk-color-fg-muted`), gap `16px`
-  (`--sk-space-6`).
+  (`--sk-space-6`). The name isn't always static text: a product that lets
+  a user switch between e.g. clients or workspaces without leaving the
+  page composes it as a `Menu.Trigger`'d ghost `Button` (name + a trailing
+  chevron, opening a `Menu.RadioGroup` of the available options) instead —
+  see `TopBar`'s own `WithClientSwitcher` example. The subtitle stays plain
+  text either way, and the trailing cluster's `Avatar.Root` (below) is the
+  one identity tile in this organism that's a real person, so it's a photo
+  (`Avatar.Image`), not an icon fallback, whenever one is available.
 - A status chip next to the name is a full pill (`radius-full`), height
   `32px`, border `--sk-color-border-subtle`, text
   `--sk-typography-subhead`/`--sk-color-fg-muted`.

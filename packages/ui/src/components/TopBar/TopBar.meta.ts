@@ -24,6 +24,7 @@ export const meta: ComponentMeta = {
   usage: {
     do: [
       "Put a Thumbnail.Root (brand mark) plus a name/subtitle Stack inside TopBar.Leading, before TopBar.Center — same flat children recipe as everywhere else in this system; TopBar.Leading only supplies the gap and keeps the cluster from stretching.",
+      "When the product needs the name itself to switch between e.g. clients or workspaces without navigating away, replace the plain name Text with a Menu.Trigger'd ghost Button (name + a trailing chevron) opening a Menu.RadioGroup of the available options — see the WithClientSwitcher example. Keep the subtitle below it as plain text either way.",
       "Put either Search or a Tabs-like control inside TopBar.Center — both are valid center-slot occupants depending on the screen, and TopBar.Center doesn't lock to either, so any other content works too. Give the child style={{ width: \"100%\" }} to fill the slot's full, page-aligned width (COMPOSITION.md §4); a narrower child just centers within it instead.",
       "Put either a single Avatar.Root profile avatar, or secondary outline Buttons + a vertical Separator + one primary Button, inside TopBar.Trailing — the two trailing patterns COMPOSITION.md §4 documents (Dashboard/Settings vs. the generic Header organism).",
       "Render TopBar.Root as-is (a <header> landmark) on every page — it's identical across screens per COMPOSITION.md §4, so don't parametrize its width or padding per page.",

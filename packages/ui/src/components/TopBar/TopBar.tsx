@@ -12,7 +12,11 @@ export type TopBarTrailingProps = useRender.ComponentProps<"div">;
 
 /** The left cluster — sized to its own content, never stretched. Typically
  * a Thumbnail.Root (logo/brand mark) plus a name/subtitle column
- * (COMPOSITION.md §4). */
+ * (COMPOSITION.md §4). The name doesn't have to be static text: when a
+ * product lets a user switch between e.g. clients or workspaces without
+ * leaving the page, compose it as a Menu.Trigger'd Button instead (see
+ * TopBar's own WithClientSwitcher example) — the subtitle below it stays
+ * plain text either way. */
 const TopBarLeading = React.forwardRef<HTMLElement, TopBarLeadingProps>(function TopBarLeading(
   { render, ...otherProps },
   forwardedRef,

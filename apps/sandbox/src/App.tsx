@@ -661,6 +661,7 @@ export function App() {
               </TopBar.Center>
               <TopBar.Trailing>
                 <Avatar.Root size="md" aria-label="Tomasz Keaton">
+                  <Avatar.Image src="/demo/avatar.webp" alt="Tomasz Keaton" />
                   <Avatar.Fallback>TK</Avatar.Fallback>
                 </Avatar.Root>
               </TopBar.Trailing>
@@ -752,6 +753,7 @@ export function App() {
             </TopBar.Center>
             <TopBar.Trailing>
               <Avatar.Root size="md" aria-label="Tomasz Keaton">
+                <Avatar.Image src="/demo/avatar.webp" alt="Tomasz Keaton" />
                 <Avatar.Fallback>TK</Avatar.Fallback>
               </Avatar.Root>
             </TopBar.Trailing>
@@ -781,6 +783,7 @@ export function App() {
               </TopBar.Leading>
               <TopBar.Trailing>
                 <Avatar.Root size="sm" aria-label="Tomasz Keaton">
+                  <Avatar.Image src="/demo/avatar.webp" alt="Tomasz Keaton" />
                   <Avatar.Fallback>TK</Avatar.Fallback>
                 </Avatar.Root>
               </TopBar.Trailing>
