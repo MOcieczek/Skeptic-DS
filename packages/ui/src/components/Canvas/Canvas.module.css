@@ -3,7 +3,7 @@
    real edge); a corner flush against the real edge stays square. The top is
    never flush against the actual screen edge — a TopBar (no background of
    its own) always occupies that boundary instead — so the top stays
-   rounded in every attach state. */
+   rounded in both attach states; only the bottom corners ever go square. */
 .Root {
   display: flex;
   flex-direction: column;
@@ -18,11 +18,9 @@
   overflow: hidden;
 }
 
-.Root[data-attach="top"] {
+.Root[data-attach="bottom"] {
   margin-top: 0;
-  margin-bottom: var(--sk-space-4);
-  border-bottom-left-radius: var(--sk-radius-xxl);
-  border-bottom-right-radius: var(--sk-radius-xxl);
+  margin-bottom: 0;
 }
 
 .Root[data-attach="none"] {
@@ -30,11 +28,6 @@
   margin-bottom: var(--sk-space-4);
   border-bottom-left-radius: var(--sk-radius-xxl);
   border-bottom-right-radius: var(--sk-radius-xxl);
-}
-
-.Root[data-attach="both"] {
-  margin-top: 0;
-  margin-bottom: 0;
 }
 
 .Scroll {

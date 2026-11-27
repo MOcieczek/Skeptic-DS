@@ -3,13 +3,13 @@ import type { ComponentMeta } from "../../meta-types.js";
 export const meta: ComponentMeta = {
   name: "Canvas",
   description:
-    "The white surface a page's content sits on (COMPOSITION.md §1's shell): inset from the page's own --sk-color-bg-subtle background. Only a free corner (a visible gap before the real screen edge) is rounded; a corner flush against the real edge is square. attach: \"top\" (default — flush under a TopBar, which occupies the real top edge instead, so that corner stays rounded; inset/rounded at the bottom), \"both\" (also flush at the bottom — square, since nothing but the real screen edge is below it), or \"none\" (inset on every edge, a floating card with all four corners rounded). Scrolls its own content internally, holding it to the system's single 672px reading-column width regardless of how wide the canvas itself is. Promotes visual-references/scripts/helpers.py's canvas() into a real component.",
+    "The white surface a page's content sits on (COMPOSITION.md §1's shell): inset from the page's own --sk-color-bg-subtle background. Only a free corner (a visible gap before the real screen edge) is rounded; a corner flush against the real edge is square. Exactly two states: attach: \"bottom\" (default — flush under a TopBar at the top, which occupies the real top edge instead so that corner stays rounded, and flush at the bottom too — square, since nothing but the real screen edge is below it), or \"none\" (inset on every edge, a floating card with all four corners rounded). Scrolls its own content internally, holding it to the system's single 672px reading-column width regardless of how wide the canvas itself is. Promotes visual-references/scripts/helpers.py's canvas() into a real component.",
   wraps: null,
   category: "layout",
   parts: ["Canvas"],
   props: {
     align: ["start", "center"],
-    attach: ["top", "both", "none"],
+    attach: ["bottom", "none"],
   },
   dataAttributes: [
     "data-slot=canvas",
@@ -27,8 +27,8 @@ export const meta: ComponentMeta = {
       "Put Canvas directly under a TopBar as the only two children of the page shell (COMPOSITION.md §1) — TopBar fixed at 64px, Canvas filling the rest (flex: 1).",
       "Let Canvas handle its own content width — its children sit in a fixed 672px column automatically; don't also wrap them in your own 672px-wide Stack.",
       "Use align=\"start\" only when a screen's own content is genuinely left-aligned within the canvas (rare); the default \"center\" matches every reference screen.",
-      "Use attach=\"both\" when the canvas is the last thing on the page (no footer) and should reach the viewport's bottom edge instead of leaving a gap — its bottom corners go square, since it's now flush against the real edge.",
-      "Use attach=\"none\" for a canvas that isn't docked to a TopBar at all — a floating panel inset on every side.",
+      "Leave attach at its default \"bottom\" for the normal page shell — Canvas reaches the viewport's bottom edge with no gap, so its bottom corners go square while the top stays rounded under the TopBar.",
+      "Use attach=\"none\" for a canvas that isn't docked to a TopBar at all — a floating panel inset on every side, all four corners rounded.",
     ],
     dont: [
       "Don't put Canvas's content straight on the page background instead — COMPOSITION.md §1: content always needs a surface, even when the inset is small.",

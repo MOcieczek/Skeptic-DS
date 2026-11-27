@@ -788,11 +788,7 @@ export function App() {
                 </Avatar.Root>
               </TopBar.Trailing>
             </TopBar.Root>
-            <Canvas attach="both">
-              <Text variant="muted" size="sm">
-                attach=&quot;both&quot; — flush top and bottom; bottom corners go square.
-              </Text>
-            </Canvas>
+            <Canvas attach="bottom" />
           </Stack>
 
           <Stack
@@ -804,11 +800,7 @@ export function App() {
               boxSizing: "border-box",
             }}
           >
-            <Canvas attach="none">
-              <Text variant="muted" size="sm">
-                attach=&quot;none&quot; — floating, inset on every edge.
-              </Text>
-            </Canvas>
+            <Canvas attach="none" />
           </Stack>
         </Stack>
 

@@ -5,7 +5,7 @@ import { Canvas } from "./Canvas.js";
 import * as examples from "./Canvas.examples.js";
 
 describe("Canvas", () => {
-  it("renders with data-slot, nested scroll/content slots, and defaults to align=center/attach=top", () => {
+  it("renders with data-slot, nested scroll/content slots, and defaults to align=center/attach=bottom", () => {
     render(
       <Canvas data-testid="root">
         <span>Content</span>
@@ -14,7 +14,7 @@ describe("Canvas", () => {
     const root = screen.getByTestId("root");
     expect(root).toHaveAttribute("data-slot", "canvas");
     expect(root).toHaveAttribute("data-align", "center");
-    expect(root).toHaveAttribute("data-attach", "top");
+    expect(root).toHaveAttribute("data-attach", "bottom");
 
     const content = screen.getByText("Content");
     expect(content.closest('[data-slot="canvas-content"]')).not.toBeNull();
@@ -27,8 +27,8 @@ describe("Canvas", () => {
   });
 
   it("reflects the attach prop", () => {
-    render(<Canvas data-testid="root" attach="both" />);
-    expect(screen.getByTestId("root")).toHaveAttribute("data-attach", "both");
+    render(<Canvas data-testid="root" attach="none" />);
+    expect(screen.getByTestId("root")).toHaveAttribute("data-attach", "none");
   });
 
   it("forwards a ref to the underlying div", () => {

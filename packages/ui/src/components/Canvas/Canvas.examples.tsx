@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import { Canvas } from "./Canvas.js";
-import { Heading } from "../Heading/Heading.js";
-import { Text } from "../Text/Text.js";
 import { Stack } from "../Stack/Stack.js";
 import { TopBar } from "../TopBar/TopBar.js";
 import { Thumbnail } from "../Thumbnail/Thumbnail.js";
@@ -22,17 +20,12 @@ function PageShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** attach="bottom" (the default) — flush top and bottom; only the top
+ * corners are rounded. */
 export function Default() {
   return (
     <PageShell>
-      <Canvas>
-        <Heading level={2} size={3}>
-          Recent plans
-        </Heading>
-        <Text variant="muted" size="sm">
-          Your onboarding plans will appear here.
-        </Text>
-      </Canvas>
+      <Canvas />
     </PageShell>
   );
 }
@@ -40,46 +33,17 @@ export function Default() {
 export function AlignStart() {
   return (
     <PageShell>
-      <Canvas align="start">
-        <Heading level={2} size={3}>
-          Recent plans
-        </Heading>
-        <Text variant="muted" size="sm">
-          Left-aligned content column.
-        </Text>
-      </Canvas>
+      <Canvas align="start" />
     </PageShell>
   );
 }
 
-/** attach="both" — flush top and bottom, no footer below; bottom corners go square. */
-export function AttachBoth() {
-  return (
-    <PageShell>
-      <Canvas attach="both">
-        <Heading level={2} size={3}>
-          Recent plans
-        </Heading>
-        <Text variant="muted" size="sm">
-          Flush — and square — at the bottom too.
-        </Text>
-      </Canvas>
-    </PageShell>
-  );
-}
-
-/** attach="none" — inset on every edge, floating in the middle of the page. */
+/** attach="none" — inset on every edge, floating in the middle of the page,
+ * all four corners rounded. */
 export function Floating() {
   return (
     <PageShell>
-      <Canvas attach="none">
-        <Heading level={2} size={3}>
-          Recent plans
-        </Heading>
-        <Text variant="muted" size="sm">
-          Inset on every edge, not docked to anything.
-        </Text>
-      </Canvas>
+      <Canvas attach="none" />
     </PageShell>
   );
 }
@@ -104,14 +68,7 @@ export function WithTopBar() {
           </Avatar.Root>
         </TopBar.Trailing>
       </TopBar.Root>
-      <Canvas>
-        <Heading level={2} size={3}>
-          Recent plans
-        </Heading>
-        <Text variant="muted" size="sm">
-          Your onboarding plans will appear here.
-        </Text>
-      </Canvas>
+      <Canvas />
     </PageShell>
   );
 }

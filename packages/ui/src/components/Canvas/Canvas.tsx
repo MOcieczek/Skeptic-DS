@@ -13,14 +13,14 @@ export type CanvasAlign = "start" | "center";
  * never flush against the actual screen edge — a `TopBar` with no
  * background of its own always occupies that boundary instead — so the top
  * stays rounded in every state.
- * @default "top"
+ * @default "bottom"
  */
-export type CanvasAttach = "top" | "both" | "none";
+export type CanvasAttach = "bottom" | "none";
 
 export interface CanvasProps extends useRender.ComponentProps<"div"> {
   /** Horizontal alignment of the fixed-672px content column. @default "center" */
   align?: CanvasAlign;
-  /** Which edges sit flush/square vs. inset/rounded. @default "top" */
+  /** Which edges sit flush/square vs. inset/rounded. @default "bottom" */
   attach?: CanvasAttach;
 }
 
@@ -28,17 +28,17 @@ export interface CanvasProps extends useRender.ComponentProps<"div"> {
  * The white surface a page's content sits on (COMPOSITION.md §1) — inset
  * from the page's own `--sk-color-bg-subtle` background. Only a free corner
  * (a visible gap before the real edge) is rounded; a corner flush against
- * the real edge is square. By default (`attach="top"`) it sits flush under
- * a `TopBar` (rounded — the TopBar, not the canvas, occupies the real top
- * edge) and inset from the bottom (rounded). `attach="both"` also sits
- * flush at the bottom (square — nothing below it but the real screen edge).
- * `attach="none"` insets every edge for a floating card in the middle of
- * the page, all four corners rounded. Scrolls its own content, which is
- * held to the system's single `672px` reading-column width regardless of
- * how wide the canvas itself is.
+ * the real edge is square. Exactly two states: by default (`attach="bottom"`)
+ * it sits flush under a `TopBar` at the top (rounded — the TopBar, not the
+ * canvas, occupies the real top edge) and flush at the bottom too (square —
+ * nothing below it but the real screen edge), so only the top corners are
+ * ever rounded. `attach="none"` insets every edge instead for a floating
+ * card in the middle of the page, all four corners rounded. Scrolls its own
+ * content, which is held to the system's single `672px` reading-column
+ * width regardless of how wide the canvas itself is.
  */
 export const Canvas = React.forwardRef<HTMLElement, CanvasProps>(function Canvas(
-  { render, align = "center", attach = "top", children, ...otherProps },
+  { render, align = "center", attach = "bottom", children, ...otherProps },
   forwardedRef,
 ) {
   const internalRef = React.useRef<HTMLElement | null>(null);
