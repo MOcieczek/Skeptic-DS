@@ -21,6 +21,7 @@ import {
   Avatar,
   Badge,
   Button,
+  Canvas,
   Card,
   Checkbox,
   CheckboxGroup,
@@ -33,6 +34,7 @@ import {
   Heading,
   Icon,
   Image,
+  ImagePlaceholder,
   ListItem,
   Modal,
   Popover,
@@ -686,6 +688,118 @@ export function App() {
                 <Button variant="default">New plan</Button>
               </TopBar.Trailing>
             </TopBar.Root>
+          </Stack>
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Image Placeholder
+        </Heading>
+
+        <Stack direction="row" gap="6" align="end" wrap>
+          <Stack style={{ width: 96, height: 96 }}>
+            <ImagePlaceholder />
+          </Stack>
+          <Stack style={{ width: 160, height: 160 }}>
+            <ImagePlaceholder />
+          </Stack>
+          <Stack style={{ width: 280, height: 220 }}>
+            <ImagePlaceholder />
+          </Stack>
+        </Stack>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Canvas
+        </Heading>
+
+        <Stack
+          gap="0"
+          style={{
+            width: 800,
+            height: 420,
+            background: "var(--sk-color-bg-subtle)",
+            boxSizing: "border-box",
+          }}
+        >
+          <TopBar.Root>
+            <TopBar.Leading>
+              <Thumbnail.Root color="blue" aria-label="Skeptic">
+                <Thumbnail.Fallback>
+                  <Icon size="md">
+                    <Building />
+                  </Icon>
+                </Thumbnail.Fallback>
+              </Thumbnail.Root>
+            </TopBar.Leading>
+            <TopBar.Center>
+              <Search label="Search" placeholder="Search" style={{ width: 200 }} />
+            </TopBar.Center>
+            <TopBar.Trailing>
+              <Avatar.Root size="md" aria-label="Tomasz Keaton">
+                <Avatar.Fallback>TK</Avatar.Fallback>
+              </Avatar.Root>
+            </TopBar.Trailing>
+          </TopBar.Root>
+          <Canvas>
+            <Heading level={2} size={3}>
+              Recent plans
+            </Heading>
+            <Text variant="muted" size="sm">
+              Your onboarding plans will appear here.
+            </Text>
+          </Canvas>
+        </Stack>
+
+        <Stack direction="row" gap="6" wrap>
+          <Stack
+            gap="0"
+            style={{
+              width: 380,
+              height: 300,
+              background: "var(--sk-color-bg-subtle)",
+              boxSizing: "border-box",
+            }}
+          >
+            <TopBar.Root>
+              <TopBar.Leading>
+                <Thumbnail.Root color="blue" aria-label="Skeptic" size="sm">
+                  <Thumbnail.Fallback>
+                    <Icon size="sm">
+                      <Building />
+                    </Icon>
+                  </Thumbnail.Fallback>
+                </Thumbnail.Root>
+              </TopBar.Leading>
+              <TopBar.Trailing>
+                <Avatar.Root size="sm" aria-label="Tomasz Keaton">
+                  <Avatar.Fallback>TK</Avatar.Fallback>
+                </Avatar.Root>
+              </TopBar.Trailing>
+            </TopBar.Root>
+            <Canvas attach="both">
+              <Text variant="muted" size="sm">
+                attach=&quot;both&quot; — flush top and bottom; bottom corners go square.
+              </Text>
+            </Canvas>
+          </Stack>
+
+          <Stack
+            gap="0"
+            style={{
+              width: 380,
+              height: 300,
+              background: "var(--sk-color-bg-subtle)",
+              boxSizing: "border-box",
+            }}
+          >
+            <Canvas attach="none">
+              <Text variant="muted" size="sm">
+                attach=&quot;none&quot; — floating, inset on every edge.
+              </Text>
+            </Canvas>
           </Stack>
         </Stack>
 

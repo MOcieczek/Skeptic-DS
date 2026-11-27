@@ -213,6 +213,12 @@ export type {
 export { Image } from "./components/Image/Image.js";
 export type { ImageProps, ImageFit, ImageRadius } from "./components/Image/Image.js";
 
+export { ImagePlaceholder } from "./components/ImagePlaceholder/ImagePlaceholder.js";
+export type { ImagePlaceholderProps } from "./components/ImagePlaceholder/ImagePlaceholder.js";
+
+export { Canvas } from "./components/Canvas/Canvas.js";
+export type { CanvasProps, CanvasAlign } from "./components/Canvas/Canvas.js";
+
 export { Progress } from "./components/Progress/Progress.js";
 export type {
   ProgressRootProps,

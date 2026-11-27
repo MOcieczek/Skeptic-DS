@@ -1,0 +1,23 @@
+/* Fills its parent exactly like Image (COMPOSITION.md §10) — size it through
+   a wrapping Stack/div with a fixed height/width. */
+.Root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: var(--sk-color-bg-subtle);
+}
+
+.Root[data-radius="none"] { border-radius: 0; }
+.Root[data-radius="md"] { border-radius: var(--sk-radius-md); }
+.Root[data-radius="lg"] { border-radius: var(--sk-radius-lg); }
+.Root[data-radius="xl"] { border-radius: var(--sk-radius-xl); }
+.Root[data-radius="xxl"] { border-radius: var(--sk-radius-xxl); }
+.Root[data-radius="full"] { border-radius: var(--sk-radius-full); }
+
+.Icon {
+  color: var(--sk-color-fg-muted);
+  flex-shrink: 0;
+}

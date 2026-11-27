@@ -80,8 +80,8 @@ General rules for a whole page, confirmed identically across the Dashboard
 and Settings screens — read this before §§4–11, which are about one
 organism at a time.
 
-- **App shell**: a fixed `64px` header (see §4) across the full viewport
-  width, then a content canvas filling the rest. The canvas sits on
+- **App shell**: a fixed `64px` `TopBar` (see §4) across the full viewport
+  width, then a content `Canvas` filling the rest. `Canvas` sits on
   `--sk-color-surface` (white), the page chrome behind/around it on
   `--sk-color-bg-subtle` (`#f8f8f8`) — never render content straight on the
   muted page background at full-bleed; give it a surface, even if the inset
@@ -703,7 +703,11 @@ metadata, read top to bottom) adds detail the Figma frames didn't carry:
   actual dimensions) and let `Image` fill that box via `fit`/`radius`.
   Reference: `visual-references/reference-content`, which uses `Image` in
   place of the `cover_image()` Stack-and-background-image workaround this
-  section used to recommend before the component existed.
+  section used to recommend before the component existed. For the
+  empty/missing-image state (no `src` yet, or a broken one) use
+  `ImagePlaceholder` in the same slot, matching `Image`'s own `radius` — a
+  light-grey box with a centered icon that scales continuously with the
+  box, not `Icon`'s fixed steps.
   A **separate, smaller gap**: a Thumbnail-sized real-image preview with a
   deliberate colour mat behind it (e.g. colour-coding a file/asset by type,
   the image shown smaller than the tile with the colour visible around it)
