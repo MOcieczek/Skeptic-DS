@@ -9,6 +9,7 @@
 //                 and the prefers-color-scheme default (no explicit data-theme)
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
 import { formattedVariables } from "style-dictionary/utils";
 
@@ -101,7 +102,7 @@ function mergeModeEntry(manifest, token, mode) {
 }
 
 async function main() {
-  const root = path.dirname(new URL(import.meta.url).pathname);
+  const root = path.dirname(fileURLToPath(import.meta.url));
   const manifest = {};
 
   // --- primitives + typography (mode-agnostic) ---

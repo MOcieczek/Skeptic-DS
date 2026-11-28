@@ -1,7 +1,8 @@
 import { readdir, mkdir, copyFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.dirname(new URL(import.meta.url).pathname);
+const root = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.join(root, "..", "src", "components");
 const distDir = path.join(root, "..", "dist", "components");
 
