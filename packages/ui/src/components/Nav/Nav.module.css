@@ -1,6 +1,7 @@
 /* A side panel's page navigation (COMPOSITION.md §11): a vertical stack of
-   full-width, left-aligned links. The selected item takes the same fill as
-   a hovered List row (§6), at radius-xl. */
+   full-width links. Each item is styled as a ghost Button (md size, full
+   radius) but left aligned; hover and the selected item take a secondary
+   Button's fill. */
 .Root {
   display: flex;
   flex-direction: column;
@@ -11,14 +12,17 @@
 .Item {
   display: flex;
   align-items: center;
-  gap: var(--sk-space-4);
+  justify-content: flex-start;
+  gap: var(--sk-space-3);
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  padding: var(--sk-space-4) var(--sk-space-5);
-  border-radius: var(--sk-radius-xl);
+  height: 40px;
+  padding-inline: var(--sk-space-6);
+  border: 1px solid transparent;
+  border-radius: var(--sk-radius-full);
   background-color: transparent;
-  color: var(--sk-color-fg-muted);
+  color: var(--sk-color-fg);
   font-family: inherit;
   font-size: var(--sk-font-size-md);
   font-weight: var(--sk-font-weight-medium);
@@ -26,17 +30,21 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
+  user-select: none;
   transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
+              border-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
               color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
 }
 
-.Item:hover {
-  color: var(--sk-color-fg);
+/* Hover and selected = a secondary Button at rest. */
+.Item:hover,
+.Item[data-active] {
+  background-color: var(--sk-color-accent);
 }
 
-.Item[data-active] {
-  background-color: var(--sk-color-bg-subtle);
-  color: var(--sk-color-fg);
+/* The selected item hovers like a secondary Button. */
+.Item[data-active]:hover {
+  background-color: var(--sk-color-accent-hover);
 }
 
 .Item:focus-visible {
@@ -52,4 +60,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Right-edge content: helper text renders smaller and lighter than the
+   label; a Badge brings its own type and colour. Never shrinks — the label
+   truncates first. */
+.Trailing {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--sk-color-fg-muted);
+  font-size: var(--sk-font-size-sm);
+  font-weight: var(--sk-font-weight-normal);
+  font-variant-numeric: tabular-nums;
 }

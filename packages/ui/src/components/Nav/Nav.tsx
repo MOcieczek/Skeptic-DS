@@ -17,6 +17,12 @@ export interface NavItemProps extends useRender.ComponentProps<"a"> {
   active?: boolean;
   /** An optional leading icon (an iconoir glyph), rendered at `Icon`'s `md` size. */
   icon?: React.ReactNode;
+  /**
+   * Optional content at the item's right edge — a short helper text
+   * (a count, a shortcut), rendered smaller and in a lighter grey, or a
+   * `Badge`.
+   */
+  trailing?: React.ReactNode;
 }
 
 /**
@@ -45,12 +51,13 @@ const NavRoot = React.forwardRef<HTMLElement, NavRootProps>(function NavRoot(
 
 /**
  * One page link in `Nav.Root` — always full width and left aligned, with an
- * optional leading icon and a label that truncates rather than wraps.
+ * optional leading icon, a label that truncates rather than wraps, and
+ * optional `trailing` content (helper text or a `Badge`) at the right edge.
  * Renders an `<a>`; pass your router's link through `render`
  * (e.g. `render={<Link to="/settings" />}`) to keep client-side routing.
  */
 const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(function NavItem(
-  { render, active = false, icon, children, ...otherProps },
+  { render, active = false, icon, trailing, children, ...otherProps },
   forwardedRef,
 ) {
   const internalRef = React.useRef<HTMLAnchorElement | null>(null);
@@ -69,6 +76,11 @@ const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(function NavIt
         <span className={styles.Label} data-slot="nav-item-label">
           {children}
         </span>
+        {trailing != null && trailing !== false ? (
+          <span className={styles.Trailing} data-slot="nav-item-trailing">
+            {trailing}
+          </span>
+        ) : null}
       </>
     ),
   };

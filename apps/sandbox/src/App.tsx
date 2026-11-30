@@ -501,11 +501,17 @@ export function App() {
         </Heading>
 
         <Nav.Root aria-label="Main" style={{ width: 240 }}>
-          {[<HomeSimple />, <Folder />, <User />, <Settings />].map((icon, index) => (
+          {[
+            { icon: <HomeSimple />, trailing: "12" },
+            { icon: <Folder />, trailing: "Helper" },
+            { icon: <User />, trailing: <Badge>Badge</Badge> },
+            { icon: <Settings /> },
+          ].map(({ icon, trailing }, index) => (
             <Nav.Item
               key={index}
               href="#"
               icon={icon}
+              trailing={trailing}
               active={activeNav === index}
               onClick={(event) => {
                 event.preventDefault();

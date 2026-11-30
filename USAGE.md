@@ -249,7 +249,8 @@ each component's own `.meta.ts`.
 - **Tabs** — switching between panels within one page; see "Selection
   controls" above for how this differs from `ToggleGroup`.
 - **Nav** — moving between pages from a side panel: a vertical list of
-  full-width, left-aligned links, with `active` marking the current page.
+  full-width, left-aligned links, with `active` marking the current page
+  and optional `trailing` helper text or a `Badge` on the right.
   Not `Button` (centred, no selected state, not a link) and not `Tabs`
   (panels within one page) (`Nav.meta.ts`).
 

@@ -5,6 +5,15 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### feat: Nav.Item trailing content; ghost-button styling
+
+- `Nav.Item` takes an optional `trailing` node, rendered at the item's
+  right edge (`data-slot="nav-item-trailing"`): short helper text shows
+  smaller and in `fg-muted`, or pass a `Badge`.
+- Nav items are now styled as a left-aligned ghost `Button` (40px, full
+  radius, `fg` text); hover and the `active` item take a secondary
+  `Button`'s fill.
+
 ### feat: add Nav
 
 - New `Nav` component (`Nav.Root` + `Nav.Item`) for a side panel's page

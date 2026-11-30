@@ -50,6 +50,21 @@ describe("Nav", () => {
     expect(container.querySelectorAll('[data-slot="nav-item-icon"]')).toHaveLength(1);
   });
 
+  it("renders trailing content after the label only when passed", () => {
+    const { container } = render(
+      <Nav.Root aria-label="Main">
+        <Nav.Item href="/a" trailing="12">
+          A
+        </Nav.Item>
+        <Nav.Item href="/b">B</Nav.Item>
+      </Nav.Root>,
+    );
+    const trailing = container.querySelectorAll('[data-slot="nav-item-trailing"]');
+    expect(trailing).toHaveLength(1);
+    expect(trailing[0]).toHaveTextContent("12");
+    expect(trailing[0]?.previousElementSibling).toHaveAttribute("data-slot", "nav-item-label");
+  });
+
   it("renders through a custom element via render, keeping its props", () => {
     function RouterLink(props: React.ComponentProps<"a"> & { to: string }) {
       const { to, ...rest } = props;

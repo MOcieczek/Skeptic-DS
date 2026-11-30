@@ -752,8 +752,8 @@ layered over a page) — this is a dedicated page shell for a settings
 - Reuses the page Header (§4) unchanged.
 - Below it: a page title ("Settings", `--sk-typography-heading-1`), then a
   two-column layout — a left-nav column built from `Nav` (`Nav.Root` +
-  one `Nav.Item` per section; the `active` item gets the same resting fill
-  as a hovered List row, §6, at `radius-xl`) beside a right content column.
+  one `Nav.Item` per section; items are left-aligned ghost Buttons at
+  full radius; hover and the `active` item take a secondary Button's fill) beside a right content column.
 - Each content section: a heading, a one-line muted description, then
   stacked fields built from existing `Field`/`Input`/`TextField`, with a
   primary submit `Button` right-aligned under that *section's* fields — not
