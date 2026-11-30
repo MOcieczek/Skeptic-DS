@@ -94,7 +94,7 @@ many options there are**, not just "checkbox vs. circle":
   panels/routes, not a filter or setting (`ToggleGroup.meta.ts`: "don't use
   ToggleGroup for navigation between pages/routes — that's Tabs").
 
-### Identity and media — Avatar, Thumbnail, Image, ImagePlaceholder
+### Identity and media — Avatar, Thumbnail, ImagePlaceholder
 
 Shape and subject decide this one, and it's fully settled by this system's
 own component docs, not an external citation:
@@ -102,11 +102,11 @@ own component docs, not an external citation:
 - **Avatar** — circular, always a real person (`Avatar.meta.ts`).
 - **Thumbnail** — square, everything that isn't a person: a brand/client
   logo, a decorative icon tile, a status tile (`Thumbnail.meta.ts`).
-- **Image** — a real content image at its own (often non-square)
-  dimensions — a cover photo, a hero banner — not an identity tile at all,
-  and with no fallback state (`Image.meta.ts`).
-- **ImagePlaceholder** — the empty/missing-image state that fills the same
-  box `Image` would (`ImagePlaceholder.meta.ts`).
+- **ImagePlaceholder** — a real content image at its own (often non-square)
+  dimensions — a cover photo, a hero banner — not an identity tile at all.
+  With a `src` it shows the image; with no `src`, or once it fails to load,
+  it shows the empty/missing-image state in the same box
+  (`ImagePlaceholder.meta.ts`).
 
 ### Labels and status — Badge, Chip
 
@@ -200,7 +200,7 @@ each component's own `.meta.ts`.
 
 ### Display
 
-- **Avatar**, **Thumbnail**, **Image**, **ImagePlaceholder** — see
+- **Avatar**, **Thumbnail**, **ImagePlaceholder** — see
   "Identity and media" above.
 - **Badge**, **Chip** — see "Labels and status" above. (`Badge`'s variants
   are `default`/`secondary`/`outline`/`destructive`/`tag`/`status`.)

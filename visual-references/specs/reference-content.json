@@ -337,7 +337,7 @@
                     },
                     "children": [
                       {
-                        "component": "Image",
+                        "component": "ImagePlaceholder",
                         "props": {
                           "src": "/demo/skeptic-icon.png",
                           "alt": "Brand guidelines review cover image",

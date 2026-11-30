@@ -143,7 +143,7 @@ def cover_image(src, alt, width=None, height=320, radius="xl"):
     content itself, at its own real (often non-square) dimensions. Never `thumb()`/
     `ThumbnailRoot`, which is a fixed-size square/circle identity tile and will
     force-crop anything else (COMPOSITION.md §10, Thumbnail.meta.ts's don't-list).
-    Wraps the real `Image` component in a sizing `Stack` (Image itself always fills
+    Wraps the real `ImagePlaceholder` component (with a `src`) in a sizing `Stack` (it always fills
     its parent — the parent is what carries the content's actual dimensions)."""
     style = {"height": height, "flexShrink": 0}
     if width:
@@ -151,7 +151,7 @@ def cover_image(src, alt, width=None, height=320, radius="xl"):
     else:
         style["alignSelf"] = "stretch"
     return node("Stack", {"style": style}, [
-        node("Image", {"src": src, "alt": alt, "radius": radius}),
+        node("ImagePlaceholder", {"src": src, "alt": alt, "radius": radius}),
     ])
 
 

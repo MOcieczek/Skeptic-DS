@@ -40,7 +40,7 @@ export const meta: ComponentMeta = {
       "Don't reach for Thumbnail for a real person's avatar just because you need a circle — Thumbnail is always square; use Avatar for a person.",
       "Don't set color on a Thumbnail that's actually showing an uploaded/real image — it's purely a fallback-tile fill.",
       "Don't let an entity-identity colour (pseudo-random per customer) double as a status signal, and don't make a status tile's colour pseudo-random — the two colour conventions (§13 identity vs §13a status) must stay visually and semantically distinct; never mix them on the same tile or in the same list.",
-      "Don't reach for Thumbnail for a plain content image (a cover photo, hero image, inline picture) just because it has a real src — Thumbnail.Image is a fixed-size, fixed-shape (square, sm/md/lg/xl) identity tile, not a generic image slot, and will force-crop anything with a different aspect ratio. Use Image instead — size it through its parent and let it fill that box via fit/radius (COMPOSITION.md §10).",
+      "Don't reach for Thumbnail for a plain content image (a cover photo, hero image, inline picture) just because it has a real src — Thumbnail.Image is a fixed-size, fixed-shape (square, sm/md/lg/xl) identity tile, not a generic image slot, and will force-crop anything with a different aspect ratio. Use ImagePlaceholder (with a src) instead — size it through its parent and let it fill that box via fit/radius (COMPOSITION.md §10).",
     ],
   },
 };

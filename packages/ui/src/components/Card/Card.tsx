@@ -44,8 +44,8 @@ const CardRoot = React.forwardRef<HTMLDivElement, CardRootProps>(function CardRo
  * A full-bleed media slot for the first child of `Card.Root` — negative-
  * margins itself out to the card's own edges (undoing `Card.Root`'s padding)
  * and rounds only its top corners to match the card's `radius`. Put an
- * `Image` inside, sized through this slot (a fixed `height` via `style`),
- * same as `Image` is sized anywhere else (COMPOSITION.md §10).
+ * `ImagePlaceholder` (with a `src`) inside, sized through this slot (a fixed `height` via `style`),
+ * same as `ImagePlaceholder` is sized anywhere else (COMPOSITION.md §10).
  */
 const CardMedia = React.forwardRef<HTMLDivElement, CardMediaProps>(function CardMedia(
   { render, ...otherProps },

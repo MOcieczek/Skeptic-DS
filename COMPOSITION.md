@@ -712,16 +712,16 @@ metadata, read top to bottom) adds detail the Figma frames didn't carry:
   Brand Book cover forced through `Thumbnail` either clips to a tiny square
   or shows its fallback `color` bleeding around the edges, since `color` is
   documented as a fallback-only fill, not a frame for a real image —
-  `Thumbnail.meta.ts`'s don't-list). Use the real `Image` component instead:
+  `Thumbnail.meta.ts`'s don't-list). Use `ImagePlaceholder` with a `src` instead:
   size it through its parent (a wrapping `Stack`/`div` at the content's
-  actual dimensions) and let `Image` fill that box via `fit`/`radius`.
-  Reference: `visual-references/reference-content`, which uses `Image` in
+  actual dimensions) and let it fill that box via `fit`/`radius`.
+  Reference: `visual-references/reference-content`, which uses it in
   place of the `cover_image()` Stack-and-background-image workaround this
-  section used to recommend before the component existed. For the
-  empty/missing-image state (no `src` yet, or a broken one) use
-  `ImagePlaceholder` in the same slot, matching `Image`'s own `radius` — a
-  light-grey box with a centered icon that scales continuously with the
-  box, not `Icon`'s fixed steps.
+  section used to recommend before the component existed. The same
+  component covers the empty/missing-image state: with no `src` yet, or
+  once a `src` fails to load, it shows a light-grey box with a centered
+  icon that scales continuously with the box (not `Icon`'s fixed steps),
+  with no size or corner shift.
   A **separate, smaller gap**: a Thumbnail-sized real-image preview with a
   deliberate colour mat behind it (e.g. colour-coding a file/asset by type,
   the image shown smaller than the tile with the colour visible around it)

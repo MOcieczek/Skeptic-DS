@@ -33,7 +33,6 @@ import {
   Form,
   Heading,
   Icon,
-  Image,
   ImagePlaceholder,
   ListItem,
   Modal,
@@ -570,7 +569,7 @@ export function App() {
 
           <Card.Root style={{ width: 280 }}>
             <Card.Media style={{ height: 160 }}>
-              <Image src={COVER_PHOTO} alt="" radius="none" />
+              <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
             </Card.Media>
             <Stack gap="1">
               <Heading level={3} size={4}>
@@ -607,7 +606,7 @@ export function App() {
 
           <Card.Root style={{ width: 280 }}>
             <Card.Media style={{ height: 160 }}>
-              <Image src={COVER_PHOTO} alt="" radius="none" />
+              <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
             </Card.Media>
             <Stack gap="1">
               <Heading level={3} size={4}>

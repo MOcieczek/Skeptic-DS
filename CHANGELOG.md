@@ -5,6 +5,22 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### feat!: fold Image into ImagePlaceholder
+
+- Removed the `Image` component (and its `ImageProps` type export).
+  `ImagePlaceholder` is now the single content-image slot.
+- `ImagePlaceholder` gains optional `src` + `alt` (`alt` required whenever
+  `src` is set) and `fit` (`cover` default | `contain`). With a `src` it
+  shows the image; with no `src`, or once the image fails to load, it shows
+  the existing empty state. `ImageFit`/`ImageRadius` types now export from
+  `ImagePlaceholder`.
+- Migration: `<Image src alt fit radius />` → `<ImagePlaceholder src alt fit radius />`.
+  The forwarded ref now points at the wrapping `div`, not the `<img>`; the
+  image itself carries `data-slot="image-placeholder-image"` (the old
+  `data-slot="image"` is gone).
+- Card examples, the sandbox, docs and the `reference-content` visual
+  reference updated to match.
+
 ### feat!: Phase 1 — monorepo restructure, token pipeline, light/dark
 
 - Converted to a pnpm workspace: `packages/tokens` (`@skeptic-ds/tokens`),

@@ -3,7 +3,7 @@ import { Archive, Heart, ShareAndroid } from "iconoir-react";
 import { Card } from "./Card.js";
 import { Stack } from "../Stack/Stack.js";
 import { Icon } from "../Icon/Icon.js";
-import { Image } from "../Image/Image.js";
+import { ImagePlaceholder } from "../ImagePlaceholder/ImagePlaceholder.js";
 import { Thumbnail } from "../Thumbnail/Thumbnail.js";
 import { Heading } from "../Heading/Heading.js";
 import { Text } from "../Text/Text.js";
@@ -11,7 +11,7 @@ import { Button } from "../Button/Button.js";
 import { Badge } from "../Badge/Badge.js";
 
 // A self-contained placeholder — these examples must render standalone, with
-// no dependency on an app's own /public assets (same recipe as Image's own
+// no dependency on an app's own /public assets (same recipe as ImagePlaceholder.s own
 // examples).
 const COVER_PHOTO =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='280'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23f0a93f'/%3E%3Cstop offset='0.55' stop-color='%23f0a93f'/%3E%3Cstop offset='0.56' stop-color='%23b9dcef'/%3E%3Cstop offset='1' stop-color='%23b9dcef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='560' height='280' fill='url(%23g)'/%3E%3Cpath d='M0 90 L260 280 L0 280 Z' fill='%23111'/%3E%3C/svg%3E";
@@ -69,7 +69,7 @@ export function Media() {
   return (
     <Card.Root style={{ width: 280 }}>
       <Card.Media style={{ height: 160 }}>
-        <Image src={COVER_PHOTO} alt="" radius="none" />
+        <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
       </Card.Media>
       <Stack gap="1">
         <Heading level={3} size={4}>
@@ -113,7 +113,7 @@ export function MediaWithTags() {
   return (
     <Card.Root style={{ width: 280 }}>
       <Card.Media style={{ height: 160 }}>
-        <Image src={COVER_PHOTO} alt="" radius="none" />
+        <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
       </Card.Media>
       <Stack gap="1">
         <Heading level={3} size={4}>
