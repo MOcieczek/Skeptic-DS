@@ -21,13 +21,13 @@ export function Tag() {
   return (
     <div style={{ display: "flex", gap: "var(--sk-space-4)" }}>
       <Badge variant="tag" color="blue">
-        Design
+        Tag
       </Badge>
       <Badge variant="tag" color="green">
-        Shipped
+        Tag
       </Badge>
       <Badge variant="tag" color="gray">
-        Archived
+        Tag
       </Badge>
     </div>
   );
@@ -39,10 +39,10 @@ export function Status() {
   return (
     <div style={{ display: "flex", gap: "var(--sk-space-4)" }}>
       <Badge variant="status" color="green">
-        Active
+        Status
       </Badge>
       <Badge variant="status" color="gray">
-        Paused
+        Status
       </Badge>
     </div>
   );

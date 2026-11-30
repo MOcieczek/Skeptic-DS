@@ -2,12 +2,12 @@ import { Calendar } from "iconoir-react";
 import { TextField } from "./TextField.js";
 
 export function Default() {
-  return <TextField label="Label" optional placeholder="Tue, May 16" />;
+  return <TextField label="Label" optional placeholder="Text field value" />;
 }
 
 export function WithHelperText() {
   return (
-    <TextField label="Label" optional placeholder="Tue, May 16" helperText="Helper text" />
+    <TextField label="Label" optional placeholder="Text field value" helperText="Helper text" />
   );
 }
 
@@ -16,9 +16,9 @@ export function WithIconAndClear() {
     <TextField
       label="Label"
       optional
-      infoText="Shown in your local timezone."
+      infoText="Info text"
       icon={<Calendar />}
-      defaultValue="Tue, May 16"
+      defaultValue="Text field value"
       helperText="Helper text"
       onClear={() => {}}
     />
@@ -26,7 +26,7 @@ export function WithIconAndClear() {
 }
 
 export function Disabled() {
-  return <TextField label="Label" icon={<Calendar />} defaultValue="Tue, May 16" disabled />;
+  return <TextField label="Label" icon={<Calendar />} defaultValue="Text field value" disabled />;
 }
 
 export function Error() {
@@ -34,7 +34,7 @@ export function Error() {
     <TextField
       label="Label"
       icon={<Calendar />}
-      defaultValue="Tue, May 16"
+      defaultValue="Text field value"
       error
       errorMessage="Error message"
       onClear={() => {}}

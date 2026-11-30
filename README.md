@@ -105,6 +105,7 @@ Set `data-theme="light"` or `data-theme="dark"` on any element (usually
 | `Panel`                              | plain element (`useRender`)        | A floating surface with `Drawer`'s `floating` variant's exact visual weight (`radius-xl`, `shadow-level-2`) but none of Dialog's machinery — no trigger, no open/close state, no backdrop. For chrome that stays open alongside a canvas (an inspector, a layers list) rather than appearing/disappearing like an overlay. Positioning is the consumer's job, same as `Card`. |
 | `Toolbar`                            | plain element (`useRender`)        | A floating pill (`radius-full`, `shadow-level-2`) of icon-only `Button`s; separate unrelated groups with the existing `Separator orientation="vertical"` rather than a new part. Positioning is the consumer's job, same as `Panel`. |
 | `ListItem`                           | plain element (`useRender`)        | `.Root/.Content/.Title/.Subtitle/.Actions`. The system's most-reused row layout (`COMPOSITION.md` §6): a leading `Thumbnail` (not wrapped — drop one in directly), a truncated one-line title + muted subtitle column, and a trailing `Actions` cluster hidden until the row is hovered/focused. Promotes what was previously a hand-composed `Stack` recipe into a real component. |
+| `Nav`                                | plain element (`useRender`)        | `.Root/.Item`. A side panel's page navigation: `.Root` is a `<nav>` landmark, each `.Item` a full-width, left-aligned link (an `<a>`, or your router's link via `render`) with an optional leading `icon` and a truncating label. `active` marks the current page (`aria-current="page"` + `data-active`) with the same fill as a hovered List row — `COMPOSITION.md` §11. |
 | `TopBar`                             | plain element (`useRender`)        | `.Root/.Leading/.Center/.Trailing`. The app's top bar — promotes `COMPOSITION.md` §4's "Header" organism into a real component. Fixed `64px` height; `.Leading`/`.Trailing` size to their own content, `.Center` is a flexible slot that centers whatever it's given (a segmented Tabs-like control, `Search`, or anything else) — centered on the bar's own full width and capped to `--sk-layout-content-max-width` (the same `672px` `Canvas` uses), so it lines up with the page content below it regardless of `.Leading`/`.Trailing`'s own widths. `.Leading`'s name is usually plain text but can be a `Menu`-triggered dropdown button instead (e.g. a client/workspace switcher — see the `WithClientSwitcher` example). No background of its own — sits on the page's own `--sk-color-bg-subtle`. |
 | `Canvas`                             | plain element (`useRender`)        | The white surface a page's content sits on — promotes `COMPOSITION.md` §1's shell into a real component. Inset from the page's `--sk-color-bg-subtle` background — only a free corner (visible gap before the real screen edge) is rounded, a flush one is square — scrolls its own content, and holds it to the system's fixed reading column (`--sk-layout-content-max-width`, `672px` — shared with `TopBar.Center`). `align`: `center` (default) \| `start`. `attach`: `bottom` (default — flush+rounded under a `TopBar` at the top, flush+square at the bottom) \| `none` (inset+rounded on every edge, floating). |
 
@@ -112,7 +113,7 @@ Foundations, forms, overlays, navigation & feedback (Heading, Stack, Icon,
 Checkbox, Select, Toast, etc.) land in Phase 2/3; `Tabs`,
 `Chip`, `Search`, `TextField`, `RichTextarea`, `DatePicker`, `Dropzone`,
 `Toast`, `Modal`, `Popover`, `Drawer`, `Thumbnail`, `Avatar`, `Card`,
-`Progress`, `Menu`, `Panel`, `Toolbar`, `ListItem`, `TopBar`, `ImagePlaceholder`
+`Progress`, `Menu`, `Panel`, `Toolbar`, `ListItem`, `TopBar`, `Nav`, `ImagePlaceholder`
 and `Canvas` have already landed,
 built to match the Figma source file atom-for-atom. See `COMPOSITION.md` for how the
 overlay components assemble into the Figma `Organisms` patterns (Header,
@@ -141,7 +142,8 @@ has needed them:
   why they read flatter than Figma's.
 
 Removed from scape-ds in the audit: `NavItem` (product-specific, not
-Base UI-backed — see CHANGELOG).
+Base UI-backed — see CHANGELOG). Its generic replacement is `Nav`, built
+on `useRender` like `Button`.
 
 ## The `data-slot` convention
 

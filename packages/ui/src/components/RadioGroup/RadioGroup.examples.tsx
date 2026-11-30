@@ -3,18 +3,18 @@ import { RadioGroup } from "./RadioGroup.js";
 
 export function Standalone() {
   return (
-    <RadioGroup aria-label="Best apple" defaultValue="fuji">
+    <RadioGroup aria-label="Group label" defaultValue="option-1">
       <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-        <Radio value="fuji" />
-        Fuji
+        <Radio value="option-1" />
+        Option 1
       </label>
       <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-        <Radio value="gala" />
-        Gala
+        <Radio value="option-2" />
+        Option 2
       </label>
       <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-        <Radio value="granny-smith" />
-        Granny Smith
+        <Radio value="option-3" />
+        Option 3
       </label>
     </RadioGroup>
   );

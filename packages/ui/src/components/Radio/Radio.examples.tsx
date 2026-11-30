@@ -3,14 +3,14 @@ import { Radio } from "./Radio.js";
 
 export function Standalone() {
   return (
-    <RadioGroup aria-label="Best apple" defaultValue="fuji">
+    <RadioGroup aria-label="Group label" defaultValue="option-1">
       <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-        <Radio value="fuji" />
-        Fuji
+        <Radio value="option-1" />
+        Option 1
       </label>
       <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-        <Radio value="gala" />
-        Gala
+        <Radio value="option-2" />
+        Option 2
       </label>
     </RadioGroup>
   );
@@ -18,10 +18,10 @@ export function Standalone() {
 
 export function Disabled() {
   return (
-    <RadioGroup aria-label="Best apple">
+    <RadioGroup aria-label="Group label">
       <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-        <Radio value="fuji" disabled />
-        Fuji
+        <Radio value="option-1" disabled />
+        Option 1
       </label>
     </RadioGroup>
   );

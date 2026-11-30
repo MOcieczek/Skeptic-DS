@@ -4,7 +4,7 @@ export function Standalone() {
   return (
     <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
       <Checkbox defaultChecked />
-      Accept terms and conditions
+      Checkbox label
     </label>
   );
 }

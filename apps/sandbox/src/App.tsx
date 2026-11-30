@@ -8,11 +8,14 @@ import {
   Building,
   Calendar,
   Check,
+  Folder,
   Heart,
+  HomeSimple,
   InfoCircle,
   MoreVert,
   NavArrowDown,
   PlaySolid,
+  Settings,
   ShareAndroid,
   User,
   Xmark,
@@ -36,6 +39,7 @@ import {
   ImagePlaceholder,
   ListItem,
   Modal,
+  Nav,
   Popover,
   Radio,
   RadioGroup,
@@ -61,7 +65,7 @@ import {
 function ToastDemoTrigger() {
   const { add } = useToastManager();
   return (
-    <Button onClick={() => add({ description: "Changes saved", timeout: 0 })}>Show toast</Button>
+    <Button onClick={() => add({ description: "Toast description", timeout: 0 })}>Show toast</Button>
   );
 }
 
@@ -88,10 +92,10 @@ function ToastDemoList() {
   );
 }
 
-const apples = [
-  { label: "Gala", value: "gala" },
-  { label: "Fuji", value: "fuji" },
-  { label: "Granny Smith", value: "granny-smith" },
+const options = [
+  { label: "Option 1", value: "option-1" },
+  { label: "Option 2", value: "option-2" },
+  { label: "Option 3", value: "option-3" },
 ];
 
 // A self-contained placeholder — no dependency on a /public asset.
@@ -100,6 +104,7 @@ const COVER_PHOTO =
 
 export function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [activeNav, setActiveNav] = useState(0);
 
   // Set on the document root (not just this subtree) so portaled content
   // (Select.Popup, Tooltip, future Dialog/Popover/Menu) — which Base UI
@@ -139,7 +144,7 @@ export function App() {
           <Button variant="outline">Outline</Button>
           <Button variant="ghost">Ghost</Button>
           <Button variant="destructive">Delete</Button>
-          <Badge variant="secondary">New</Badge>
+          <Badge variant="secondary">Badge</Badge>
           <Badge variant="tag" color="gray">
             Gray
           </Badge>
@@ -159,10 +164,10 @@ export function App() {
             Purple
           </Badge>
           <Badge variant="status" color="green">
-            Active
+            Status
           </Badge>
           <Badge variant="status" color="gray">
-            Paused
+            Status
           </Badge>
           <Button icon label="Close" variant="outline">
             <Xmark />
@@ -172,16 +177,16 @@ export function App() {
         <Separator orientation="horizontal" />
 
         <Stack direction="row" gap="6" align="center" wrap>
-          <Thumbnail.Root size="xl" aria-label="Skeptic">
-            <Thumbnail.Image src="/demo/skeptic-icon.png" alt="Skeptic" />
+          <Thumbnail.Root size="xl" aria-label="Logo">
+            <Thumbnail.Image src="/demo/skeptic-icon.png" alt="Logo" />
             <Thumbnail.Fallback style={{ background: "#FFCC00", color: "#3D2E00" }}>
               <Icon size="lg">
                 <Building />
               </Icon>
             </Thumbnail.Fallback>
           </Thumbnail.Root>
-          <Thumbnail.Root size="lg" aria-label="Skeptic">
-            <Thumbnail.Image src="/demo/skeptic-icon.png" alt="Skeptic" />
+          <Thumbnail.Root size="lg" aria-label="Logo">
+            <Thumbnail.Image src="/demo/skeptic-icon.png" alt="Logo" />
             <Thumbnail.Fallback style={{ background: "#FFCC00", color: "#3D2E00" }}>
               <Icon>
                 <Building />
@@ -216,7 +221,7 @@ export function App() {
                   <PlaySolid />
                 </Icon>
                 <Text size="md" variant="muted">
-                  Active
+                  Status
                 </Text>
               </ListItem.Subtitle>
             </ListItem.Content>
@@ -239,7 +244,7 @@ export function App() {
               <ListItem.Title>List item title 2</ListItem.Title>
               <ListItem.Subtitle>
                 <Text size="md" variant="muted">
-                  Last used: Yesterday
+                  List item detail
                 </Text>
               </ListItem.Subtitle>
             </ListItem.Content>
@@ -267,7 +272,7 @@ export function App() {
               <ListItem.Title>List item title</ListItem.Title>
               <ListItem.Subtitle>
                 <Text size="md" variant="muted">
-                  Approved
+                  Status
                 </Text>
               </ListItem.Subtitle>
             </ListItem.Content>
@@ -292,27 +297,27 @@ export function App() {
           <Field.Root name="email">
             <Field.Label>Email</Field.Label>
             <Field.Control type="email" placeholder="you@example.com" />
-            <Field.Description>We'll never share your email.</Field.Description>
+            <Field.Description>Field description</Field.Description>
           </Field.Root>
 
           <Field.Root name="message">
-            <Field.Label>Message</Field.Label>
-            <Field.Control render={<Textarea placeholder="Write something…" />} />
+            <Field.Label>Label</Field.Label>
+            <Field.Control render={<Textarea placeholder="Placeholder" />} />
           </Field.Root>
 
           <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
             <Checkbox name="terms" defaultChecked />
-            <Text size="sm">Accept terms and conditions</Text>
+            <Text size="sm">Checkbox label</Text>
           </label>
 
           <Stack direction="column" gap="2">
             <Text size="sm" weight="medium">
-              Apples you like
+              Group label
             </Text>
-            <CheckboxGroup aria-label="Apples you like" defaultValue={["fuji"]}>
-              {apples.map(({ label, value }) => (
+            <CheckboxGroup aria-label="Group label" defaultValue={["option-2"]}>
+              {options.map(({ label, value }) => (
                 <label key={value} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                  <Checkbox name="apple" value={value} />
+                  <Checkbox name="options" value={value} />
                   <Text size="sm">{label}</Text>
                 </label>
               ))}
@@ -321,10 +326,10 @@ export function App() {
 
           <Stack direction="column" gap="2">
             <Text size="sm" weight="medium">
-              Best apple
+              Group label
             </Text>
-            <RadioGroup aria-label="Best apple" defaultValue="fuji">
-              {apples.map(({ label, value }) => (
+            <RadioGroup aria-label="Group label" defaultValue="option-2">
+              {options.map(({ label, value }) => (
                 <label key={value} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                   <Radio value={value} />
                   <Text size="sm">{label}</Text>
@@ -335,12 +340,12 @@ export function App() {
 
           <label style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
             <Switch defaultChecked />
-            <Text size="sm">Email notifications</Text>
+            <Text size="sm">Switch label</Text>
           </label>
 
-          <Select.Root items={apples}>
-            <Select.Trigger aria-label="Favorite apple">
-              <Select.Value placeholder="Select apple" />
+          <Select.Root items={options}>
+            <Select.Trigger aria-label="Label">
+              <Select.Value placeholder="Select an option" />
               <Select.Icon>
                 <Icon size="lg">
                   <NavArrowDown />
@@ -351,7 +356,7 @@ export function App() {
               <Select.Positioner sideOffset={4}>
                 <Select.Popup>
                   <Select.List>
-                    {apples.map(({ label, value }) => (
+                    {options.map(({ label, value }) => (
                       <Select.Item key={value} value={value}>
                         <Select.ItemText>{label}</Select.ItemText>
                         <Select.ItemIndicator>
@@ -395,7 +400,7 @@ export function App() {
           <Tooltip.Trigger render={<Button variant="outline">Hover me</Button>} />
           <Tooltip.Portal>
             <Tooltip.Positioner sideOffset={8}>
-              <Tooltip.Popup>One-line tooltip</Tooltip.Popup>
+              <Tooltip.Popup>Tooltip</Tooltip.Popup>
             </Tooltip.Positioner>
           </Tooltip.Portal>
         </Tooltip.Root>
@@ -412,8 +417,8 @@ export function App() {
             description="Max. File Size: 25 MB"
             onFilesSelected={() => {}}
           />
-          <Dropzone.FileItem name="photo_2022-04-20 19-30-49.jpg" status="uploaded" onRemove={() => {}} />
-          <Dropzone.FileItem name="quarterly-report.pdf" status="uploading" progress={48} />
+          <Dropzone.FileItem name="File name.jpg" status="uploaded" onRemove={() => {}} />
+          <Dropzone.FileItem name="File name.pdf" status="uploading" progress={48} />
         </Stack>
 
         <Separator orientation="horizontal" />
@@ -434,21 +439,21 @@ export function App() {
           <TextField
             label="Label"
             optional
-            infoText="Shown in your local timezone."
+            infoText="Info text"
             icon={<Calendar />}
-            defaultValue="Tue, May 16"
+            defaultValue="Text field value"
             helperText="Helper text"
             onClear={() => {}}
           />
           <TextField
             label="Label"
             icon={<Calendar />}
-            defaultValue="Tue, May 16"
+            defaultValue="Text field value"
             error
             errorMessage="Error message"
             onClear={() => {}}
           />
-          <RichTextarea label="Label" optional placeholder="Enter a description" helperText="Helper text" />
+          <RichTextarea label="Label" optional placeholder="Placeholder" helperText="Helper text" />
         </Stack>
 
         <Separator orientation="horizontal" />
@@ -468,8 +473,8 @@ export function App() {
           <Chip leadingIcon={<User />} trailingIcon={<NavArrowDown />}>
             Item
           </Chip>
-          <Chip statusColor="green">Active</Chip>
-          <Chip statusColor="gray">Paused</Chip>
+          <Chip statusColor="green">Status</Chip>
+          <Chip statusColor="gray">Status</Chip>
         </Stack>
 
         <Separator orientation="horizontal" />
@@ -478,16 +483,39 @@ export function App() {
           Tabs
         </Heading>
 
-        <Tabs.Root defaultValue="overview" style={{ maxWidth: 420 }}>
+        <Tabs.Root defaultValue="tab-1" style={{ maxWidth: 420 }}>
           <Tabs.List>
-            <Tabs.Tab value="overview">Overview</Tabs.Tab>
-            <Tabs.Tab value="projects">Projects</Tabs.Tab>
-            <Tabs.Tab value="account">Account</Tabs.Tab>
+            <Tabs.Tab value="tab-1">Tab 1</Tabs.Tab>
+            <Tabs.Tab value="tab-2">Tab 2</Tabs.Tab>
+            <Tabs.Tab value="tab-3">Tab 3</Tabs.Tab>
           </Tabs.List>
-          <Tabs.Panel value="overview">Tab panel content</Tabs.Panel>
-          <Tabs.Panel value="projects">Tab panel content</Tabs.Panel>
-          <Tabs.Panel value="account">Tab panel content</Tabs.Panel>
+          <Tabs.Panel value="tab-1">Tab panel content</Tabs.Panel>
+          <Tabs.Panel value="tab-2">Tab panel content</Tabs.Panel>
+          <Tabs.Panel value="tab-3">Tab panel content</Tabs.Panel>
         </Tabs.Root>
+
+        <Separator orientation="horizontal" />
+
+        <Heading level={2} size={3}>
+          Nav
+        </Heading>
+
+        <Nav.Root aria-label="Main" style={{ width: 240 }}>
+          {[<HomeSimple />, <Folder />, <User />, <Settings />].map((icon, index) => (
+            <Nav.Item
+              key={index}
+              href="#"
+              icon={icon}
+              active={activeNav === index}
+              onClick={(event) => {
+                event.preventDefault();
+                setActiveNav(index);
+              }}
+            >
+              Nav item
+            </Nav.Item>
+          ))}
+        </Nav.Root>
 
         <Separator orientation="horizontal" />
 
@@ -497,13 +525,13 @@ export function App() {
 
         <Stack direction="row" gap="6" align="center" wrap>
           <ToggleGroup
-            aria-label="Section"
-            defaultValue={["general"]}
+            aria-label="Options"
+            defaultValue={["option-1"]}
             items={[
-              { value: "general", label: "General" },
-              { value: "attributes", label: "Attributes" },
-              { value: "activity", label: "Activity" },
-              { value: "other", label: "Other" },
+              { value: "option-1", label: "Option 1" },
+              { value: "option-2", label: "Option 2" },
+              { value: "option-3", label: "Option 3" },
+              { value: "option-4", label: "Option 4" },
             ]}
           />
 
@@ -573,20 +601,20 @@ export function App() {
             </Card.Media>
             <Stack gap="1">
               <Heading level={3} size={4}>
-                Our Changing Planet
+                Card title
               </Heading>
               <Text variant="muted" size="sm">
-                by Kurt Wagner
+                Card byline
               </Text>
             </Stack>
-            <Text size="sm">Card description text goes here, up to a couple of lines long.</Text>
+            <Text size="sm">Card description</Text>
             <Stack direction="row" align="center" justify="between">
               <Stack direction="row" gap="1">
                 <Button variant="ghost" size="sm">
-                  Read
+                  Button
                 </Button>
                 <Button variant="ghost" size="sm">
-                  Bookmark
+                  Button
                 </Button>
               </Stack>
               <Stack direction="row" gap="1">
@@ -610,22 +638,22 @@ export function App() {
             </Card.Media>
             <Stack gap="1">
               <Heading level={3} size={4}>
-                Our Changing Planet
+                Card title
               </Heading>
               <Text variant="muted" size="sm">
-                by Kurt Wagner
+                Card byline
               </Text>
             </Stack>
-            <Text size="sm">Card description text goes here, up to a couple of lines long.</Text>
+            <Text size="sm">Card description</Text>
             <Stack direction="row" gap="2" wrap>
               <Badge variant="tag" color="blue">
-                Climate
+                Tag
               </Badge>
               <Badge variant="tag" color="green">
-                Science
+                Tag
               </Badge>
               <Badge variant="tag" color="gray">
-                Feature
+                Tag
               </Badge>
             </Stack>
           </Card.Root>
@@ -643,7 +671,7 @@ export function App() {
           >
             <TopBar.Root>
               <TopBar.Leading>
-                <Thumbnail.Root color="blue" aria-label="Skeptic">
+                <Thumbnail.Root color="blue" aria-label="Logo">
                   <Thumbnail.Fallback>
                     <Icon size="md">
                       <Building />
@@ -651,23 +679,23 @@ export function App() {
                   </Thumbnail.Fallback>
                 </Thumbnail.Root>
                 <Stack gap="0">
-                  <Text weight="medium">Skeptic</Text>
+                  <Text weight="medium">Title</Text>
                   <Text variant="muted" size="sm">
-                    Onboarding
+                    Subtitle
                   </Text>
                 </Stack>
               </TopBar.Leading>
               <TopBar.Center>
                 <Search
-                  label="Search plans, customers, templates"
-                  placeholder="Search plans, customers, templates"
+                  label="Search"
+                  placeholder="Search"
                   style={{ width: 480, maxWidth: "100%" }}
                 />
               </TopBar.Center>
               <TopBar.Trailing>
-                <Avatar.Root size="md" aria-label="Tomasz Keaton">
-                  <Avatar.Image src="/demo/avatar.webp" alt="Tomasz Keaton" />
-                  <Avatar.Fallback>TK</Avatar.Fallback>
+                <Avatar.Root size="md" aria-label="Person name">
+                  <Avatar.Image src="/demo/avatar.webp" alt="Person name" />
+                  <Avatar.Fallback>AB</Avatar.Fallback>
                 </Avatar.Root>
               </TopBar.Trailing>
             </TopBar.Root>
@@ -678,7 +706,7 @@ export function App() {
           >
             <TopBar.Root>
               <TopBar.Leading>
-                <Thumbnail.Root color="blue" aria-label="Skeptic">
+                <Thumbnail.Root color="blue" aria-label="Logo">
                   <Thumbnail.Fallback>
                     <Icon size="md">
                       <Building />
@@ -686,25 +714,25 @@ export function App() {
                   </Thumbnail.Fallback>
                 </Thumbnail.Root>
                 <Stack gap="0">
-                  <Text weight="medium">Skeptic</Text>
+                  <Text weight="medium">Title</Text>
                   <Text variant="muted" size="sm">
-                    Onboarding
+                    Subtitle
                   </Text>
                 </Stack>
               </TopBar.Leading>
               <TopBar.Center>
-                <Tabs.Root defaultValue="overview">
+                <Tabs.Root defaultValue="tab-1">
                   <Tabs.List>
-                    <Tabs.Tab value="overview">Overview</Tabs.Tab>
-                    <Tabs.Tab value="projects">Projects</Tabs.Tab>
-                    <Tabs.Tab value="account">Account</Tabs.Tab>
+                    <Tabs.Tab value="tab-1">Tab 1</Tabs.Tab>
+                    <Tabs.Tab value="tab-2">Tab 2</Tabs.Tab>
+                    <Tabs.Tab value="tab-3">Tab 3</Tabs.Tab>
                   </Tabs.List>
                 </Tabs.Root>
               </TopBar.Center>
               <TopBar.Trailing>
                 <Button variant="outline">Import</Button>
                 <Separator orientation="vertical" />
-                <Button variant="default">New plan</Button>
+                <Button variant="default">Button</Button>
               </TopBar.Trailing>
             </TopBar.Root>
           </Stack>
@@ -745,7 +773,7 @@ export function App() {
         >
           <TopBar.Root>
             <TopBar.Leading>
-              <Thumbnail.Root color="blue" aria-label="Skeptic">
+              <Thumbnail.Root color="blue" aria-label="Logo">
                 <Thumbnail.Fallback>
                   <Icon size="md">
                     <Building />
@@ -757,9 +785,9 @@ export function App() {
               <Search label="Search" placeholder="Search" style={{ width: "100%" }} />
             </TopBar.Center>
             <TopBar.Trailing>
-              <Avatar.Root size="md" aria-label="Tomasz Keaton">
-                <Avatar.Image src="/demo/avatar.webp" alt="Tomasz Keaton" />
-                <Avatar.Fallback>TK</Avatar.Fallback>
+              <Avatar.Root size="md" aria-label="Person name">
+                <Avatar.Image src="/demo/avatar.webp" alt="Person name" />
+                <Avatar.Fallback>AB</Avatar.Fallback>
               </Avatar.Root>
             </TopBar.Trailing>
           </TopBar.Root>
@@ -778,7 +806,7 @@ export function App() {
           >
             <TopBar.Root>
               <TopBar.Leading>
-                <Thumbnail.Root color="blue" aria-label="Skeptic" size="sm">
+                <Thumbnail.Root color="blue" aria-label="Logo" size="sm">
                   <Thumbnail.Fallback>
                     <Icon size="sm">
                       <Building />
@@ -787,9 +815,9 @@ export function App() {
                 </Thumbnail.Root>
               </TopBar.Leading>
               <TopBar.Trailing>
-                <Avatar.Root size="sm" aria-label="Tomasz Keaton">
-                  <Avatar.Image src="/demo/avatar.webp" alt="Tomasz Keaton" />
-                  <Avatar.Fallback>TK</Avatar.Fallback>
+                <Avatar.Root size="sm" aria-label="Person name">
+                  <Avatar.Image src="/demo/avatar.webp" alt="Person name" />
+                  <Avatar.Fallback>AB</Avatar.Fallback>
                 </Avatar.Root>
               </TopBar.Trailing>
             </TopBar.Root>
@@ -831,20 +859,20 @@ export function App() {
                     }
                   />
                 </Stack>
-                <TextField label="Email" placeholder="Add people by email" />
+                <TextField label="Email" placeholder="Placeholder" />
                 <Stack direction="row" justify="end" gap="3">
                   <Modal.Close render={<Button variant="secondary">Cancel</Button>} />
-                  <Button>Send invite</Button>
+                  <Button>Button</Button>
                 </Stack>
               </Modal.Popup>
             </Modal.Portal>
           </Modal.Root>
 
           <Popover.Root>
-            <Popover.Trigger render={<Button variant="outline">Assign</Button>} />
+            <Popover.Trigger render={<Button variant="outline">Open popover</Button>} />
             <Popover.Portal>
               <Popover.Positioner sideOffset={4}>
-                <Popover.Popup aria-label="Assign to">
+                <Popover.Popup aria-label="Popover">
                   <Stack direction="column" gap="0">
                     {[
                       { name: "Person name", email: "person@example.com" },
@@ -901,20 +929,20 @@ export function App() {
                   />
                 </Stack>
                 <Tabs.Root
-                  defaultValue="general"
+                  defaultValue="tab-1"
                   style={{ padding: "var(--sk-space-6) var(--sk-space-8) 0" }}
                 >
                   <Tabs.List>
-                    <Tabs.Tab value="general">General</Tabs.Tab>
-                    <Tabs.Tab value="access">Access</Tabs.Tab>
+                    <Tabs.Tab value="tab-1">Tab 1</Tabs.Tab>
+                    <Tabs.Tab value="tab-2">Tab 2</Tabs.Tab>
                   </Tabs.List>
-                  <Tabs.Panel value="general">
+                  <Tabs.Panel value="tab-1">
                     <Stack direction="column" gap="6" style={{ paddingTop: "var(--sk-space-6)" }}>
                       <TextField label="Name" defaultValue="Text field value" />
-                      <TextField label="Customer" defaultValue="Text field value" />
+                      <TextField label="Label" defaultValue="Text field value" />
                     </Stack>
                   </Tabs.Panel>
-                  <Tabs.Panel value="access">Tab panel content</Tabs.Panel>
+                  <Tabs.Panel value="tab-2">Tab panel content</Tabs.Panel>
                 </Tabs.Root>
               </Drawer.Popup>
             </Drawer.Portal>

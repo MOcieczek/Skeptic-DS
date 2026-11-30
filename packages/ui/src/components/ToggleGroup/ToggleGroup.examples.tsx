@@ -34,14 +34,14 @@ export function ThreeItems() {
 export function FiveItems() {
   return (
     <ToggleGroup
-      aria-label="Section"
-      defaultValue={["general"]}
+      aria-label="Options"
+      defaultValue={["option-1"]}
       items={[
-        { value: "general", label: "General" },
-        { value: "attributes", label: "Attributes" },
-        { value: "activity", label: "Activity" },
-        { value: "permissions", label: "Permissions" },
-        { value: "other", label: "Other" },
+        { value: "option-1", label: "Option 1" },
+        { value: "option-2", label: "Option 2" },
+        { value: "option-3", label: "Option 3" },
+        { value: "option-4", label: "Option 4" },
+        { value: "option-5", label: "Option 5" },
       ]}
     />
   );
@@ -66,12 +66,12 @@ export function Multiple() {
 export function WithDisabledItem() {
   return (
     <ToggleGroup
-      aria-label="Plan"
-      defaultValue={["monthly"]}
+      aria-label="Options"
+      defaultValue={["option-1"]}
       items={[
-        { value: "monthly", label: "Monthly" },
-        { value: "yearly", label: "Yearly" },
-        { value: "lifetime", label: "Lifetime", disabled: true },
+        { value: "option-1", label: "Option 1" },
+        { value: "option-2", label: "Option 2" },
+        { value: "option-3", label: "Option 3", disabled: true },
       ]}
     />
   );

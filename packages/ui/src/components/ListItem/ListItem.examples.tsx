@@ -20,7 +20,7 @@ function PlanRow({ forceHover }: { forceHover?: boolean }) {
             <PlaySolid />
           </Icon>
           <Text size="md" variant="muted">
-            Active
+            Status
           </Text>
         </ListItem.Subtitle>
       </ListItem.Content>
@@ -124,7 +124,7 @@ export function TrailingContent() {
           <ListItem.Title>List item title</ListItem.Title>
           <ListItem.Subtitle>
             <Text size="md" variant="muted">
-              Approved
+              Status
             </Text>
           </ListItem.Subtitle>
         </ListItem.Content>
@@ -157,7 +157,7 @@ export function StackedRows() {
               <PlaySolid />
             </Icon>
             <Text size="md" variant="muted">
-              Active
+              Status
             </Text>
           </ListItem.Subtitle>
         </ListItem.Content>
@@ -170,7 +170,7 @@ export function StackedRows() {
           <ListItem.Title>List item title 2</ListItem.Title>
           <ListItem.Subtitle>
             <Text size="md" variant="muted">
-              Last used: Yesterday
+              List item detail
             </Text>
           </ListItem.Subtitle>
         </ListItem.Content>

@@ -21,10 +21,10 @@ export function Standalone() {
               }
             />
           </Stack>
-          <TextField label="Email" placeholder="Add people by email" />
+          <TextField label="Email" placeholder="Placeholder" />
           <Stack direction="row" justify="end" gap="3">
             <Modal.Close render={<Button variant="secondary">Cancel</Button>} />
-            <Button>Send invite</Button>
+            <Button>Button</Button>
           </Stack>
         </Modal.Popup>
       </Modal.Portal>

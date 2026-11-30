@@ -79,14 +79,14 @@ export function Media() {
           Card byline
         </Text>
       </Stack>
-      <Text size="sm">Card description text goes here, up to a couple of lines long.</Text>
+      <Text size="sm">Card description</Text>
       <Stack direction="row" align="center" justify="between">
         <Stack direction="row" gap="1">
           <Button variant="ghost" size="sm">
-            Read
+            Button
           </Button>
           <Button variant="ghost" size="sm">
-            Bookmark
+            Button
           </Button>
         </Stack>
         <Stack direction="row" gap="1">
@@ -123,7 +123,7 @@ export function MediaWithTags() {
           Card byline
         </Text>
       </Stack>
-      <Text size="sm">Card description text goes here, up to a couple of lines long.</Text>
+      <Text size="sm">Card description</Text>
       <Stack direction="row" gap="2" wrap>
         <Badge variant="tag" color="blue">
           Tag

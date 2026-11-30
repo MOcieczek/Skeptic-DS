@@ -11,10 +11,10 @@ const people = [
 export function Standalone() {
   return (
     <Popover.Root defaultOpen>
-      <Popover.Trigger render={<Button variant="outline">Assign</Button>} />
+      <Popover.Trigger render={<Button variant="outline">Open popover</Button>} />
       <Popover.Portal>
         <Popover.Positioner sideOffset={4}>
-          <Popover.Popup aria-label="Assign to">
+          <Popover.Popup aria-label="Popover">
             <Stack direction="column" gap="0">
               {people.map((person, index) => (
                 <Stack

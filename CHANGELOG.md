@@ -5,6 +5,22 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### feat: add Nav
+
+- New `Nav` component (`Nav.Root` + `Nav.Item`) for a side panel's page
+  navigation: a `<nav>` landmark of full-width, left-aligned links with an
+  optional leading `icon`, a truncating label, and an `active` prop that
+  sets `aria-current="page"` and the selected fill. Items render an `<a>`
+  or a router link via `render`.
+- `COMPOSITION.md` §11's settings left-nav now uses it instead of
+  hand-built text items.
+
+### chore: generic placeholder copy in examples and sandbox
+
+- Example and sandbox text now names the layer it fills ("Card title",
+  "Label", "Option 1", "Tab 1"…) instead of app-specific copy. Example
+  export names are unchanged. Rule recorded in `CLAUDE.md`.
+
 ### feat!: fold Image into ImagePlaceholder
 
 - Removed the `Image` component (and its `ImageProps` type export).

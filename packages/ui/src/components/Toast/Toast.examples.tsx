@@ -53,7 +53,7 @@ function DefaultToastList() {
 function DefaultTrigger() {
   const { add } = useToastManager();
   return (
-    <Button onClick={() => add({ description: "Changes saved", timeout: 0 })}>Show toast</Button>
+    <Button onClick={() => add({ description: "Toast description", timeout: 0 })}>Show toast</Button>
   );
 }
 
@@ -92,7 +92,7 @@ function ActionToastList() {
 function ActionTrigger() {
   const { add } = useToastManager();
   return (
-    <Button onClick={() => add({ description: "New version available", timeout: 0 })}>
+    <Button onClick={() => add({ description: "Toast description", timeout: 0 })}>
       Show toast with action
     </Button>
   );

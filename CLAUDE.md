@@ -30,6 +30,14 @@ words. Read `COMPOSITION.md` for the rules a reference doesn't cover, and
 each component's own `.meta.ts` (`do`/`dont`, `parts`, `props`) before
 treating any composition as finished.
 
+## Placeholder copy
+
+Text in examples, the sandbox and visual references is the name of the
+text layer it fills — "Card title", "Card byline", "Card description",
+"Tag", "Button" — never realistic copy that suggests a particular kind of
+app (an article title, an author's name, "Read"/"Bookmark", topic tags).
+Only very generic words like "Save" or "Cancel" are allowed.
+
 ## Tokens — which tier, when
 
 Three tiers, in `packages/tokens`. Components and product code may only

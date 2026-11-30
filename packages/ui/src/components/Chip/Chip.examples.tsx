@@ -39,8 +39,8 @@ export function TextOnly() {
 export function Status() {
   return (
     <div style={{ display: "flex", gap: "var(--sk-space-4)" }}>
-      <Chip statusColor="green">Active</Chip>
-      <Chip statusColor="gray">Paused</Chip>
+      <Chip statusColor="green">Status</Chip>
+      <Chip statusColor="gray">Status</Chip>
     </div>
   );
 }

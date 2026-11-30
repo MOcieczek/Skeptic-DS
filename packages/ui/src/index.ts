@@ -263,3 +263,6 @@ export type {
   ToastActionProps,
   ToastCloseProps,
 } from "./components/Toast/Toast.js";
+
+export { Nav } from "./components/Nav/Nav.js";
+export type { NavRootProps, NavItemProps } from "./components/Nav/Nav.js";

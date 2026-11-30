@@ -7,7 +7,7 @@ import * as examples from "./Popover.examples.js";
 describe("Popover", () => {
   it("renders the popup content", () => {
     render(<examples.Standalone />);
-    const popup = screen.getByRole("dialog", { name: "Assign to" });
+    const popup = screen.getByRole("dialog", { name: "Popover" });
     expect(popup).toHaveAttribute("data-slot", "popover-popup");
     expect(screen.getAllByText("Person name")).toHaveLength(2);
   });
@@ -16,11 +16,11 @@ describe("Popover", () => {
     const user = userEvent.setup();
     render(<examples.Standalone />);
 
-    expect(screen.getByRole("dialog", { name: "Assign to" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: "Popover" })).toBeInTheDocument();
     await user.click(document.body);
 
     await waitFor(() => {
-      expect(screen.queryByRole("dialog", { name: "Assign to" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("dialog", { name: "Popover" })).not.toBeInTheDocument();
     });
   });
 

@@ -1,0 +1,55 @@
+/* A side panel's page navigation (COMPOSITION.md §11): a vertical stack of
+   full-width, left-aligned links. The selected item takes the same fill as
+   a hovered List row (§6), at radius-xl. */
+.Root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-1);
+  min-width: 0;
+}
+
+.Item {
+  display: flex;
+  align-items: center;
+  gap: var(--sk-space-4);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--sk-space-4) var(--sk-space-5);
+  border-radius: var(--sk-radius-xl);
+  background-color: transparent;
+  color: var(--sk-color-fg-muted);
+  font-family: inherit;
+  font-size: var(--sk-font-size-md);
+  font-weight: var(--sk-font-weight-medium);
+  line-height: var(--sk-line-height-relaxed);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard),
+              color var(--sk-motion-duration-fast) var(--sk-motion-easing-standard);
+}
+
+.Item:hover {
+  color: var(--sk-color-fg);
+}
+
+.Item[data-active] {
+  background-color: var(--sk-color-bg-subtle);
+  color: var(--sk-color-fg);
+}
+
+.Item:focus-visible {
+  outline: var(--sk-ring-width) solid var(--sk-color-ring);
+  outline-offset: var(--sk-ring-offset);
+}
+
+/* A nav label must truncate, never wrap — same rule as a list-row title
+   (COMPOSITION.md §14). */
+.Label {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

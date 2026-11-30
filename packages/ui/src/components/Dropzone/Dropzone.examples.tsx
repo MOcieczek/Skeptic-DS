@@ -36,9 +36,9 @@ export function Disabled() {
 export function FileList() {
   return (
     <>
-      <Dropzone.FileItem name="photo_2022-04-20 19-30-49.jpg" status="uploaded" onRemove={() => {}} />
-      <Dropzone.FileItem name="quarterly-report.pdf" status="uploading" progress={48} />
-      <Dropzone.FileItem name="bad-file.exe" status="error" errorMessage="File type is not valid" />
+      <Dropzone.FileItem name="File name.jpg" status="uploaded" onRemove={() => {}} />
+      <Dropzone.FileItem name="File name.pdf" status="uploading" progress={48} />
+      <Dropzone.FileItem name="File name.exe" status="error" errorMessage="File type is not valid" />
     </>
   );
 }

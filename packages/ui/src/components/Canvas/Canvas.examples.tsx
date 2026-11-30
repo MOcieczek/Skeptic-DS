@@ -55,16 +55,16 @@ export function WithTopBar() {
     <PageShell>
       <TopBar.Root>
         <TopBar.Leading>
-          <Thumbnail.Root color="blue" aria-label="Skeptic">
-            <Thumbnail.Fallback>Sk</Thumbnail.Fallback>
+          <Thumbnail.Root color="blue" aria-label="Logo">
+            <Thumbnail.Fallback>AB</Thumbnail.Fallback>
           </Thumbnail.Root>
         </TopBar.Leading>
         <TopBar.Center>
           <Search label="Search" placeholder="Search" style={{ width: 200 }} />
         </TopBar.Center>
         <TopBar.Trailing>
-          <Avatar.Root size="md" aria-label="Tomasz Keaton">
-            <Avatar.Fallback>TK</Avatar.Fallback>
+          <Avatar.Root size="md" aria-label="Person name">
+            <Avatar.Fallback>AB</Avatar.Fallback>
           </Avatar.Root>
         </TopBar.Trailing>
       </TopBar.Root>

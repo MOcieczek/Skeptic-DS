@@ -38,18 +38,18 @@ export function Standalone() {
             />
           </Stack>
 
-          <Tabs.Root defaultValue="general" style={{ padding: "var(--sk-space-6) var(--sk-space-8) 0" }}>
+          <Tabs.Root defaultValue="tab-1" style={{ padding: "var(--sk-space-6) var(--sk-space-8) 0" }}>
             <Tabs.List>
-              <Tabs.Tab value="general">General</Tabs.Tab>
-              <Tabs.Tab value="access">Access</Tabs.Tab>
+              <Tabs.Tab value="tab-1">Tab 1</Tabs.Tab>
+              <Tabs.Tab value="tab-2">Tab 2</Tabs.Tab>
             </Tabs.List>
-            <Tabs.Panel value="general">
+            <Tabs.Panel value="tab-1">
               <Stack direction="column" gap="6" style={{ paddingTop: "var(--sk-space-6)" }}>
                 <TextField label="Name" defaultValue="Text field value" />
-                <TextField label="Customer" defaultValue="Text field value" />
+                <TextField label="Label" defaultValue="Text field value" />
               </Stack>
             </Tabs.Panel>
-            <Tabs.Panel value="access">Tab panel content</Tabs.Panel>
+            <Tabs.Panel value="tab-2">Tab panel content</Tabs.Panel>
           </Tabs.Root>
         </Drawer.Popup>
       </Drawer.Portal>

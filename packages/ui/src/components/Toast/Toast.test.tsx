@@ -10,7 +10,7 @@ describe("Toast", () => {
     render(<examples.Default />);
 
     await user.click(screen.getByRole("button", { name: "Show toast" }));
-    expect(await screen.findByText("Changes saved")).toBeInTheDocument();
+    expect(await screen.findByText("Toast description")).toBeInTheDocument();
 
     // The close button is aria-hidden (and so nameless to assistive tech)
     // until the toast viewport is expanded by hover/focus — select it
@@ -20,7 +20,7 @@ describe("Toast", () => {
     expect(closeButton).not.toBeNull();
     await user.click(closeButton!);
     await waitFor(() => {
-      expect(screen.queryByText("Changes saved")).not.toBeInTheDocument();
+      expect(screen.queryByText("Toast description")).not.toBeInTheDocument();
     });
   });
 
@@ -29,11 +29,11 @@ describe("Toast", () => {
     render(<examples.WithAction />);
 
     await user.click(screen.getByRole("button", { name: "Show toast with action" }));
-    expect(await screen.findByText("New version available")).toBeInTheDocument();
+    expect(await screen.findByText("Toast description")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Got it" }));
     await waitFor(() => {
-      expect(screen.queryByText("New version available")).not.toBeInTheDocument();
+      expect(screen.queryByText("Toast description")).not.toBeInTheDocument();
     });
   });
 

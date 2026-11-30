@@ -16,22 +16,22 @@ const LOGO_MARK =
 export function Sizes() {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 16 }}>
-      <Thumbnail.Root size="sm" aria-label="Skeptic">
+      <Thumbnail.Root size="sm" aria-label="Logo">
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
-      <Thumbnail.Root size="md" aria-label="Skeptic">
+      <Thumbnail.Root size="md" aria-label="Logo">
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
-      <Thumbnail.Root size="lg" aria-label="Skeptic">
+      <Thumbnail.Root size="lg" aria-label="Logo">
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
       </Thumbnail.Root>
-      <Thumbnail.Root size="xl" aria-label="Skeptic">
+      <Thumbnail.Root size="xl" aria-label="Logo">
         <Thumbnail.Fallback>
           <Building />
         </Thumbnail.Fallback>
@@ -42,8 +42,8 @@ export function Sizes() {
 
 export function SquareShape() {
   return (
-    <Thumbnail.Root aria-label="Skeptic">
-      <Thumbnail.Image src={LOGO_MARK} alt="Skeptic" />
+    <Thumbnail.Root aria-label="Logo">
+      <Thumbnail.Image src={LOGO_MARK} alt="Logo" />
       <Thumbnail.Fallback>
         <Building />
       </Thumbnail.Fallback>
@@ -53,7 +53,7 @@ export function SquareShape() {
 
 export function FallbackIcon() {
   return (
-    <Thumbnail.Root aria-label="Skeptic">
+    <Thumbnail.Root aria-label="Logo">
       <Thumbnail.Fallback>
         <Building />
       </Thumbnail.Fallback>
