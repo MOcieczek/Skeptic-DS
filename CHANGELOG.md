@@ -5,6 +5,12 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### fix(nav): compact Nav items
+
+- `Nav.Item` is smaller: 32px tall (was 40px), a 13px label
+  (`font-size-sm`, was `md`), 16px icon (`Icon` `sm`, was `md`), 12px
+  trailing helper text, and `radius-lg` corners instead of a full pill.
+
 ### feat: Nav.Item trailing content; ghost-button styling
 
 - `Nav.Item` takes an optional `trailing` node, rendered at the item's

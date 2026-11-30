@@ -3,15 +3,15 @@ import type { ComponentMeta } from "../../meta-types.js";
 export const meta: ComponentMeta = {
   name: "Nav",
   description:
-    "A side panel's page navigation — a <nav> landmark holding a vertical list of full-width, left-aligned page links. The current page's item is marked with `active` (aria-current=\"page\" + data-active) and takes a secondary Button's fill (COMPOSITION.md §11). Items are styled as a left-aligned ghost Button (md size, full radius); hover also takes the secondary fill. Each item renders an <a>, or your router's link through `render`.",
+    "A side panel's page navigation — a <nav> landmark holding a vertical list of full-width, left-aligned page links. The current page's item is marked with `active` (aria-current=\"page\" + data-active) and takes a secondary Button's fill (COMPOSITION.md §11). Items are compact, left-aligned ghost rows (32px tall, 13px label, radius-lg); hover also takes the secondary fill. Each item renders an <a>, or your router's link through `render`.",
   wraps: null,
   category: "navigation",
   parts: ["Nav.Root", "Nav.Item"],
   props: {
     "Nav.Item active": "boolean — marks the current page",
-    "Nav.Item icon": "ReactNode (optional) — a leading iconoir glyph, rendered at Icon's md size",
+    "Nav.Item icon": "ReactNode (optional) — a leading iconoir glyph, rendered at Icon's sm size",
     "Nav.Item trailing":
-      "ReactNode (optional) — right-edge content: short helper text (rendered smaller, in fg-muted) or a Badge",
+      "ReactNode (optional) — right-edge content: short helper text (rendered at 12px, in fg-muted) or a Badge",
   },
   dataAttributes: [
     "data-slot=nav",

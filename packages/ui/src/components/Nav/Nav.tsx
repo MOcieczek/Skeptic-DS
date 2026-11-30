@@ -15,7 +15,7 @@ export interface NavItemProps extends useRender.ComponentProps<"a"> {
    * @default false
    */
   active?: boolean;
-  /** An optional leading icon (an iconoir glyph), rendered at `Icon`'s `md` size. */
+  /** An optional leading icon (an iconoir glyph), rendered at `Icon`'s `sm` size. */
   icon?: React.ReactNode;
   /**
    * Optional content at the item's right edge — a short helper text
@@ -69,7 +69,7 @@ const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(function NavIt
     children: (
       <>
         {icon ? (
-          <Icon size="md" data-slot="nav-item-icon">
+          <Icon size="sm" data-slot="nav-item-icon">
             {icon}
           </Icon>
         ) : null}

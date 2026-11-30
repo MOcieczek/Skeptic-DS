@@ -1,7 +1,7 @@
 /* A side panel's page navigation (COMPOSITION.md §11): a vertical stack of
-   full-width links. Each item is styled as a ghost Button (md size, full
-   radius) but left aligned; hover and the selected item take a secondary
-   Button's fill. */
+   full-width links. Each item is a compact, left-aligned ghost row (32px,
+   13px label, radius-lg — the same corner as a Menu item); hover and the
+   selected item take a secondary Button's fill. */
 .Root {
   display: flex;
   flex-direction: column;
@@ -13,20 +13,20 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--sk-space-3);
+  gap: var(--sk-space-4);
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  height: 40px;
-  padding-inline: var(--sk-space-6);
+  height: 32px;
+  padding-inline: var(--sk-space-4);
   border: 1px solid transparent;
-  border-radius: var(--sk-radius-full);
+  border-radius: var(--sk-radius-lg);
   background-color: transparent;
   color: var(--sk-color-fg);
   font-family: inherit;
-  font-size: var(--sk-font-size-md);
+  font-size: var(--sk-font-size-sm);
   font-weight: var(--sk-font-weight-medium);
-  line-height: var(--sk-line-height-relaxed);
+  line-height: var(--sk-line-height-snug);
   text-align: start;
   text-decoration: none;
   cursor: pointer;
@@ -70,7 +70,7 @@
   align-items: center;
   flex-shrink: 0;
   color: var(--sk-color-fg-muted);
-  font-size: var(--sk-font-size-sm);
+  font-size: var(--sk-font-size-xs);
   font-weight: var(--sk-font-weight-normal);
   font-variant-numeric: tabular-nums;
 }
