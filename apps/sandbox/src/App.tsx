@@ -762,6 +762,21 @@ export function App() {
           </Stack>
         </Stack>
 
+        <Stack direction="row" gap="6" align="end" wrap>
+          <Stack style={{ width: 96, height: 96 }}>
+            <ImagePlaceholder src={COVER_PHOTO} alt="Image" />
+          </Stack>
+          <Stack style={{ width: 160, height: 160 }}>
+            <ImagePlaceholder src={COVER_PHOTO} alt="Image" />
+          </Stack>
+          <Stack style={{ width: 280, height: 220 }}>
+            <ImagePlaceholder src={COVER_PHOTO} alt="Image" />
+          </Stack>
+          <Stack style={{ width: 280, height: 220 }}>
+            <ImagePlaceholder src={COVER_PHOTO} alt="Image" fit="contain" />
+          </Stack>
+        </Stack>
+
         <Separator orientation="horizontal" />
 
         <Heading level={2} size={3}>
