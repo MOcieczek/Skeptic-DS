@@ -591,29 +591,21 @@ export function App() {
                 </Icon>
               </Thumbnail.Fallback>
             </Thumbnail.Root>
-            <Stack gap="1">
-              <Heading level={3} size={4}>
-                Card title
-              </Heading>
-              <Text variant="muted" size="sm">
-                Card description
-              </Text>
-            </Stack>
+            <Card.Content>
+              <Card.Title>Card title</Card.Title>
+              <Card.Description>Card description</Card.Description>
+            </Card.Content>
           </Card.Root>
 
           <Card.Root style={{ width: 280 }}>
             <Card.Media style={{ height: 160 }}>
               <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
             </Card.Media>
-            <Stack gap="1">
-              <Heading level={3} size={4}>
-                Card title
-              </Heading>
-              <Text variant="muted" size="sm">
-                Card byline
-              </Text>
-            </Stack>
-            <Text size="sm">Card description</Text>
+            <Card.Content>
+              <Card.Title>Card title</Card.Title>
+              <Card.Description>Card description</Card.Description>
+              <Card.Meta>Card meta</Card.Meta>
+            </Card.Content>
             <Stack direction="row" align="center" justify="between">
               <Stack direction="row" gap="1">
                 <Button variant="ghost" size="sm">
@@ -642,15 +634,11 @@ export function App() {
             <Card.Media style={{ height: 160 }}>
               <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
             </Card.Media>
-            <Stack gap="1">
-              <Heading level={3} size={4}>
-                Card title
-              </Heading>
-              <Text variant="muted" size="sm">
-                Card byline
-              </Text>
-            </Stack>
-            <Text size="sm">Card description</Text>
+            <Card.Content>
+              <Card.Title>Card title</Card.Title>
+              <Card.Description>Card description</Card.Description>
+              <Card.Meta>Card meta</Card.Meta>
+            </Card.Content>
             <Stack direction="row" gap="2" wrap>
               <Badge variant="tag" color="blue">
                 Tag
@@ -664,6 +652,17 @@ export function App() {
             </Stack>
           </Card.Root>
         </Stack>
+
+        <Card.Root orientation="horizontal" radius="xl" style={{ width: "100%", maxWidth: 640 }}>
+          <Card.Media style={{ width: 152 }}>
+            <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
+          </Card.Media>
+          <Card.Content>
+            <Card.Title>Card title</Card.Title>
+            <Card.Description>Card description</Card.Description>
+            <Card.Meta>Card meta</Card.Meta>
+          </Card.Content>
+        </Card.Root>
 
         <Separator orientation="horizontal" />
 

@@ -5,7 +5,6 @@ import { Stack } from "../Stack/Stack.js";
 import { Icon } from "../Icon/Icon.js";
 import { ImagePlaceholder } from "../ImagePlaceholder/ImagePlaceholder.js";
 import { Thumbnail } from "../Thumbnail/Thumbnail.js";
-import { Heading } from "../Heading/Heading.js";
 import { Text } from "../Text/Text.js";
 import { Button } from "../Button/Button.js";
 import { Badge } from "../Badge/Badge.js";
@@ -29,14 +28,10 @@ export function Default() {
           </Icon>
         </Thumbnail.Fallback>
       </Thumbnail.Root>
-      <Stack gap="1">
-        <Heading level={3} size={4}>
-          Card title
-        </Heading>
-        <Text variant="muted" size="sm">
-          Card description
-        </Text>
-      </Stack>
+      <Card.Content>
+        <Card.Title>Card title</Card.Title>
+        <Card.Description>Card description</Card.Description>
+      </Card.Content>
     </Card.Root>
   );
 }
@@ -60,7 +55,7 @@ export function Radii() {
   );
 }
 
-/** A large lead image, title, byline, description, then a footer action row
+/** A large lead image, title, description, meta, then a footer action row
  * — an article/feed card, distinct from the small-icon-tile `Default` card
  * above. `Card.Media` bleeds the image to the card's own edges and rounds
  * only its top corners; everything else is the same `Card.Root` children
@@ -71,15 +66,11 @@ export function Media() {
       <Card.Media style={{ height: 160 }}>
         <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
       </Card.Media>
-      <Stack gap="1">
-        <Heading level={3} size={4}>
-          Card title
-        </Heading>
-        <Text variant="muted" size="sm">
-          Card byline
-        </Text>
-      </Stack>
-      <Text size="sm">Card description</Text>
+      <Card.Content>
+        <Card.Title>Card title</Card.Title>
+        <Card.Description>Card description</Card.Description>
+        <Card.Meta>Card meta</Card.Meta>
+      </Card.Content>
       <Stack direction="row" align="center" justify="between">
         <Stack direction="row" gap="1">
           <Button variant="ghost" size="sm">
@@ -115,15 +106,11 @@ export function MediaWithTags() {
       <Card.Media style={{ height: 160 }}>
         <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
       </Card.Media>
-      <Stack gap="1">
-        <Heading level={3} size={4}>
-          Card title
-        </Heading>
-        <Text variant="muted" size="sm">
-          Card byline
-        </Text>
-      </Stack>
-      <Text size="sm">Card description</Text>
+      <Card.Content>
+        <Card.Title>Card title</Card.Title>
+        <Card.Description>Card description</Card.Description>
+        <Card.Meta>Card meta</Card.Meta>
+      </Card.Content>
       <Stack direction="row" gap="2" wrap>
         <Badge variant="tag" color="blue">
           Tag
@@ -135,6 +122,24 @@ export function MediaWithTags() {
           Tag
         </Badge>
       </Stack>
+    </Card.Root>
+  );
+}
+
+/** `orientation="horizontal"`: the image runs down the card's left edge
+ * (a fixed `width` on `Card.Media`), with the text beside it — a link
+ * preview or a compact list-style card. */
+export function Horizontal() {
+  return (
+    <Card.Root orientation="horizontal" radius="xl" style={{ width: 560 }}>
+      <Card.Media style={{ width: 152 }}>
+        <ImagePlaceholder src={COVER_PHOTO} alt="" radius="none" />
+      </Card.Media>
+      <Card.Content>
+        <Card.Title>Card title</Card.Title>
+        <Card.Description>Card description</Card.Description>
+        <Card.Meta>Card meta</Card.Meta>
+      </Card.Content>
     </Card.Root>
   );
 }

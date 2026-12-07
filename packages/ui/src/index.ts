@@ -200,7 +200,16 @@ export type {
 } from "./components/ListItem/ListItem.js";
 
 export { Card } from "./components/Card/Card.js";
-export type { CardRootProps, CardMediaProps, CardRadius } from "./components/Card/Card.js";
+export type {
+  CardRootProps,
+  CardMediaProps,
+  CardContentProps,
+  CardTitleProps,
+  CardDescriptionProps,
+  CardMetaProps,
+  CardRadius,
+  CardOrientation,
+} from "./components/Card/Card.js";
 
 export { TopBar } from "./components/TopBar/TopBar.js";
 export type {

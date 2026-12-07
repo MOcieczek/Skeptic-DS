@@ -145,7 +145,9 @@ different jobs:
 - **Card** — content that rests on the page, in its normal flow
   (`Card.meta.ts`): border only, never a shadow, since shadow in this
   system is reserved for things that float above the page's stacking
-  context.
+  context. Put its text in `Card.Content` with `Card.Title` /
+  `Card.Description` / `Card.Meta`; use `orientation="horizontal"` for an
+  image-left link preview or compact card.
 - **Panel** — a floating surface with real elevation (shadow) that stays
   open for as long as its parent renders it — no trigger, no dismissal
   (`Panel.meta.ts`).

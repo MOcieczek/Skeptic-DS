@@ -17,6 +17,37 @@ describe("Card", () => {
     expect(screen.getByText("Content")).toHaveAttribute("data-radius", "xl");
   });
 
+  it("defaults to vertical and reflects orientation", () => {
+    const { rerender } = render(<Card.Root>Content</Card.Root>);
+    expect(screen.getByText("Content")).toHaveAttribute("data-orientation", "vertical");
+    rerender(<Card.Root orientation="horizontal">Content</Card.Root>);
+    expect(screen.getByText("Content")).toHaveAttribute("data-orientation", "horizontal");
+  });
+
+  it("renders text parts with their default elements and data-slots", () => {
+    render(
+      <Card.Root>
+        <Card.Content data-testid="content">
+          <Card.Title>Card title</Card.Title>
+          <Card.Description>Card description</Card.Description>
+          <Card.Meta>Card meta</Card.Meta>
+        </Card.Content>
+      </Card.Root>,
+    );
+    expect(screen.getByTestId("content")).toHaveAttribute("data-slot", "card-content");
+    const title = screen.getByRole("heading", { name: "Card title", level: 3 });
+    expect(title).toHaveAttribute("data-slot", "card-title");
+    const description = screen.getByText("Card description");
+    expect(description.tagName).toBe("P");
+    expect(description).toHaveAttribute("data-slot", "card-description");
+    expect(screen.getByText("Card meta")).toHaveAttribute("data-slot", "card-meta");
+  });
+
+  it("lets Card.Title change its heading level through render", () => {
+    render(<Card.Title render={<h2 />}>Card title</Card.Title>);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveAttribute("data-slot", "card-title");
+  });
+
   it("forwards a ref to the underlying div", () => {
     let node: HTMLDivElement | null = null;
     render(

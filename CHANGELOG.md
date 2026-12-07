@@ -5,6 +5,21 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### feat(card): horizontal layout and text parts
+
+- `Card.Root` takes `orientation`: `"vertical"` (default, unchanged) or
+  `"horizontal"`, which puts `Card.Media` down the card's left edge
+  (size it with a fixed `width`) beside the text.
+- New text parts, so every card shares one type style:
+  `Card.Content` (groups the text, 8px apart), `Card.Title` (`<h3>`,
+  `typography-body-lg-medium`, 16/24), `Card.Description` (`<p>`,
+  `typography-subhead`, 14/20, `fg`) and `Card.Meta` (`<p>`, 14/20,
+  `fg-subtle`).
+- `Card.Media` lays a faint tint over its image (new semantic token
+  `--sk-color-media-overlay`: 4% black in light mode, 4% white in dark).
+- Examples and the sandbox use the new parts, plus a `Horizontal`
+  example.
+
 ### fix(nav): compact Nav items
 
 - `Nav.Item` is smaller: 32px tall (was 40px), a 13px label

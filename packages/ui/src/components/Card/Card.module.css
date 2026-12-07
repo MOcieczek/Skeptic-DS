@@ -12,23 +12,86 @@
   box-sizing: border-box;
 }
 
+.Card[data-orientation="horizontal"] {
+  flex-direction: row;
+  align-items: stretch;
+}
+
 .Card[data-radius="xxl"] { border-radius: var(--sk-radius-xxl); }
 .Card[data-radius="xl"] { border-radius: var(--sk-radius-xl); }
 
 /* Bleeds out through the Card's own padding (negative margin equal to it on
-   three sides) so the media fills edge-to-edge, then clips to only the
-   card's top corners — the bottom stays square against the content below. */
+   the three sides it touches) so the media fills edge to edge, then clips
+   to only the card corners it sits in. */
 .Media {
+  position: relative;
   display: block;
+  flex-shrink: 0;
   overflow: hidden;
-  margin: calc(var(--sk-space-6) * -1) calc(var(--sk-space-6) * -1) 0;
 }
 
-.Card[data-radius="xxl"] > .Media {
+/* A faint tint over the image, so a light image's edge still reads against
+   the card's own surface. */
+.Media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--sk-color-media-overlay);
+  pointer-events: none;
+}
+
+.Card[data-orientation="vertical"] > .Media {
+  margin: calc(var(--sk-space-6) * -1) calc(var(--sk-space-6) * -1) 0;
+}
+.Card[data-orientation="horizontal"] > .Media {
+  margin: calc(var(--sk-space-6) * -1) 0 calc(var(--sk-space-6) * -1) calc(var(--sk-space-6) * -1);
+  align-self: stretch;
+}
+
+.Card[data-orientation="vertical"][data-radius="xxl"] > .Media {
   border-top-left-radius: var(--sk-radius-xxl);
   border-top-right-radius: var(--sk-radius-xxl);
 }
-.Card[data-radius="xl"] > .Media {
+.Card[data-orientation="vertical"][data-radius="xl"] > .Media {
   border-top-left-radius: var(--sk-radius-xl);
   border-top-right-radius: var(--sk-radius-xl);
+}
+.Card[data-orientation="horizontal"][data-radius="xxl"] > .Media {
+  border-top-left-radius: var(--sk-radius-xxl);
+  border-bottom-left-radius: var(--sk-radius-xxl);
+}
+.Card[data-orientation="horizontal"][data-radius="xl"] > .Media {
+  border-top-left-radius: var(--sk-radius-xl);
+  border-bottom-left-radius: var(--sk-radius-xl);
+}
+
+/* Text group: title, description, meta, 8px apart. */
+.Content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sk-space-4);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.Title,
+.Description,
+.Meta {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.Title {
+  font: var(--sk-typography-body-lg-medium);
+  color: var(--sk-color-fg);
+}
+
+.Description {
+  font: var(--sk-typography-subhead);
+  color: var(--sk-color-fg);
+}
+
+.Meta {
+  font: var(--sk-typography-subhead);
+  color: var(--sk-color-fg-subtle);
 }

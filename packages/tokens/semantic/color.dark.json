@@ -37,6 +37,7 @@
     "border-placeholder": { "$type": "color", "$value": "{color.whiteAlpha.200}" },
     "border-placeholder-hover": { "$type": "color", "$value": "{color.whiteAlpha.400}" },
     "backdrop": { "$type": "color", "$value": "{color.neutralAlpha.600}" },
+    "media-overlay": { "$type": "color", "$value": "rgba(255,255,255,0.04)" },
     "label": {
       "gray": { "bg": { "$type": "color", "$value": "{color.gray.700}" }, "fg": { "$type": "color", "$value": "{color.gray.50}" } },
       "red": { "bg": { "$type": "color", "$value": "#7f1d1d" }, "fg": { "$type": "color", "$value": "#fca5a5" } },
