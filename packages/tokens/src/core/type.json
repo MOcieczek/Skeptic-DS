@@ -20,6 +20,7 @@
     "tight": { "$type": "number", "$value": 1.25 },
     "snug": { "$type": "number", "$value": 1.3333 },
     "relaxed": { "$type": "number", "$value": 1.4286 },
-    "normal": { "$type": "number", "$value": 1.5 }
+    "normal": { "$type": "number", "$value": 1.5 },
+    "loose": { "$type": "number", "$value": 1.6 }
   }
 }

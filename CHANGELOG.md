@@ -5,6 +5,25 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### feat(tokens): SF Mono code text style
+
+- `--sk-typography-code` is now SF Mono, 400, 15px / 24px
+  (`font: var(--sk-typography-code)`), with
+  `--sk-letter-spacing-code: -0.015em` alongside it (it was 13px / 1.5
+  in the system monospace stack, and unused).
+- New tokens: `--sk-font-family-mono` ('SF Mono', then ui-monospace /
+  SFMono-Regular / Menlo / Consolas / monospace as fallbacks) and
+  `--sk-line-height-loose` (1.6).
+
+### feat(menu): checkbox items for multi-select
+
+- New `Menu.CheckboxItem` (wraps Base UI's `Menu.CheckboxItem`) and
+  `Menu.CheckboxItemIndicator`: each option toggles on its own and the
+  menu stays open by default. The indicator is a small leading checkbox
+  (empty when unticked, filled with a check when ticked), always rendered
+  so labels line up — distinct from a radio item's trailing check.
+- `CheckboxList` example, test, docs and a sandbox demo.
+
 ### feat(card): horizontal layout and text parts
 
 - `Card.Root` takes `orientation`: `"vertical"` (default, unchanged) or

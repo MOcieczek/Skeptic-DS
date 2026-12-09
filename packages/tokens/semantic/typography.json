@@ -19,7 +19,7 @@
     "subhead-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.md}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.relaxed}" } },
     "caption": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xs}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.snug}" } },
     "caption-medium": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.sans}", "fontSize": "{fontSize.xs}", "fontWeight": "{fontWeight.medium}", "lineHeight": "{lineHeight.snug}" } },
-    "code": { "$type": "typography", "$value": { "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "fontSize": "{fontSize.sm}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.normal}" } }
+    "code": { "$type": "typography", "$value": { "fontFamily": "{fontFamily.mono}", "fontSize": "{fontSize.15}", "fontWeight": "{fontWeight.normal}", "lineHeight": "{lineHeight.loose}" } }
   },
   "letterSpacing": {
     "heading-3": { "$type": "dimension", "$value": "-0.26px" },
@@ -32,6 +32,7 @@
     "subhead": { "$type": "dimension", "$value": "0px" },
     "subhead-medium": { "$type": "dimension", "$value": "0px" },
     "caption": { "$type": "dimension", "$value": "-0.04px" },
-    "caption-medium": { "$type": "dimension", "$value": "0px" }
+    "caption-medium": { "$type": "dimension", "$value": "0px" },
+    "code": { "$type": "dimension", "$value": "-0.015em" }
   }
 }

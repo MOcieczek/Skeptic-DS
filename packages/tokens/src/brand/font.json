@@ -3,6 +3,10 @@
     "sans": {
       "$type": "fontFamily",
       "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "system-ui", "sans-serif"]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": ["SF Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"]
     }
   }
 }
