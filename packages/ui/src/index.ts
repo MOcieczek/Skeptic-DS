@@ -252,6 +252,8 @@ export type {
   MenuRadioGroupProps,
   MenuRadioItemProps,
   MenuRadioItemIndicatorProps,
+  MenuCheckboxItemProps,
+  MenuCheckboxItemIndicatorProps,
 } from "./components/Menu/Menu.js";
 
 export { Panel } from "./components/Panel/Panel.js";

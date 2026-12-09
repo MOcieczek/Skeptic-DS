@@ -76,6 +76,46 @@ describe("Menu", () => {
     );
   });
 
+  it("toggles checkbox items independently and keeps the menu open", async () => {
+    const user = userEvent.setup();
+    const onCheckedChange = vi.fn();
+    render(
+      <Menu.Root>
+        <Menu.Trigger render={<Button>Open</Button>} />
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.CheckboxItem defaultChecked>
+                <Menu.CheckboxItemIndicator />
+                First
+              </Menu.CheckboxItem>
+              <Menu.CheckboxItem onCheckedChange={onCheckedChange}>
+                <Menu.CheckboxItemIndicator />
+                Second
+              </Menu.CheckboxItem>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>,
+    );
+    await user.click(screen.getByRole("button", { name: "Open" }));
+    const first = await screen.findByRole("menuitemcheckbox", { name: "First" });
+    const second = screen.getByRole("menuitemcheckbox", { name: "Second" });
+    expect(first).toHaveAttribute("data-slot", "menu-checkbox-item");
+    expect(first).toHaveAttribute("aria-checked", "true");
+    expect(second).toHaveAttribute("aria-checked", "false");
+
+    // The unticked item's indicator stays mounted so labels line up.
+    const indicator = second.querySelector('[data-slot="menu-checkbox-item-indicator"]');
+    expect(indicator).toHaveAttribute("data-unchecked");
+
+    await user.click(second);
+    expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything());
+    expect(second).toHaveAttribute("aria-checked", "true");
+    expect(first).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+  });
+
   for (const [name, Example] of Object.entries(examples)) {
     it(`example "${name}" has no axe violations`, async () => {
       const { container } = render(<Example />);

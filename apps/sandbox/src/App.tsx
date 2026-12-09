@@ -40,6 +40,7 @@ import {
   ListItem,
   Modal,
   Nav,
+  Menu,
   Popover,
   Radio,
   RadioGroup,
@@ -105,6 +106,7 @@ const COVER_PHOTO =
 export function App() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [activeNav, setActiveNav] = useState(0);
+  const [menuChecks, setMenuChecks] = useState<string[]>(["option-1", "option-3"]);
 
   // Set on the document root (not just this subtree) so portaled content
   // (Select.Popup, Tooltip, future Dialog/Popover/Menu) — which Base UI
@@ -860,7 +862,7 @@ export function App() {
         <Separator orientation="horizontal" />
 
         <Heading level={2} size={3}>
-          Modal, Popover, Drawer
+          Modal, Popover, Menu, Drawer
         </Heading>
 
         <Stack direction="row" gap="4" wrap align="center">
@@ -918,6 +920,41 @@ export function App() {
               </Popover.Positioner>
             </Popover.Portal>
           </Popover.Root>
+
+          <Menu.Root>
+            <Menu.Trigger
+              render={
+                <Button variant="outline">
+                  Open checkbox menu
+                  <Icon size="sm">
+                    <NavArrowDown />
+                  </Icon>
+                </Button>
+              }
+            />
+            <Menu.Portal>
+              <Menu.Positioner sideOffset={4} align="start">
+                <Menu.Popup style={{ minWidth: 220 }}>
+                  {["option-1", "option-2", "option-3", "option-4"].map((value, index) => (
+                    <Menu.CheckboxItem
+                      key={value}
+                      checked={menuChecks.includes(value)}
+                      onCheckedChange={(checked) =>
+                        setMenuChecks((current) =>
+                          checked ? [...current, value] : current.filter((item) => item !== value),
+                        )
+                      }
+                    >
+                      <Menu.CheckboxItemIndicator />
+                      Option {index + 1}
+                    </Menu.CheckboxItem>
+                  ))}
+                  <Menu.Separator />
+                  <Menu.Item onClick={() => setMenuChecks([])}>Clear</Menu.Item>
+                </Menu.Popup>
+              </Menu.Positioner>
+            </Menu.Portal>
+          </Menu.Root>
 
           <Drawer.Root>
             <Drawer.Trigger render={<Button variant="outline">Open drawer</Button>} />

@@ -101,3 +101,48 @@ export function WorkspaceSwitcher() {
     </Menu.Root>
   );
 }
+
+/** A multi-select list: each `CheckboxItem` toggles on its own and the menu
+ * stays open, so several options can be ticked in a row. The checkbox
+ * leads each row — a single-select `RadioItem` trails a check instead. */
+export function CheckboxList() {
+  const [selected, setSelected] = React.useState<string[]>(["option-1", "option-3"]);
+  const toggle = (value: string) => (checked: boolean) =>
+    setSelected((current) =>
+      checked ? [...current, value] : current.filter((item) => item !== value),
+    );
+
+  return (
+    <Menu.Root defaultOpen>
+      <Menu.Trigger
+        render={
+          <Button variant="outline">
+            Options
+            <Icon size="sm">
+              <NavArrowDown />
+            </Icon>
+          </Button>
+        }
+      />
+      <Menu.Portal>
+        <Menu.Positioner sideOffset={4} align="start">
+          <Menu.Popup style={{ minWidth: 220 }}>
+            {["option-1", "option-2", "option-3", "option-4"].map((value, index) => (
+              <Menu.CheckboxItem
+                key={value}
+                checked={selected.includes(value)}
+                onCheckedChange={toggle(value)}
+                disabled={index === 3}
+              >
+                <Menu.CheckboxItemIndicator />
+                Option {index + 1}
+              </Menu.CheckboxItem>
+            ))}
+            <Menu.Separator />
+            <Menu.Item onClick={() => setSelected([])}>Clear</Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
