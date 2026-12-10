@@ -789,10 +789,10 @@ missing letter-spacing value:
 | Placeholder-weight body text (Search) | `--sk-typography-body-lg` |
 | Page-level greeting ("Hey, Tomasz") | `--sk-typography-heading-1` |
 
-## 13. Colour — tags, avatars & thumbnails
+## 13. Colour — tags, chips, avatars & thumbnails
 
-A standing rule, not tied to one organism: whenever a `Badge` `variant="tag"`
-or a `Thumbnail` fallback tile stands for something with **no inherent
+A standing rule, not tied to one organism: whenever a `Badge` `variant="tag"`,
+a `Chip`'s dot or a `Thumbnail` fallback tile stands for something with **no inherent
 status or brand meaning** — a person's initials, a customer with no logo
 yet, a plain category label — reach for colour instead of defaulting
 everything to the same neutral gray. Pick one of the system's 8 colours —
@@ -802,7 +802,7 @@ entity, e.g. hashed from its name/id, so the same person or customer always
 lands on the same colour across a session instead of reshuffling on every
 render.
 
-`Badge` and `Thumbnail` share this 8-colour vocabulary but **not the same
+`Badge`, `Chip` and `Thumbnail` share this 8-colour vocabulary but **not the same
 tokens** — each keeps its own component's established look:
 
 - `Badge`'s `tag` variant stays on `--sk-color-label-*` — its existing soft,
@@ -816,11 +816,16 @@ tokens** — each keeps its own component's established look:
   hue too light for white to sit on). An avatar/logo tile is a bigger,
   identity-carrying shape and is meant to read as real colour against this
   system's light-gray surfaces — that's the whole point of giving it one.
+- `Chip`'s `statusColor` dot uses the same saturated `--sk-color-swatch-*`
+  family as `Thumbnail`, since a small dot needs real colour to be seen.
 
 - **Applies to**: a person's/company's `Thumbnail` fallback (initials or a
   generic icon — never a tile showing a real uploaded image, and via
   `--sk-color-swatch-*`), and a `Badge` `tag` that's a plain category/topic
-  label (via the ordinary `--sk-color-label-*`, same as any other tag).
+  label (via the ordinary `--sk-color-label-*`, same as any other tag), and
+  a `Chip` whose `statusColor` dot identifies an item (a project, a customer,
+  a category) rather than its state. `statusColor` is equally valid for a
+  fixed status, but never mix the two in one group of chips.
 - **Doesn't apply to**: any `Badge` whose colour carries real meaning —
   status (`Active`/`Draft`/`Error`), the success/danger/attention tones
   used elsewhere in this file (KPI deltas, change-pills, "Nice job!"/"Room

@@ -31,7 +31,7 @@
   flex-shrink: 0;
 }
 
-/* A status dot in place of .Icon — same saturated --sk-color-swatch-* fill
+/* A status or identity dot in place of .Icon — same saturated --sk-color-swatch-* fill
    Thumbnail's color prop uses (COMPOSITION.md §13), not Badge's pale
    --sk-color-label-* tag tint; a small solid circle needs to read as real
    colour, not a pastel wash. */

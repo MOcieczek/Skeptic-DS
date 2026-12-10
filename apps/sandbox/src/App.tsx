@@ -479,6 +479,13 @@ export function App() {
           <Chip statusColor="gray">Status</Chip>
         </Stack>
 
+        <Stack direction="row" gap="4" wrap align="center">
+          <Chip statusColor="purple">Item 1</Chip>
+          <Chip statusColor="teal">Item 2</Chip>
+          <Chip statusColor="pink">Item 3</Chip>
+          <Chip statusColor="orange">Item 4</Chip>
+        </Stack>
+
         <Separator orientation="horizontal" />
 
         <Heading level={2} size={3}>

@@ -5,6 +5,13 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### docs(chip): allow identity colours on the dot
+
+- `Chip`'s `statusColor` is no longer limited to real statuses: it can also
+  carry an arbitrary, stable colour per item (a project, a category), per
+  `COMPOSITION.md` §13. Don't mix status and identity dots in one group.
+  No API change. Adds an `IdentityColors` example and a sandbox row.
+
 ### feat(tokens): SF Mono code text style
 
 - `--sk-typography-code` is now SF Mono, 400, 15px / 24px

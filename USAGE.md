@@ -128,8 +128,9 @@ signal is persistent or transient. Concretely, in this system:
 - **Chip** — interactive (or at least composes with `render`/`onRemove`/
   `selected`). A richer pill composing an icon/status dot, a label, and an
   optional trailing remove button or disclosure glyph — for filters and
-  removable/selectable tags, and (`Chip.meta.ts`) for a fixed, real-state
-  status indicator via `statusColor`. Reach for Badge's `status` variant
+  removable/selectable tags. Its `statusColor` dot (`Chip.meta.ts`) can show
+  a fixed status, or an arbitrary, stable colour per item (e.g. one per
+  project in a filter row) — just not both in one group. Reach for Badge's `status` variant
   instead when the pill itself isn't clickable or removable.
 
 Skeptic DS doesn't have a numeric notification-count badge (the thing

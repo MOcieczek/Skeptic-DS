@@ -13,7 +13,7 @@ export type ChipStatusColor = BadgeColor;
 export interface ChipProps extends useRender.ComponentProps<"span"> {
   /** A leading glyph, e.g. a person or file icon. Ignored when `statusColor` is set. */
   leadingIcon?: React.ReactNode;
-  /** A small coloured circle in place of `leadingIcon` — e.g. a status like "Active"/"Paused". Takes the same saturated `--sk-color-swatch-*` fill as `Thumbnail`'s `color` prop (COMPOSITION.md §13), not Badge's pale tag tint. Takes precedence over `leadingIcon` if both are set. */
+  /** A small coloured dot in place of `leadingIcon` — either a fixed status colour ("Active"/"Paused"), or an arbitrary colour that identifies the item (a project, a category), picked per item and kept stable. Takes the same saturated `--sk-color-swatch-*` fill as `Thumbnail`'s `color` prop (COMPOSITION.md §13), not Badge's pale tag tint. Takes precedence over `leadingIcon` if both are set. */
   statusColor?: ChipStatusColor;
   /** A trailing glyph (e.g. a chevron for a dropdown-opening chip). Ignored when `onRemove` is set. */
   trailingIcon?: React.ReactNode;
